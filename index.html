@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auction War Room: modelling the IPL player auction</title>
+  <meta name="description" content="An open project that models the IPL player auction: which players sell, for how much, and what a franchise should be willing to bid.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="./">Auction War Room</a>
+      <nav aria-label="Site">
+        <a href="./" aria-current="page">The project</a>
+        <a href="learn.html">Learning pathway</a>
+        <a href="https://github.com/KshitijV97/auction-war-room">Code</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="board" aria-labelledby="board-title">
+    <div class="board-inner">
+      <h1 id="board-title">Ten teams. One purse each. Every bid is final.</h1>
+      <p class="lede">Auction War Room models the IPL player auction: who gets sold, for how much, and how high a franchise should go before it walks away. The 2027 Mini Auction on 16 December 2026 is the live test.</p>
+      <div class="board-controls" role="group" aria-label="Choose scoreboard">
+        <button type="button" data-board="2027" aria-pressed="true">2027, before the auction</button>
+        <button type="button" data-board="2026" aria-pressed="false">2026, after the auction</button>
+      </div>
+      <p class="board-caption" data-caption aria-live="polite"></p>
+      <ol class="slots" data-slots aria-label="Team purses"></ol>
+    </div>
+  </section>
+
+  <main id="content">
+    <div class="column">
+      <h2>What the project aims to do</h2>
+      <p>Every December, ten IPL franchises sit at auction tables and bid for players in an open, ascending auction. Each team has a fixed purse, a squad to fill, and a cap on overseas players. A team that overpays early can't afford its key target later. A team that saves too much ends up with an empty seat on the bench.</p>
+      <p>Most public attempts to predict auction prices train a model on player statistics and stop there. Those models explain little, because a player's price depends as much on the room as on the player: how much money rivals have left, which slots they still need, and when in the auction the player comes up.</p>
+      <p>This project treats the auction as what it is, a sequential game under hard rules. It aims to answer four practical questions for any player in the pool:</p>
+      <ul>
+        <li>Will this player be sold at all?</li>
+        <li>Roughly what price band will the bidding reach?</li>
+        <li>What is the player actually worth to a team, in expected impact next season?</li>
+        <li>Given a team's remaining purse and gaps, what is the highest bid it should make?</li>
+      </ul>
+
+      <h2>How it works</h2>
+      <p>The work is split into two stages that can be built and checked separately, sitting on top of a rules engine that everything else depends on.</p>
+      <ol class="steps">
+        <li class="done">
+          <strong>Encode the rules and replay a real auction.</strong> A legality engine checks every purchase against the purse, squad size, overseas cap, the money a team must keep for unfilled slots, and the bid increment ladder. A replay runs the real 2026 auction through it and reports every place the rules and reality disagree.
+        </li>
+        <li>
+          <strong>Value each player.</strong> Gradient-boosted models trained on ball-by-ball data predict each player's impact next season, with an honest range rather than a single number.
+        </li>
+        <li>
+          <strong>Model the market.</strong> Separate models estimate whether a player sells, which price band the bidding reaches, and which team is most likely to win, using each team's purse and squad gaps.
+        </li>
+        <li>
+          <strong>Choose the bid ceiling.</strong> An integer program picks the best squad a team can still afford under every rule. Simulated auctions then test how that ceiling holds up as rivals spend.
+        </li>
+      </ol>
+
+      <h3>The rules every answer must respect</h3>
+      <table class="rules-table">
+        <thead><tr><th scope="col">Rule</th><th scope="col">Value</th><th scope="col">Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td>Auction purse</td><td>₹130 Cr</td><td>The 2027 season total, up from ₹125 Cr in 2026. Retained players are paid from it first.</td></tr>
+          <tr><td>Squad size</td><td>18 to 25</td><td>A team must reach 18 and can never hold more than 25.</td></tr>
+          <tr><td>Overseas players</td><td>8 at most</td><td>Eight of the ten teams finished 2026 at exactly 8.</td></tr>
+          <tr><td>Lowest base price</td><td>₹30 L</td><td>Sets how much a team must keep back for each seat still empty.</td></tr>
+          <tr><td>Bid steps</td><td>+5 L, +10 L, +20 L</td><td>Below ₹1 Cr, from ₹1 Cr to ₹2 Cr, and from ₹2 Cr up.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Where it stands</h2>
+      <p>The rules engine and replay are built and tested. Replaying all 77 sales from the 2026 Mini Auction reproduces every team's published final purse to the lakh, and every squad ends at 25 players.</p>
+      <div class="finding">
+        <p><strong>The replay caught a wrong rule on its first run.</strong> The published bid ladder said steps rise to ₹25 L above ₹5 Cr. Under that ladder, nine real 2026 prices were impossible, including Cameron Green's ₹25.20 Cr.</p>
+        <p>All 77 prices fit a ladder that stays at ₹20 L from ₹2 Cr upward, so the rules were corrected to match. This is the kind of quiet error that would otherwise have skewed every bid ceiling built on top.</p>
+      </div>
+      <p>No official rulebook was reachable, so every rule value records where it came from. The real auction data also has limits: it never pushes a team close to the money it must keep back, so that rule is still untested against reality.</p>
+      <p>Next up is the player valuation model.</p>
+
+      <p class="footer">Built in the open. Figures come from iplt20.com and published media coverage; no figure here is an official IPL statement. Last updated 6 December 2026.</p>
+    </div>
+  </main>
+  <script src="board.js"></script>
+</body>
+</html>

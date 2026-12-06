@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning pathway: the math and machine learning behind Auction War Room</title>
+  <meta name="description" content="A learning pathway for software engineers: the math, statistics, machine learning and optimization needed to build an IPL auction model, with free sources.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="./">Auction War Room</a>
+      <nav aria-label="Site">
+        <a href="./">The project</a>
+        <a href="learn.html" aria-current="page">Learning pathway</a>
+        <a href="https://github.com/KshitijV97/auction-war-room">Code</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="board" aria-labelledby="learn-title">
+    <div class="board-inner">
+      <h1 id="learn-title">From software engineer to auction modeller</h1>
+      <p class="lede">You already know how to build, test and ship software. This pathway adds the math and machine learning this project uses, in the order you'll need them, with free sources for each stage.</p>
+    </div>
+  </section>
+
+  <main id="content">
+    <div class="column">
+      <h2>How to use this pathway</h2>
+      <p>The stages build on each other, so work through them in order. Each one says what you'll learn, which part of the project needs it, and where to learn it. You don't need to finish every source: one good source per stage, plus building the matching part of the project, beats reading everything.</p>
+      <p>Your engineering habits transfer directly. Write a test before trusting a model, keep data and code versioned, and treat a surprising result as a bug report until proven otherwise. The rules engine in this project was built test-first for exactly that reason.</p>
+
+      <section class="stage" aria-labelledby="s1">
+        <div class="stage-head"><span class="stage-num" aria-hidden="true">1</span><h2 id="s1">Python for data work</h2></div>
+        <p>Load, clean, join and reshape tables of player and auction data. Learn to work with whole columns at once rather than looping row by row.</p>
+        <p class="why">Used in: turning public auction results and ball-by-ball data into clean inputs.</p>
+        <ul class="sources">
+          <li><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a> by Jake VanderPlas <span class="kind">Free book. NumPy, pandas and plotting in one place.</span></li>
+          <li><a href="https://pandas.pydata.org/docs/getting_started/index.html">pandas getting started guide</a> <span class="kind">Official docs. Short tutorials on the operations you'll use daily.</span></li>
+          <li><a href="https://www.kaggle.com/learn">Kaggle Learn: Pandas and Data Cleaning</a> <span class="kind">Free interactive courses with small exercises.</span></li>
+        </ul>
+      </section>
+
+      <section class="stage" aria-labelledby="s2">
+        <div class="stage-head"><span class="stage-num" aria-hidden="true">2</span><h2 id="s2">Linear algebra and calculus</h2></div>
+        <p>Vectors, matrices and what a matrix does to space. Derivatives and gradients, which is how every model here learns. Aim for intuition first, then enough mechanics to read a model's documentation without stalling.</p>
+        <p class="why">Used in: understanding how regression and gradient-boosted models fit, and what an integer program's constraints look like.</p>
+        <ul class="sources">
+          <li><a href="https://www.3blue1brown.com/topics/linear-algebra">Essence of Linear Algebra</a> by 3Blue1Brown <span class="kind">Free video series. The best place to build intuition.</span></li>
+          <li><a href="https://www.3blue1brown.com/topics/calculus">Essence of Calculus</a> by 3Blue1Brown <span class="kind">Free video series. Same style, for derivatives and integrals.</span></li>
+          <li><a href="https://mml-book.github.io/">Mathematics for Machine Learning</a> by Deisenroth, Faisal and Ong <span class="kind">Free book. Linear algebra, calculus and probability written for ML.</span></li>
+          <li><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/">MIT 18.06 Linear Algebra</a> with Gilbert Strang <span class="kind">Free university course, for when you want depth.</span></li>
+        </ul>
+      </section>
+
+      <section class="stage" aria-labelledby="s3">
+        <div class="stage-head"><span class="stage-num" aria-hidden="true">3</span><h2 id="s3">Probability and statistics</h2></div>
+        <p>Random variables, distributions, expectation and variance, conditional probability, and how to tell signal from noise in a small sample. The 2026 auction had only 77 sales, so knowing what a small sample can and can't tell you matters here.</p>
+        <p class="why">Used in: predicting whether a player sells, reading model uncertainty, and judging whether a backtest result is real.</p>
+        <ul class="sources">
+          <li><a href="https://seeing-theory.brown.edu/">Seeing Theory</a> from Brown University <span class="kind">Free interactive visual introduction to probability.</span></li>
+          <li><a href="https://stat110.hsites.harvard.edu/">Harvard Stat 110</a> with Joe Blitzstein <span class="kind">Free lectures and problem sets. The standard probability course.</span></li>
+          <li><a href="https://greenteapress.com/wp/think-stats-2e/">Think Stats</a> by Allen Downey <span class="kind">Free book. Statistics taught through Python code.</span></li>
+          <li><a href="https://www.khanacademy.org/math/statistics-probability">Khan Academy: Statistics and Probability</a> <span class="kind">Free, for filling specific gaps.</span></li>
+        </ul>
+      </section>
+
+      <section class="stage" aria-labelledby="s4">
+        <div class="stage-head"><span class="stage-num" aria-hidden="true">4</span><h2 id="s4">Supervised learning and honest evaluation</h2></div>
+        <p>Regression and classification, train and test splits, cross-validation, overfitting, and data leakage. Leakage deserves extra care: a model that sees any information from after the auction date will look brilliant in testing and fail in the real room.</p>
+        <p class="why">Used in: every model in the project, and in the backtest against the 2026 auction.</p>
+        <ul class="sources">
+          <li><a href="https://www.statlearning.com/">An Introduction to Statistical Learning (with Python)</a> by James, Witten, Hastie, Tibshirani and Taylor <span class="kind">Free book and videos. The clearest single text for this stage.</span></li>
+          <li><a href="https://www.coursera.org/specializations/machine-learning-introduction">Machine Learning Specialization</a> with Andrew Ng <span class="kind">Online course, free to audit.</span></li>
+          <li><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a> <span class="kind">Official docs. Read the sections on model selection and evaluation.</span></li>
+          <li><a href="https://www.kaggle.com/code/alexisbcook/data-leakage">Kaggle: Data Leakage</a> <span class="kind">Free short lesson with examples.</span></li>
+        </ul>
+      </section>
+
+      <section class="stage" aria-labelledby="s5">
+        <div class="stage-head"><span class="stage-num" aria-hidden="true">5</span><h2 id="s5">Gradient boosting and predicting ranges</h2></div>
+        <p>Decision trees, then gradient-boosted trees, the workhorse for tabular data. Then quantile regression, which predicts a range such as "probably between ₹1 Cr and ₹5 Cr" instead of one fragile number, and calibration, which checks that a predicted 70% chance really happens about 70% of the time.</p>
+        <p class="why">Used in: player valuation, price bands, and the probability that a player sells.</p>
+        <ul class="sources">
+          <li><a href="https://lightgbm.readthedocs.io/">LightGBM documentation</a> <span class="kind">Official docs, including parameter tuning guides.</span></li>
+          <li><a href="https://xgboost.readthedocs.io/">XGBoost documentation</a> <span class="kind">Official docs, with a clear introduction to boosted trees.</span></li>
+          <li><a href="https://scikit-learn.org/stable/auto_examples/ensemble/plot_gradient_boosting_quantile.html">Prediction intervals with gradient boosting</a> <span class="kind">scikit-learn worked example of quantile regression.</span></li>
+          <li><a href="https://scikit-learn.org/stable/modules/calibration.html">Probability calibration</a> <span class="kind">scikit-learn guide to checking and fixing predicted probabilities.</span></li>
+        </ul>
+      </section>
+
+      <section class="stage" aria-labelledby="s6">
+        <div class="stage-head"><span class="stage-num" aria-hidden="true">6</span><h2 id="s6">Optimization under constraints</h2></div>
+        <p>Linear and integer programming: choose the best combination of players subject to a budget, a squad size and an overseas cap. This is the knapsack problem with extra rules, and solvers handle it well once you can write the problem down.</p>
+        <p class="why">Used in: computing the highest bid a team should make for each player.</p>
+        <ul class="sources">
+          <li><a href="https://developers.google.com/optimization/mip">Google OR-Tools: Mixed-Integer Programming</a> <span class="kind">Official guide with Python examples.</span></li>
+          <li><a href="https://coin-or.github.io/pulp/">PuLP documentation</a> <span class="kind">A simple Python library for writing linear and integer programs.</span></li>
+          <li><a href="https://web.stanford.edu/~boyd/cvxbook/">Convex Optimization</a> by Boyd and Vandenberghe <span class="kind">Free book, for the theory underneath when you want it.</span></li>
+        </ul>
+      </section>
+
+      <section class="stage" aria-labelledby="s7">
+        <div class="stage-head"><span class="stage-num" aria-hidden="true">7</span><h2 id="s7">Simulation, auctions and game theory</h2></div>
+        <p>Monte Carlo simulation, where you run the auction thousands of times with random rival behaviour to see how a strategy holds up. Then the basics of auction theory: why open ascending auctions behave as they do, and the winner's curse, where the team that wins a player is often the one that overestimated him most.</p>
+        <p class="why">Used in: stress-testing bid ceilings as rivals spend down their purses.</p>
+        <ul class="sources">
+          <li><a href="https://allendowney.github.io/ThinkBayes2/">Think Bayes</a> by Allen Downey <span class="kind">Free book. Bayesian thinking and simulation in Python.</span></li>
+          <li><a href="https://timroughgarden.org/f13/f13.html">Algorithmic Game Theory lecture notes</a> by Tim Roughgarden <span class="kind">Free Stanford course notes, including auction design.</span></li>
+        </ul>
+      </section>
+
+      <section class="stage" aria-labelledby="s8">
+        <div class="stage-head"><span class="stage-num" aria-hidden="true">8</span><h2 id="s8">Cricket data</h2></div>
+        <p>Where ball-by-ball data comes from, how it's structured, and how to turn it into features by phase of play: the powerplay, the middle overs and the death overs.</p>
+        <p class="why">Used in: the player valuation model's training data.</p>
+        <ul class="sources">
+          <li><a href="https://cricsheet.org/">Cricsheet</a> <span class="kind">Free ball-by-ball data for IPL and international matches.</span></li>
+          <li><a href="https://stats.espncricinfo.com/ci/engine/stats/index.html">ESPNcricinfo Statsguru</a> <span class="kind">Searchable career and match statistics, useful for checking your numbers.</span></li>
+        </ul>
+      </section>
+
+      <p class="footer">This pathway grows with the project: as each stage of the model is built, its section gains notes on what mattered in practice. Last updated 6 December 2026.</p>
+    </div>
+  </main>
+</body>
+</html>
