@@ -17,7 +17,7 @@ def test_report_matches_expected_file(tmp_path):
 def test_report_lists_violation_details(capsys):
     assert main(["replay", str(SMALL)]) == 0
     text = capsys.readouterr().out
-    assert "**R1 purse** · CSK · Player 1 · seq 1" in text
+    assert "**purse** · CSK · Player 1 · seq 1" in text
     assert "remaining_after=-₹0.50 Cr" in text
 
 

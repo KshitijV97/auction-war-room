@@ -69,3 +69,15 @@ def test_ruleset_is_immutable():
     with pytest.raises(FrozenInstanceError):
         rs.purse_lakh = 1
     assert copy.deepcopy(rs) == rs
+
+
+@pytest.mark.parametrize("price,step", [(99, 5), (100, 10), (199, 10), (200, 20), (500, 20), (1000, 20)])
+def test_shipped_ladder_steps(price, step):
+    assert load_rules(2026).step_at(price) == step
+
+
+def test_shipped_ladder_reaches_prices_across_five_crore():
+    from auction.checks import reachable
+    rs = load_rules(2026)
+    assert reachable(200, 2520, rs) and reachable(30, 1420, rs)
+    assert not reachable(200, 2525, rs)

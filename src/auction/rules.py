@@ -42,6 +42,10 @@ class RuleSet:
     reserve_rule: str
     sources: dict[str, Source]
 
+    def reserve_needed(self, squad_size: int) -> int:
+        """Purse that must stay in hand to fill every slot short of the minimum squad."""
+        return max(0, self.squad_min - squad_size) * self.min_base_price_lakh
+
     def step_at(self, price: int) -> int:
         for tier in self.increment_tiers:
             if price >= tier.lower and (tier.upper is None or price < tier.upper):

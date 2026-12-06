@@ -21,7 +21,7 @@ def fails(res, rule=None, team=None):
             and (team is None or f.result.team == team)]
 
 
-def test_ae3_over_purse_flagged_and_replay_continues(make_dataset):
+def test_over_purse_flagged_and_replay_continues(make_dataset):
     res = run(make_dataset, [
         sale_row(1, buyer="CSK", price="200", base="200"),
         sale_row(2, buyer="MI", price="100"),
@@ -44,7 +44,7 @@ def test_later_failures_tagged_follow_on(make_dataset):
     assert [f.result.follow_on for f in reserve] == [False, True]
 
 
-def test_ae4_missing_origin_applied_and_marked_incomplete(make_dataset):
+def test_missing_origin_applied_and_marked_incomplete(make_dataset):
     res = run(make_dataset, [sale_row(1, buyer="CSK", origin="")])
     assert res.finals["CSK"].squad_size == 19
     assert res.finals["CSK"].overseas_incomplete is True
@@ -75,7 +75,7 @@ def test_unknown_buyer_not_applied(make_dataset):
     assert res.data_problems
 
 
-def test_unsold_naming_team_is_r6_fail_not_applied(make_dataset):
+def test_unsold_naming_team_fails_and_is_not_applied(make_dataset):
     res = run(make_dataset, [sale_row(1, status="UNSOLD", buyer="CSK", price="")])
     assert len(fails(res, "sale_outcome", "CSK")) == 1
     assert res.finals["CSK"].squad_size == 18

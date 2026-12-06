@@ -12,8 +12,8 @@
 
 ## Root-cause violations
 
-- **R1 purse** · CSK · Player 1 · seq 1: spend exceeds purse remaining (remaining_after=-₹0.50 Cr, price=₹2.00 Cr, purse_remaining=₹1.50 Cr)
-- **R4 reserve** · CSK · Player 1 · seq 1: remaining purse cannot fill open slots at minimum base price (remaining_after=-₹0.50 Cr, needed=₹0.00 Cr)
+- **purse** · CSK · Player 1 · seq 1: spend exceeds purse remaining (remaining_after=-₹0.50 Cr, price=₹2.00 Cr, purse_remaining=₹1.50 Cr)
+- **reserve** · CSK · Player 1 · seq 1: remaining purse cannot fill open slots at minimum base price (remaining_after=-₹0.50 Cr, needed=₹0.00 Cr)
 
 ## Follow-on violations
 

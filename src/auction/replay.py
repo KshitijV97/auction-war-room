@@ -107,7 +107,7 @@ def replay(auction: Auction, rules: RuleSet | None = None) -> ReplayResult:
 
     def update_margins(code: str, seq: int):
         t = teams[code]
-        needed = max(0, rules.squad_min - t.size) * rules.min_base_price_lakh
+        needed = rules.reserve_needed(t.size)
         candidates = {
             "purse_headroom": t.purse,
             "reserve_slack": None if t.purse is None else t.purse - needed,
@@ -141,7 +141,7 @@ def replay(auction: Auction, rules: RuleSet | None = None) -> ReplayResult:
             record(None, CheckResult("overseas", FAIL, "starting overseas players exceed cap", code,
                                      "", {"overseas": t.overseas, "cap": rules.overseas_cap}), "start")
         if t.purse is not None:
-            needed = max(0, rules.squad_min - t.size) * rules.min_base_price_lakh
+            needed = rules.reserve_needed(t.size)
             if t.purse < needed:
                 record(None, CheckResult("reserve", FAIL,
                                          "starting purse cannot fill open slots at minimum base price",

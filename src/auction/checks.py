@@ -91,7 +91,7 @@ def purchase_check(
     if remaining_after is None:
         out.append(res("reserve", UNKNOWN, "purse or price unknown"))
     else:
-        needed = max(0, rules.squad_min - size_after) * rules.min_base_price_lakh
+        needed = rules.reserve_needed(size_after)
         ok = remaining_after >= needed
         out.append(res("reserve", PASS if ok else FAIL,
                        "reserve covers open slots" if ok

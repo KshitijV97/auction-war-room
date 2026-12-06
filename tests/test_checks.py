@@ -24,7 +24,7 @@ def cand(price=100, base=100, origin="indian"):
     return Candidate(origin=origin, base_price=base, price=price)
 
 
-def test_ae1_reserve_fails(rules):
+def test_reserve_fails_when_remaining_purse_cannot_fill_slots(rules):
     r = run(rules, state(purse=100, size=14), cand(price=20, base=20))
     assert r["reserve"].status == FAIL
     assert r["reserve"].figures == {"remaining_after": 80, "needed": 90}
@@ -40,7 +40,7 @@ def test_no_reserve_needed_at_18_or_more(rules):
     assert r["reserve"].figures["needed"] == 0
 
 
-def test_ae2_overseas_cap(rules):
+def test_overseas_cap_blocks_overseas_but_not_indian(rules):
     s = state(overseas=8)
     assert run(rules, s, cand(origin="overseas"))["overseas"].status == FAIL
     assert run(rules, s, cand(origin="indian"))["overseas"].status == PASS

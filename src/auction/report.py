@@ -7,9 +7,9 @@ from .rules import RuleSet
 
 _MONEY_KEYS = {"remaining_after", "needed", "price", "base", "purse_remaining"}
 _RULE_LABEL = {
-    "purse": "R1 purse", "squad_max": "R2 squad max", "squad_min": "R2 squad min",
-    "overseas": "R3 overseas cap", "reserve": "R4 reserve", "increment": "R5 increment ladder",
-    "sale_price": "R6 sale price", "sale_outcome": "R6 sale outcome",
+    "purse": "purse", "squad_max": "squad max", "squad_min": "squad min",
+    "overseas": "overseas cap", "reserve": "reserve", "increment": "increment ladder",
+    "sale_price": "sale price", "sale_outcome": "sale outcome",
 }
 _MARGIN_LABEL = {
     "purse_headroom": "purse headroom", "reserve_slack": "reserve slack",
