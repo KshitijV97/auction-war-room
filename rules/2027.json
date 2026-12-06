@@ -1,0 +1,59 @@
+{
+  "year": 2027,
+  "purse_lakh": {
+    "value": 13000,
+    "source": "mykhel, IPL 2027 purse list (₹130 Cr purse); spec §4",
+    "source_type": "secondary"
+  },
+  "squad_min": {
+    "value": 18,
+    "source": "Wisden, IPL 2026 explainer (squad bounds); ipl_auction_system_specification.md §4 Hard Constraints",
+    "source_type": "secondary"
+  },
+  "squad_max": {
+    "value": 25,
+    "source": "Wisden, IPL 2026 explainer (squad bounds); ipl_auction_system_specification.md §4 Hard Constraints",
+    "source_type": "secondary"
+  },
+  "overseas_cap": {
+    "value": 8,
+    "source": "Wisden, IPL 2026 explainer (overseas cap); ipl_auction_system_specification.md §4 Hard Constraints",
+    "source_type": "secondary"
+  },
+  "min_base_price_lakh": {
+    "value": 30,
+    "source": "mumbaiindians.com, 2026 purse explainer (₹30 L lowest base-price slab)",
+    "source_type": "secondary"
+  },
+  "increment_tiers": {
+    "value": [
+      {
+        "lower": 0,
+        "upper": 100,
+        "step": 5
+      },
+      {
+        "lower": 100,
+        "upper": 200,
+        "step": 10
+      },
+      {
+        "lower": 200,
+        "upper": 500,
+        "step": 20
+      },
+      {
+        "lower": 500,
+        "upper": null,
+        "step": 25
+      }
+    ],
+    "source": "mykhel, IPL 2025 auction rules explainer (increment ladder)",
+    "source_type": "secondary"
+  },
+  "reserve_rule": {
+    "value": "min_base_price_per_open_slot",
+    "source": "ipl_auction_system_specification.md §4 Hard Constraints (Minimum Remaining Budget)",
+    "source_type": "spec"
+  }
+}
