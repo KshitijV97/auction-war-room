@@ -1,5 +1,6 @@
 import copy
 import json
+from dataclasses import FrozenInstanceError
 from pathlib import Path
 
 import pytest
@@ -65,6 +66,6 @@ def test_every_shipped_value_has_source_type_and_reserve_is_spec():
 
 def test_ruleset_is_immutable():
     rs = load_rules(2026)
-    with pytest.raises(Exception):
+    with pytest.raises(FrozenInstanceError):
         rs.purse_lakh = 1
     assert copy.deepcopy(rs) == rs

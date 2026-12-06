@@ -1,7 +1,13 @@
 import pytest
 
 from auction.checks import (
-    FAIL, PASS, UNKNOWN, Candidate, TeamState, final_squad_check, purchase_check,
+    FAIL,
+    PASS,
+    UNKNOWN,
+    Candidate,
+    TeamState,
+    final_squad_check,
+    purchase_check,
 )
 
 

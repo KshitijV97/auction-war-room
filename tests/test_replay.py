@@ -1,7 +1,8 @@
+from conftest import TEAM_CODES, sale_row, team_row
+
 from auction.checks import FAIL, UNKNOWN
 from auction.replay import replay
 from auction.replay_input import load_auction
-from conftest import TEAM_CODES, sale_row, team_row
 
 
 def teams(**over):

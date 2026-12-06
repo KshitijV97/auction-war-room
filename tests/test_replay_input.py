@@ -1,7 +1,7 @@
 import pytest
+from conftest import sale_row, team_row
 
 from auction.replay_input import LoadError, load_auction
-from conftest import sale_row, team_row
 
 
 def test_clean_fixture_loads(make_dataset):

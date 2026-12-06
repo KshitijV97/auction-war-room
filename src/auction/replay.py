@@ -2,7 +2,14 @@
 
 from dataclasses import dataclass, field
 
-from .checks import FAIL, UNKNOWN, Candidate, CheckResult, TeamState, final_squad_check, purchase_check
+from .checks import (
+    FAIL,
+    Candidate,
+    CheckResult,
+    TeamState,
+    final_squad_check,
+    purchase_check,
+)
 from .replay_input import Auction
 from .rules import RuleSet, load_rules
 

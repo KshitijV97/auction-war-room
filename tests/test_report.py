@@ -1,7 +1,8 @@
 from pathlib import Path
 
-from auction.__main__ import main
 from conftest import sale_row
+
+from auction.__main__ import main
 
 FIXTURES = Path(__file__).parent / "fixtures"
 SMALL = FIXTURES / "small"

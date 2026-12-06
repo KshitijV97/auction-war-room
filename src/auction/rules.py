@@ -1,5 +1,6 @@
 """Per-year rule sets loaded from sourced JSON files."""
 
+import itertools
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -66,7 +67,7 @@ def _tiers(raw) -> tuple[Tier, ...]:
         raise RuleError(f"increment_tiers: malformed tier ({exc})") from exc
     if not tiers or tiers[0].lower != 0:
         raise RuleError("increment_tiers: must start at 0")
-    for prev, cur in zip(tiers, tiers[1:]):
+    for prev, cur in itertools.pairwise(tiers):
         if prev.upper is None or prev.upper != cur.lower:
             raise RuleError(
                 f"increment_tiers: gap or overlap between {prev.lower} and {cur.lower}"
