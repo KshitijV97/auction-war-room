@@ -16,8 +16,12 @@ def run(rules, state, cand):
 
 
 def state(purse=5000, size=15, overseas=3, unknown=0):
-    return TeamState(purse_remaining=purse, squad_size=size, overseas_count=overseas,
-                     unknown_origin_count=unknown)
+    return TeamState(
+        purse_remaining=purse,
+        squad_size=size,
+        overseas_count=overseas,
+        unknown_origin_count=unknown,
+    )
 
 
 def cand(price=100, base=100, origin="indian"):
@@ -31,7 +35,10 @@ def test_reserve_fails_when_remaining_purse_cannot_fill_slots(rules):
 
 
 def test_reserve_passes_when_covered(rules):
-    assert run(rules, state(purse=100, size=14), cand(price=10, base=10))["reserve"].status == PASS
+    assert (
+        run(rules, state(purse=100, size=14), cand(price=10, base=10))["reserve"].status
+        == PASS
+    )
 
 
 def test_no_reserve_needed_at_18_or_more(rules):
@@ -47,8 +54,14 @@ def test_overseas_cap_blocks_overseas_but_not_indian(rules):
 
 
 def test_purse_fail_and_pass(rules):
-    assert run(rules, state(purse=100, size=20), cand(price=105, base=100))["purse"].status == FAIL
-    assert run(rules, state(purse=100, size=20), cand(price=100, base=100))["purse"].status == PASS
+    assert (
+        run(rules, state(purse=100, size=20), cand(price=105, base=100))["purse"].status
+        == FAIL
+    )
+    assert (
+        run(rules, state(purse=100, size=20), cand(price=100, base=100))["purse"].status
+        == PASS
+    )
 
 
 def test_squad_cap_25th_passes_26th_fails(rules):
@@ -74,7 +87,10 @@ def test_final_squad(rules, size, status):
     ],
 )
 def test_increment_ladder(rules, base, price, status):
-    assert run(rules, state(purse=9000), cand(price=price, base=base))["increment"].status == status
+    assert (
+        run(rules, state(purse=9000), cand(price=price, base=base))["increment"].status
+        == status
+    )
 
 
 def test_price_below_base_fails_sale_price_only(rules):
@@ -90,7 +106,9 @@ def test_unknown_origin_is_unknown_then_fail(rules):
 
 
 def test_unknown_origin_in_state_makes_overseas_unknown(rules):
-    assert run(rules, state(overseas=3, unknown=1), cand())["overseas"].status == UNKNOWN
+    assert (
+        run(rules, state(overseas=3, unknown=1), cand())["overseas"].status == UNKNOWN
+    )
 
 
 def test_missing_price(rules):
@@ -113,8 +131,16 @@ def test_unknown_purse(rules):
 
 
 def test_ninth_overseas_over_purse_fails_three_rules(rules):
-    r = run(rules, state(purse=100, size=14, overseas=8), cand(price=200, base=200, origin="overseas"))
-    assert {k for k, v in r.items() if v.status == FAIL} == {"purse", "overseas", "reserve"}
+    r = run(
+        rules,
+        state(purse=100, size=14, overseas=8),
+        cand(price=200, base=200, origin="overseas"),
+    )
+    assert {k for k, v in r.items() if v.status == FAIL} == {
+        "purse",
+        "overseas",
+        "reserve",
+    }
 
 
 def test_failure_carries_context(rules):

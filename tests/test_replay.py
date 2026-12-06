@@ -15,18 +15,25 @@ def run(make_dataset, sales, team_rows=None, **kw):
 
 
 def fails(res, rule=None, team=None):
-    return [f for f in res.findings
-            if f.result.status == FAIL
-            and (rule is None or f.result.rule == rule)
-            and (team is None or f.result.team == team)]
+    return [
+        f
+        for f in res.findings
+        if f.result.status == FAIL
+        and (rule is None or f.result.rule == rule)
+        and (team is None or f.result.team == team)
+    ]
 
 
 def test_over_purse_flagged_and_replay_continues(make_dataset):
-    res = run(make_dataset, [
-        sale_row(1, buyer="CSK", price="200", base="200"),
-        sale_row(2, buyer="MI", price="100"),
-        sale_row(3, buyer="MI", price="100"),
-    ], teams(CSK={"purse": "150"}))
+    res = run(
+        make_dataset,
+        [
+            sale_row(1, buyer="CSK", price="200", base="200"),
+            sale_row(2, buyer="MI", price="100"),
+            sale_row(3, buyer="MI", price="100"),
+        ],
+        teams(CSK={"purse": "150"}),
+    )
     (f,) = fails(res, "purse", "CSK")
     assert f.result.player == "Player 1" and f.result.figures["remaining_after"] == -50
     assert res.finals["MI"].squad_size == 20 and res.finals["MI"].purse == 4800
@@ -34,10 +41,14 @@ def test_over_purse_flagged_and_replay_continues(make_dataset):
 
 
 def test_later_failures_tagged_follow_on(make_dataset):
-    res = run(make_dataset, [
-        sale_row(1, buyer="CSK", price="200", base="200"),
-        sale_row(2, buyer="CSK", price="100", base="100"),
-    ], teams(CSK={"purse": "130", "retained": "14"}))
+    res = run(
+        make_dataset,
+        [
+            sale_row(1, buyer="CSK", price="200", base="200"),
+            sale_row(2, buyer="CSK", price="100", base="100"),
+        ],
+        teams(CSK={"purse": "130", "retained": "14"}),
+    )
     purse = fails(res, "purse", "CSK")
     reserve = fails(res, "reserve", "CSK")
     assert [f.result.follow_on for f in purse] == [False, True]
@@ -53,18 +64,24 @@ def test_missing_origin_applied_and_marked_incomplete(make_dataset):
 
 
 def test_unsold_then_sold_accepted(make_dataset):
-    res = run(make_dataset, [
-        sale_row(1, status="UNSOLD", buyer="", price="", pid="x"),
-        sale_row(2, buyer="CSK", pid="x"),
-    ])
+    res = run(
+        make_dataset,
+        [
+            sale_row(1, status="UNSOLD", buyer="", price="", pid="x"),
+            sale_row(2, buyer="CSK", pid="x"),
+        ],
+    )
     assert res.finals["CSK"].squad_size == 19 and not res.data_problems
 
 
 def test_sold_twice_is_data_problem_not_applied(make_dataset):
-    res = run(make_dataset, [
-        sale_row(1, buyer="CSK", pid="x"),
-        sale_row(2, buyer="MI", pid="x"),
-    ])
+    res = run(
+        make_dataset,
+        [
+            sale_row(1, buyer="CSK", pid="x"),
+            sale_row(2, buyer="MI", pid="x"),
+        ],
+    )
     assert res.finals["MI"].squad_size == 18 and res.finals["MI"].purse == 5000
     assert any(p.seq == 2 for p in res.data_problems)
 
@@ -82,17 +99,26 @@ def test_unsold_naming_team_fails_and_is_not_applied(make_dataset):
 
 
 def test_ninth_overseas_follow_on_for_indian_buy(make_dataset):
-    res = run(make_dataset, [sale_row(1, buyer="CSK", origin="indian")],
-              teams(CSK={"retained_os": "9"}))
+    res = run(
+        make_dataset,
+        [sale_row(1, buyer="CSK", origin="indian")],
+        teams(CSK={"retained_os": "9"}),
+    )
     flags = [f.result.follow_on for f in fails(res, "overseas", "CSK")]
     assert flags == [False, True]  # starting-state breach, then the sale
 
 
 def test_no_starting_purse_is_unknown_throughout(make_dataset):
-    res = run(make_dataset, [sale_row(1, buyer="CSK"), sale_row(2, buyer="CSK")],
-              teams(CSK={"purse": ""}))
-    unknown = {f.result.rule for f in res.findings
-               if f.result.status == UNKNOWN and f.result.team == "CSK"}
+    res = run(
+        make_dataset,
+        [sale_row(1, buyer="CSK"), sale_row(2, buyer="CSK")],
+        teams(CSK={"purse": ""}),
+    )
+    unknown = {
+        f.result.rule
+        for f in res.findings
+        if f.result.status == UNKNOWN and f.result.team == "CSK"
+    }
     assert {"purse", "reserve"} <= unknown
     assert res.margins["CSK"]["purse_headroom"].value is None
 
@@ -128,8 +154,13 @@ def test_estimates_when_row_order_is_not_lot_order(make_dataset):
 
 
 def test_margins_track_tightest(make_dataset):
-    res = run(make_dataset, [sale_row(1, buyer="CSK", price="1000", base="1000"),
-                             sale_row(2, buyer="CSK", price="100")],
-              teams(CSK={"purse": "1500"}))
+    res = run(
+        make_dataset,
+        [
+            sale_row(1, buyer="CSK", price="1000", base="1000"),
+            sale_row(2, buyer="CSK", price="100"),
+        ],
+        teams(CSK={"purse": "1500"}),
+    )
     m = res.margins["CSK"]["purse_headroom"]
     assert (m.value, m.seq) == (400, 2)

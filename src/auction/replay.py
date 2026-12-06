@@ -86,7 +86,9 @@ class _Team:
 
 def replay(auction: Auction, rules: RuleSet | None = None) -> ReplayResult:
     rules = rules or load_rules(auction.year)
-    res = ReplayResult(auction.year, margins_estimated=not auction.row_order_is_lot_order)
+    res = ReplayResult(
+        auction.year, margins_estimated=not auction.row_order_is_lot_order
+    )
     teams: dict[str, _Team] = {}
 
     def problem(seq, team, player, message):
@@ -100,8 +102,11 @@ def replay(auction: Auction, rules: RuleSet | None = None) -> ReplayResult:
                     result = result.as_follow_on()
                 else:
                     team.first_fail.add(result.rule)
-        estimate = (not auction.row_order_is_lot_order and scope == "sale"
-                    and result.rule in ORDER_DEPENDENT)
+        estimate = (
+            not auction.row_order_is_lot_order
+            and scope == "sale"
+            and result.rule in ORDER_DEPENDENT
+        )
         if result.status != "PASS":
             res.findings.append(Finding(seq, result, estimate, scope))
 
@@ -111,7 +116,9 @@ def replay(auction: Auction, rules: RuleSet | None = None) -> ReplayResult:
         candidates = {
             "purse_headroom": t.purse,
             "reserve_slack": None if t.purse is None else t.purse - needed,
-            "overseas_slack": None if t.unknown_origin else rules.overseas_cap - t.overseas,
+            "overseas_slack": None
+            if t.unknown_origin
+            else rules.overseas_cap - t.overseas,
             "squad_slack": rules.squad_max - t.size,
         }
         book = res.margins.setdefault(code, {})
@@ -131,22 +138,51 @@ def replay(auction: Auction, rules: RuleSet | None = None) -> ReplayResult:
             problem(None, code, "", "missing retained count; squad size starts at 0")
         if team.retained_overseas is None:
             problem(None, code, "", "missing retained overseas count; starts at 0")
-        teams[code] = _Team(team.starting_purse, team.retained_count or 0,
-                            team.retained_overseas or 0)
+        teams[code] = _Team(
+            team.starting_purse, team.retained_count or 0, team.retained_overseas or 0
+        )
         t = teams[code]
         if t.size > rules.squad_max:
-            record(None, CheckResult("squad_max", FAIL, "starting squad exceeds maximum", code, "",
-                                     {"squad_size": t.size, "max": rules.squad_max}), "start")
+            record(
+                None,
+                CheckResult(
+                    "squad_max",
+                    FAIL,
+                    "starting squad exceeds maximum",
+                    code,
+                    "",
+                    {"squad_size": t.size, "max": rules.squad_max},
+                ),
+                "start",
+            )
         if t.overseas > rules.overseas_cap:
-            record(None, CheckResult("overseas", FAIL, "starting overseas players exceed cap", code,
-                                     "", {"overseas": t.overseas, "cap": rules.overseas_cap}), "start")
+            record(
+                None,
+                CheckResult(
+                    "overseas",
+                    FAIL,
+                    "starting overseas players exceed cap",
+                    code,
+                    "",
+                    {"overseas": t.overseas, "cap": rules.overseas_cap},
+                ),
+                "start",
+            )
         if t.purse is not None:
             needed = rules.reserve_needed(t.size)
             if t.purse < needed:
-                record(None, CheckResult("reserve", FAIL,
-                                         "starting purse cannot fill open slots at minimum base price",
-                                         code, "", {"remaining_after": t.purse, "needed": needed}),
-                       "start")
+                record(
+                    None,
+                    CheckResult(
+                        "reserve",
+                        FAIL,
+                        "starting purse cannot fill open slots at minimum base price",
+                        code,
+                        "",
+                        {"remaining_after": t.purse, "needed": needed},
+                    ),
+                    "start",
+                )
         update_margins(code, 0)
 
     # Sales in seq order
@@ -157,15 +193,28 @@ def replay(auction: Auction, rules: RuleSet | None = None) -> ReplayResult:
         if sale.status not in ("SOLD", "UNSOLD"):
             continue
         if player_status.get(sale.player_id) == "SOLD":
-            problem(sale.seq, sale.buyer or "", sale.player_name, "player already sold; row not applied")
+            problem(
+                sale.seq,
+                sale.buyer or "",
+                sale.player_name,
+                "player already sold; row not applied",
+            )
             continue
 
         if sale.status == "UNSOLD":
             if sale.buyer is not None or sale.price is not None:
-                record(sale.seq, CheckResult(
-                    "sale_outcome", FAIL, "unsold player has a buyer or price",
-                    sale.buyer or "", sale.player_name,
-                    {"buyer": sale.buyer, "price": sale.price}), "sale")
+                record(
+                    sale.seq,
+                    CheckResult(
+                        "sale_outcome",
+                        FAIL,
+                        "unsold player has a buyer or price",
+                        sale.buyer or "",
+                        sale.player_name,
+                        {"buyer": sale.buyer, "price": sale.price},
+                    ),
+                    "sale",
+                )
             player_status[sale.player_id] = "UNSOLD"
             continue
 
@@ -173,7 +222,9 @@ def replay(auction: Auction, rules: RuleSet | None = None) -> ReplayResult:
             continue  # data problem already recorded; not applied
         team = teams[sale.buyer]
         cand = Candidate(sale.origin, sale.base_price, sale.price)
-        for result in purchase_check(team.state(), cand, rules, sale.buyer, sale.player_name):
+        for result in purchase_check(
+            team.state(), cand, rules, sale.buyer, sale.player_name
+        ):
             record(sale.seq, result, "sale")
 
         team.size += 1
@@ -193,11 +244,18 @@ def replay(auction: Auction, rules: RuleSet | None = None) -> ReplayResult:
         count = sum(1 for p in res.data_problems if p.team == code)
         result = final_squad_check(t.state(), rules, code)
         if result.status == FAIL and count:
-            result = CheckResult(result.rule, result.status,
-                                 f"{result.reason} (team has {count} data problems)",
-                                 code, "", result.figures)
+            result = CheckResult(
+                result.rule,
+                result.status,
+                f"{result.reason} (team has {count} data problems)",
+                code,
+                "",
+                result.figures,
+            )
         record(None, result, "final")
-        res.finals[code] = TeamFinal(t.purse, t.size, t.overseas, t.unknown_origin > 0, count)
+        res.finals[code] = TeamFinal(
+            t.purse, t.size, t.overseas, t.unknown_origin > 0, count
+        )
         published = auction.teams[code].published_final_purse
         if published is not None and t.purse != published:
             res.purse_questions.append(PurseQuestion(code, t.purse, published))

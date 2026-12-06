@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    name: Tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv python install ${{ matrix.python }}
+      - run: uv run --python ${{ matrix.python }} pytest -q
+
+  checks:
+    name: Lint, rules, replay report, dataset
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Lint
+        run: uvx ruff check src tests scripts
+      - name: Format
+        run: uvx ruff format --check src tests scripts
+      - name: Rule files load with sources
+        run: |
+          uv run python -c "
+          from auction.rules import load_rules
+          for year in (2026, 2027):
+              load_rules(year)
+              print(year, 'loads')
+          "
+      - name: Dataset cross-checks
+        run: uv run python scripts/check_2026_dataset.py
+      - name: Committed replay report is current
+        run: |
+          uv run python -m auction replay data/2026 --out "$RUNNER_TEMP/report.md"
+          diff reports/2026-mini-auction-replay.md "$RUNNER_TEMP/report.md"

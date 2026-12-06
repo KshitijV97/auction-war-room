@@ -16,17 +16,27 @@ RAW = ROOT / "data" / "raw" / "2026"
 OUT = ROOT / "data" / "2026"
 
 TEAMS = {
-    "Chennai Super Kings": "CSK", "Delhi Capitals": "DC", "Gujarat Titans": "GT",
-    "Kolkata Knight Riders": "KKR", "Lucknow Super Giants": "LSG", "Mumbai Indians": "MI",
-    "Punjab Kings": "PBKS", "Rajasthan Royals": "RR", "Royal Challengers Bengaluru": "RCB",
+    "Chennai Super Kings": "CSK",
+    "Delhi Capitals": "DC",
+    "Gujarat Titans": "GT",
+    "Kolkata Knight Riders": "KKR",
+    "Lucknow Super Giants": "LSG",
+    "Mumbai Indians": "MI",
+    "Punjab Kings": "PBKS",
+    "Rajasthan Royals": "RR",
+    "Royal Challengers Bengaluru": "RCB",
     "Sunrisers Hyderabad": "SRH",
 }
 
 
 # iplt20.com spelling -> Wikipedia spelling, for the six names that differ.
 NAME_FIXES = {
-    "Auqib Dar": "Auqib Nabi", "Lungisani Ngidi": "Lungi Ngidi", "Aman Rao Perala": "Aman Rao",
-    "Prithviraj Yarra": "Prithviraj", "Pravin Dubey": "Praveen Dubey", "Sahil Parakh": "Sahil Parekh",
+    "Auqib Dar": "Auqib Nabi",
+    "Lungisani Ngidi": "Lungi Ngidi",
+    "Aman Rao Perala": "Aman Rao",
+    "Prithviraj Yarra": "Prithviraj",
+    "Pravin Dubey": "Praveen Dubey",
+    "Sahil Parakh": "Sahil Parekh",
 }
 
 
@@ -64,7 +74,10 @@ def main():
     # Wisden pre-auction purse (crore) and open slots.
     wt = pd.read_html(RAW / "wisden_auction_explainer.html")
     purses = {TEAMS[r[0]]: float(r[1]) for r in wt[0].iloc[1:].itertuples(index=False)}
-    slots = {TEAMS[r[0]]: (int(r[1]), int(r[2])) for r in wt[1].iloc[1:].itertuples(index=False)}
+    slots = {
+        TEAMS[r[0]]: (int(r[1]), int(r[2]))
+        for r in wt[1].iloc[1:].itertuples(index=False)
+    }
 
     sold_rows, missing = [], []
     for p in sold:
@@ -78,23 +91,48 @@ def main():
 
     rows = []
     for serial, p in sold_rows:
-        rows.append({
-            "seq": serial, "player_id": p["id"], "player_name": p["displayName"], "status": "SOLD",
-            "buyer": p["soldTeam"]["shortName"], "price_lakh": lakh(p["winningBid"]),
-            "base_price_lakh": lakh(p["basePrice"]),
-            "origin": "overseas" if p["isOverseas"] else "indian", "role": p["role"],
-            "capped": "capped" if p["capped"] else "uncapped",
-        })
+        rows.append(
+            {
+                "seq": serial,
+                "player_id": p["id"],
+                "player_name": p["displayName"],
+                "status": "SOLD",
+                "buyer": p["soldTeam"]["shortName"],
+                "price_lakh": lakh(p["winningBid"]),
+                "base_price_lakh": lakh(p["basePrice"]),
+                "origin": "overseas" if p["isOverseas"] else "indian",
+                "role": p["role"],
+                "capped": "capped" if p["capped"] else "uncapped",
+            }
+        )
     base_seq = 1000  # unsold pool has no lot order; placed after all sold rows
     for i, p in enumerate(unsold):
-        rows.append({
-            "seq": base_seq + i, "player_id": p["id"], "player_name": p["displayName"],
-            "status": "UNSOLD", "buyer": "", "price_lakh": "", "base_price_lakh": lakh(p["basePrice"]),
-            "origin": "overseas" if p["isOverseas"] else "indian", "role": p["role"],
-            "capped": "capped" if p["capped"] else "uncapped",
-        })
-    cols = ["seq", "player_id", "player_name", "status", "buyer", "price_lakh",
-            "base_price_lakh", "origin", "role", "capped"]
+        rows.append(
+            {
+                "seq": base_seq + i,
+                "player_id": p["id"],
+                "player_name": p["displayName"],
+                "status": "UNSOLD",
+                "buyer": "",
+                "price_lakh": "",
+                "base_price_lakh": lakh(p["basePrice"]),
+                "origin": "overseas" if p["isOverseas"] else "indian",
+                "role": p["role"],
+                "capped": "capped" if p["capped"] else "uncapped",
+            }
+        )
+    cols = [
+        "seq",
+        "player_id",
+        "player_name",
+        "status",
+        "buyer",
+        "price_lakh",
+        "base_price_lakh",
+        "origin",
+        "role",
+        "capped",
+    ]
     with open(OUT / "sales.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
@@ -102,12 +140,26 @@ def main():
 
     with open(OUT / "teams.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["team", "starting_purse", "retained_count", "retained_overseas",
-                    "published_final_purse"])
+        w.writerow(
+            [
+                "team",
+                "starting_purse",
+                "retained_count",
+                "retained_overseas",
+                "published_final_purse",
+            ]
+        )
         for code in TEAMS.values():
             total_slots, os_slots = slots[code]
-            w.writerow([code, lakh(purses[code]), 25 - total_slots, 8 - os_slots,
-                        lakh(final[code]["purseRemaining"])])
+            w.writerow(
+                [
+                    code,
+                    lakh(purses[code]),
+                    25 - total_slots,
+                    8 - os_slots,
+                    lakh(final[code]["purseRemaining"]),
+                ]
+            )
 
     with open(OUT / "team_aliases.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
@@ -130,8 +182,12 @@ def main():
             "Unsold file has 292 players, not the 79 the plan expected; the extra are registered players never sold.",
         ],
     }
-    (OUT / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"sold={len(sold_rows)} unsold={len(unsold)} starting purses={sum(purses.values()):.2f} Cr")
+    (OUT / "meta.json").write_text(
+        json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    print(
+        f"sold={len(sold_rows)} unsold={len(unsold)} starting purses={sum(purses.values()):.2f} Cr"
+    )
 
 
 if __name__ == "__main__":

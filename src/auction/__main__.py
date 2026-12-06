@@ -11,7 +11,9 @@ from .rules import load_rules
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="auction")
     sub = parser.add_subparsers(dest="command", required=True)
-    rp = sub.add_parser("replay", help="replay a recorded auction and write a Markdown report")
+    rp = sub.add_parser(
+        "replay", help="replay a recorded auction and write a Markdown report"
+    )
     rp.add_argument("dataset", type=Path)
     rp.add_argument("--out", type=Path, help="output path (default: stdout)")
     args = parser.parse_args(argv)

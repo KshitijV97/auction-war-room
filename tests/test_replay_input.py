@@ -13,8 +13,11 @@ def test_clean_fixture_loads(make_dataset):
 
 
 def test_alias_resolution(make_dataset):
-    a = load_auction(make_dataset([
-        sale_row(1, buyer="RCB"), sale_row(2, buyer="Royal Challengers Bengaluru")]))
+    a = load_auction(
+        make_dataset(
+            [sale_row(1, buyer="RCB"), sale_row(2, buyer="Royal Challengers Bengaluru")]
+        )
+    )
     assert a.sales[0].buyer == a.sales[1].buyer == "RCB"
 
 
@@ -41,8 +44,14 @@ def test_missing_origin_is_data_problem(make_dataset):
 
 
 def test_money_formats_agree(make_dataset):
-    a = load_auction(make_dataset([sale_row(1, price="₹0.75 Cr", base="30"),
-                                   sale_row(2, price="75", base="30")]))
+    a = load_auction(
+        make_dataset(
+            [
+                sale_row(1, price="₹0.75 Cr", base="30"),
+                sale_row(2, price="75", base="30"),
+            ]
+        )
+    )
     assert a.sales[0].price == a.sales[1].price == 75
 
 

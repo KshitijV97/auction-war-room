@@ -8,7 +8,12 @@ from pathlib import Path
 from .money import MoneyParseError, parse_lakh
 from .rules import RuleError, load_rules
 
-_ORIGINS = {"overseas": "overseas", "foreign": "overseas", "indian": "indian", "india": "indian"}
+_ORIGINS = {
+    "overseas": "overseas",
+    "foreign": "overseas",
+    "indian": "indian",
+    "india": "indian",
+}
 
 
 class LoadError(ValueError):
@@ -57,7 +62,9 @@ def _read_csv(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
-def _money(raw: str | None, label: str, problems: list[str], required: bool = True) -> int | None:
+def _money(
+    raw: str | None, label: str, problems: list[str], required: bool = True
+) -> int | None:
     raw = (raw or "").strip()
     if not raw:
         if required:
@@ -97,11 +104,17 @@ def load_auction(directory: str | Path) -> Auction:
         code = row["team"].strip()
         teams[code] = Team(
             code=code,
-            starting_purse=_money(row.get("starting_purse"), "starting purse", problems),
+            starting_purse=_money(
+                row.get("starting_purse"), "starting purse", problems
+            ),
             retained_count=_int(row.get("retained_count")),
             retained_overseas=_int(row.get("retained_overseas")),
             published_final_purse=_money(
-                row.get("published_final_purse"), "published final purse", problems, required=False),
+                row.get("published_final_purse"),
+                "published final purse",
+                problems,
+                required=False,
+            ),
             problems=tuple(problems),
         )
 
@@ -120,7 +133,9 @@ def load_auction(directory: str | Path) -> Auction:
         parsed.append((seq, row))
     for seq, lines in seq_rows.items():
         if len(lines) > 1:
-            raise LoadError(f"sales.csv: duplicate seq {seq} at rows {', '.join(map(str, lines))}")
+            raise LoadError(
+                f"sales.csv: duplicate seq {seq} at rows {', '.join(map(str, lines))}"
+            )
 
     sales = []
     for seq, row in sorted(parsed, key=lambda p: p[0]):
@@ -162,8 +177,22 @@ def load_auction(directory: str | Path) -> Auction:
         if not pid:
             problems.append("missing player_id")
             pid = f"name:{name}"
-        sales.append(Sale(seq, pid, name, status, buyer, buyer_raw, price, base,
-                          origin, role, capped, tuple(problems)))
+        sales.append(
+            Sale(
+                seq,
+                pid,
+                name,
+                status,
+                buyer,
+                buyer_raw,
+                price,
+                base,
+                origin,
+                role,
+                capped,
+                tuple(problems),
+            )
+        )
 
     return Auction(
         year=year,

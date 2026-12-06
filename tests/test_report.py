@@ -11,7 +11,9 @@ SMALL = FIXTURES / "small"
 def test_report_matches_expected_file(tmp_path):
     out = tmp_path / "r.md"
     assert main(["replay", str(SMALL), "--out", str(out)]) == 0
-    assert out.read_text(encoding="utf-8") == (FIXTURES / "small_expected_report.md").read_text(encoding="utf-8")
+    assert out.read_text(encoding="utf-8") == (
+        FIXTURES / "small_expected_report.md"
+    ).read_text(encoding="utf-8")
 
 
 def test_report_lists_violation_details(capsys):
@@ -30,8 +32,15 @@ def test_violations_exit_zero_and_load_error_exits_nonzero(make_dataset, capsys)
 def test_rule_sources_section_lists_every_value(capsys):
     main(["replay", str(SMALL)])
     text = capsys.readouterr().out
-    for name in ("purse_lakh", "squad_min", "squad_max", "overseas_cap",
-                 "min_base_price_lakh", "increment_tiers", "reserve_rule"):
+    for name in (
+        "purse_lakh",
+        "squad_min",
+        "squad_max",
+        "overseas_cap",
+        "min_base_price_lakh",
+        "increment_tiers",
+        "reserve_rule",
+    ):
         assert f"| {name} |" in text
     assert "| spec |" in text
 

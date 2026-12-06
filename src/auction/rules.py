@@ -8,8 +8,13 @@ from pathlib import Path
 RULES_DIR = Path(__file__).resolve().parents[2] / "rules"
 SOURCE_TYPES = {"official", "secondary", "spec", "assumption"}
 _FIELDS = (
-    "purse_lakh", "squad_min", "squad_max", "overseas_cap",
-    "min_base_price_lakh", "increment_tiers", "reserve_rule",
+    "purse_lakh",
+    "squad_min",
+    "squad_max",
+    "overseas_cap",
+    "min_base_price_lakh",
+    "increment_tiers",
+    "reserve_rule",
 )
 
 
