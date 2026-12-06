@@ -66,5 +66,5 @@ None.
 | squad_max | 25 | secondary | Wisden, IPL 2026 explainer (squad bounds); ipl_auction_system_specification.md §4 Hard Constraints |
 | overseas_cap | 8 | secondary | Wisden, IPL 2026 explainer (overseas cap); ipl_auction_system_specification.md §4 Hard Constraints |
 | min_base_price_lakh | 30 | secondary | mumbaiindians.com, 2026 purse explainer (₹30 L lowest base-price slab) |
-| increment_tiers | [0,100) +5L; [100,200) +10L; [200,500) +20L; [500,∞) +25L | secondary | mykhel, IPL 2025 auction rules explainer (increment ladder) |
+| increment_tiers | [0,100) +5L; [100,200) +10L; [200,∞) +20L | assumption | Inferred from the 2026 replay: all 77 official sold prices on iplt20.com (/api/bff/auction/2026/sold) are reachable from base price only with a +20L step at and above ₹2 Cr; the earlier +25L tier at ₹5 Cr (mykhel, IPL 2025 auction rules explainer) left 9 sold prices unreachable. Matches the older published +20L variant; no official rulebook found. See reports/2026-mini-auction-replay.md, Findings. |
 | reserve_rule | min_base_price_per_open_slot | spec | ipl_auction_system_specification.md §4 Hard Constraints (Minimum Remaining Budget) |

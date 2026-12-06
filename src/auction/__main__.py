@@ -22,7 +22,9 @@ def main(argv=None) -> int:
         print(f"load error: {exc}", file=sys.stderr)
         return 1
     rules = load_rules(auction.year)
-    text = render_report(auction, replay(auction, rules), rules)
+    notes = args.dataset / "findings.md"
+    findings = notes.read_text(encoding="utf-8") if notes.exists() else ""
+    text = render_report(auction, replay(auction, rules), rules, findings)
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(text, encoding="utf-8")

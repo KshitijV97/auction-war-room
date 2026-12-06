@@ -37,7 +37,7 @@ def _finding_line(f: Finding) -> str:
             f"{r.reason} ({_fmt_figures(r.figures)}){tags}")
 
 
-def render_report(auction: Auction, result: ReplayResult, rules: RuleSet) -> str:
+def render_report(auction: Auction, result: ReplayResult, rules: RuleSet, findings: str = "") -> str:
     out = [f"# Replay report: {auction.year} auction", ""]
     violations = result.violations
     roots = [f for f in violations if not f.result.follow_on]
@@ -95,4 +95,6 @@ def render_report(auction: Auction, result: ReplayResult, rules: RuleSet) -> str
             value = "; ".join(f"[{t.lower},{t.upper if t.upper is not None else '∞'}) +{t.step}L"
                               for t in value)
         out.append(f"| {name} | {value} | {src.source_type} | {src.source} |")
+    if findings.strip():
+        out += ["", "## Findings", "", findings.strip()]
     return "\n".join(out) + "\n"

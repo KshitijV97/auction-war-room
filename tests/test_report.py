@@ -33,3 +33,10 @@ def test_rule_sources_section_lists_every_value(capsys):
                  "min_base_price_lakh", "increment_tiers", "reserve_rule"):
         assert f"| {name} |" in text
     assert "| spec |" in text
+
+
+def test_findings_file_is_appended(make_dataset, capsys):
+    d = make_dataset([sale_row(1)])
+    (d / "findings.md").write_text("Rule X was wrong.\n")
+    assert main(["replay", str(d)]) == 0
+    assert capsys.readouterr().out.rstrip().endswith("## Findings\n\nRule X was wrong.")
