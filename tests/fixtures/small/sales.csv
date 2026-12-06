@@ -1,0 +1,4 @@
+seq,player_id,player_name,status,buyer,price_lakh,base_price_lakh,origin,role,capped
+1,p1,Player 1,SOLD,CSK,200,200,overseas,Batter,capped
+2,p2,Player 2,SOLD,MI,100,100,,Batter,capped
+3,p3,Player 3,UNSOLD,,,50,indian,Batter,capped
