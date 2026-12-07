@@ -45,11 +45,11 @@ At the 2025 cutoff:
 
 ## Per-season scores
 
-| Season | Players | Share from prior | Model Spearman | Baseline Spearman |
-|---|---|---|---|---|
-| 2023 | 228 | 0.092 | 0.509 | 0.455 |
-| 2024 | 223 | 0.049 | 0.498 | 0.507 |
-| 2025 | 227 | 0.123 | 0.655 | 0.613 |
+| Season | Players | Share from prior | Model Spearman | Baseline Spearman | Hybrid Spearman |
+|---|---|---|---|---|---|
+| 2023 | 228 | 0.092 | 0.509 | 0.455 | 0.474 |
+| 2024 | 223 | 0.049 | 0.498 | 0.507 | 0.491 |
+| 2025 | 227 | 0.123 | 0.655 | 0.613 | 0.592 |
 
 ## Components
 
@@ -63,7 +63,8 @@ Per-match is the Spearman of predicted vs realised points per match on players w
 
 ## Verdict
 
-- **not usable**: The model does not beat the baseline in all three seasons. The interface serves the baseline instead (R18).
+- **not usable**: The model does not beat the baseline in all three seasons (R18).
+- **Served**: the baseline. The one hybrid candidate (remediation F4: last-season points per appearance times expected matches) does not beat it in all three seasons either.
 
 ## FMV rate
 

@@ -125,3 +125,35 @@ class BaselineModel:
                 )
             )
         return predictions
+
+
+class HybridModel(BaselineModel):
+    """Remediation F4's one candidate: the baseline's per-match rate times expected matches.
+
+    Where the baseline would serve last IPL season's total, the hybrid serves
+    that season's points per appearance times the matches model's estimate.
+    The other two tiers are the baseline's, which already use expected matches.
+    """
+
+    def _points(self, rows, player, cutoff, year, factors, matches):
+        last = [
+            row
+            for row in rows
+            if row.competition == IPL and row.season == str(year - 1)
+        ]
+        if last:
+            return sum(row.points for row in last) / len(last) * matches
+        return super()._points(rows, player, cutoff, year, factors, matches)
+
+
+def make_model(kind: str, train: list[SeasonData]):
+    """The valuation predictor for a source name: model, hybrid or baseline."""
+    from .model import ValuationModel
+
+    if kind == "model":
+        return ValuationModel(train)
+    if kind == "hybrid":
+        return HybridModel(train)
+    if kind == "baseline":
+        return BaselineModel(train)
+    raise ValueError(f"unknown valuation source {kind!r}")

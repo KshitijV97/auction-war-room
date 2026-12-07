@@ -119,3 +119,9 @@ def test_liquidity_curve_needs_liquidity():
     with pytest.raises(ValueError, match="liquidity"):
         curve.value(10.0)
     assert curve.value(10.0, liquidity=3.0) == pytest.approx(30.0)
+
+
+def test_served_field_picks_the_hybrid():
+    curve = {"form": "linear", "a": 0.0, "b": 1.0}
+    source, _ = choose({**VERDICT, "served": "hybrid", "fmv_curve": curve})
+    assert source == "hybrid"
