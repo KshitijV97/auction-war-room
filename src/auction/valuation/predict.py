@@ -58,6 +58,11 @@ def train_years_for(year: int) -> tuple[int, ...]:
 
 
 def choose(verdict: dict) -> tuple[str, float]:
+    """U7/KTD19: read the committed verdict and its single rate.
+
+    One rate is fitted on the 2023 and 2024 mini auctions and served for every
+    pool, so a past pool's FMV uses that same global rate.
+    """
     source = "model" if verdict.get("verdict") == "usable" else "baseline"
     return source, float(verdict["fmv_rate"][source])
 

@@ -127,7 +127,7 @@ def strength_factors(rows: list[MatchRow], cutoff: date) -> dict[str, float]:
         for player in players:
             comp_rate = per_match(comp, player)
             ipl_rate = per_match(IPL, player)
-            if comp_rate and ipl_rate is not None:
+            if comp_rate is not None and ipl_rate is not None:
                 ratios.append(ipl_rate / comp_rate)
         if len(ratios) >= MIN_OVERLAP_PLAYERS:
             factors[comp] = statistics.median(ratios)

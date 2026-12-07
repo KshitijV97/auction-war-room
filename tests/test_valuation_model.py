@@ -10,6 +10,7 @@ from valuation_helpers import meta, player, row, season, spell
 from auction.valuation.holdout import HoldoutError
 from auction.valuation.model import (
     ValuationModel,
+    _no_history,
     clip_matches,
     infer_overseas,
     infer_role,
@@ -59,6 +60,13 @@ def test_older_matches_count_less_and_sit_closer_to_the_prior():
 def test_expected_matches_are_clipped():
     assert clip_matches(-1) == 0
     assert clip_matches(20) == 16
+
+
+def test_a_match_on_the_auction_date_is_not_history():
+    rows = spell("p1", "ipl", 1, CUT.isoformat(), 50)
+    assert weighted_match_count(rows, CUT) == 0
+    assert per_match_estimate(rows, CUT, {"ipl": 1.0}, 0) == 0
+    assert _no_history(rows, "p1", CUT) is True
 
 
 def _prior_model():

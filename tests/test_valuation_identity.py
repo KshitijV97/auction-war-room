@@ -29,6 +29,31 @@ def test_scorecard_initials_match_a_full_name():
     assert report.matched == {"p1": "c1"}
 
 
+def test_two_players_sharing_a_loose_key_stay_unmatched():
+    roster = people(c1="M Rahman")
+    report = match_players(
+        [
+            PoolPlayer("p1", "Mujeeb Rahman"),
+            PoolPlayer("p2", "Mustafizur Rahman"),
+        ],
+        roster,
+        active_ids={"c1"},
+        overrides={},
+    )
+    assert report.matched == {}
+
+
+def test_a_loose_match_cannot_reuse_an_exact_players_id():
+    roster = people(c1="A Player")
+    report = match_players(
+        [PoolPlayer("p1", "A Player"), PoolPlayer("p2", "Aarav Player")],
+        roster,
+        active_ids={"c1"},
+        overrides={},
+    )
+    assert report.matched == {"p1": "c1"}
+
+
 def test_register_key_is_not_used_for_identity():
     # key_pulse values are small integers that collide with feed ids and point
     # at different people (U3 one-off check), so matching must ignore them.

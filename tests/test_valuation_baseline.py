@@ -54,6 +54,22 @@ def test_player_without_history_falls_back_to_the_role_prior():
     model = BaselineModel([train])
     prediction = model.predict([player("q")], history, CUT, 2023)[0]
     assert prediction.season_points[1] == pytest.approx(500)
+    assert prediction.no_history is True
+
+
+def test_a_matched_player_is_not_flagged_no_history():
+    history = spell("t", "sma", 10, "2022-06-01", 50)
+    train = season(
+        2023,
+        {"t": meta()},
+        {"t": 500},
+        {"t": 10},
+        history,
+        cutoff=CUT,
+    )
+    model = BaselineModel([train])
+    prediction = model.predict([player("t")], history, CUT, 2023)[0]
+    assert prediction.no_history is False
 
 
 def test_baseline_quantiles_are_ordered():

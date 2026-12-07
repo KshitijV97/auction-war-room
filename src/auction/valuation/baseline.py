@@ -19,6 +19,7 @@ from .model import (
     Prior,
     SeasonData,
     _features,
+    _no_history,
     clip_matches,
     fit_matches_model,
     quantiles,
@@ -118,7 +119,7 @@ class BaselineModel:
                     matches,
                     rate,
                     (q10, q50, q90),
-                    False,
+                    _no_history(rows, player.cricsheet_id, cutoff),
                     player.role,
                     player.overseas,
                 )

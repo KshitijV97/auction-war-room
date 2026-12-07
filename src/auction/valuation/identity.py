@@ -14,11 +14,12 @@ stores full names (``Ben Stokes``). Matching is:
 1. an exact normalised full name, unique among people active in the two years
    before the auction;
 2. otherwise the surname plus the first initial, unique among the same people
-   (``Ben Stokes`` -> ``BA Stokes``);
+   and unique within the year's pool (``Ben Stokes`` -> ``BA Stokes``), with a
+   Cricsheet id used at most once per pool;
 3. otherwise the hand-checked override file, which wins over both.
 
 A name shared by two active people stays unmatched. Measured sold-player match
-rates are 85% (2023), 68% (2024), 69% (2025) and 55% (2026); unmatched players
+rates are 79% (2023), 65% (2024), 69% (2025) and 55% (2026); unmatched players
 get the R10 prior instead of a guessed link.
 
 The auction date is an input rather than imported from U4 so this module stays
@@ -115,7 +116,12 @@ def match_players(
     overrides: dict[str, str],
     year: int | None = None,
 ) -> MatchReport:
-    """Match on exact name, then surname and first initial, with overrides first."""
+    """Match on exact name, then a pool-unique surname and first initial.
+
+    Overrides win. The loose tier only fires when exactly one pool player uses
+    the key and that Cricsheet id is not already claimed by an exact match or
+    override, so two different feed players can never share one id.
+    """
     by_name: dict[str, list[str]] = {}
     by_surname: dict[tuple[str, str], list[str]] = {}
     for cricsheet_id, person in people.items():
@@ -126,20 +132,34 @@ def match_players(
             (surname_key(person.name), first_initial(person.name)), []
         ).append(cricsheet_id)
 
-    links = []
+    resolved = []
     for player in players:
         cricsheet_id = overrides.get(player.player_id)
+        kind = "override"
         if cricsheet_id is None:
             exact = by_name.get(norm(player.name), [])
             if len(exact) == 1:
-                cricsheet_id = exact[0]
-            elif not exact:
-                loose = by_surname.get(
-                    (surname_key(player.name), first_initial(player.name)), []
-                )
-                if len(loose) == 1:
-                    cricsheet_id = loose[0]
-        links.append(Link(year, player.player_id, player.name, cricsheet_id))
+                cricsheet_id, kind = exact[0], "exact"
+            else:
+                kind = "ambiguous" if exact else "none"
+        resolved.append([player, cricsheet_id, kind])
+
+    used = {cid for _, cid, _ in resolved if cid}
+    groups: dict[tuple[str, str], list[int]] = {}
+    for index, (player, _, kind) in enumerate(resolved):
+        if kind == "none":
+            key = (surname_key(player.name), first_initial(player.name))
+            groups.setdefault(key, []).append(index)
+    for key, indexes in groups.items():
+        candidates = by_surname.get(key, [])
+        if len(indexes) == 1 and len(candidates) == 1 and candidates[0] not in used:
+            resolved[indexes[0]][1] = candidates[0]
+            used.add(candidates[0])
+
+    links = [
+        Link(year, player.player_id, player.name, cricsheet_id)
+        for player, cricsheet_id, _ in resolved
+    ]
     return MatchReport(year, tuple(links))
 
 

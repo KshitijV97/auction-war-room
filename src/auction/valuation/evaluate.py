@@ -6,6 +6,7 @@ count as beating it (KTD3, KTD19).
 """
 
 import csv
+import math
 from collections import Counter
 from dataclasses import dataclass
 from statistics import mean
@@ -34,10 +35,11 @@ class SeasonScore:
 
 
 def spearman(x: list[float], y: list[float]) -> float:
-    if len(x) < 2:
+    if len(x) < 2 or len(set(x)) < 2 or len(set(y)) < 2:
         return 0.0
     rho, _ = spearmanr(x, y)
-    return float(rho)
+    value = float(rho)
+    return value if math.isfinite(value) else 0.0
 
 
 def decide_verdict(folds: list[tuple[float, float]]) -> str:

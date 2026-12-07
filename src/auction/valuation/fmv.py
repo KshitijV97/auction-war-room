@@ -10,7 +10,7 @@ RateInput = tuple[float, float]  # price in lakh, predicted season points
 
 def fit_rate(
     players: Iterable[RateInput],
-    years: Iterable[int] = (),
+    years: Iterable[int],
     no_history: Iterable[bool] | None = None,
 ) -> float:
     """Median price per predicted season point over sold players with history.

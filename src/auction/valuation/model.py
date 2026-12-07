@@ -155,9 +155,9 @@ def weighted_match_count(
 ) -> float:
     total = 0.0
     for row in rows:
-        age = (cutoff - row.date).days
-        if age < 0:
+        if row.date >= cutoff:
             continue
+        age = (cutoff - row.date).days
         if days is not None and age > days:
             continue
         total += recency_weight(age)
@@ -170,9 +170,9 @@ def weighted_mean_points(
     weighted = 0.0
     weights = 0.0
     for row in rows:
-        age = (cutoff - row.date).days
-        if age < 0:
+        if row.date >= cutoff:
             continue
+        age = (cutoff - row.date).days
         weight = recency_weight(age)
         weighted += weight * row.points * factors.get(row.competition, 1.0)
         weights += weight
@@ -199,7 +199,7 @@ def _no_history(rows: list[MatchRow], cid: str | None, cutoff: date) -> bool:
     if cid is None:
         return True
     start = years_before(cutoff, NO_HISTORY_YEARS)
-    recent = sum(1 for row in rows if row.date >= start)
+    recent = sum(1 for row in rows if start <= row.date < cutoff)
     return recent < NO_HISTORY_MATCHES
 
 

@@ -30,6 +30,10 @@ def test_spearman_is_one_for_a_rising_pair_and_minus_one_for_a_falling_pair():
     assert spearman([1, 2, 3], [30, 20, 10]) == pytest.approx(-1.0)
 
 
+def test_constant_input_does_not_produce_nan():
+    assert spearman([1, 1, 1], [1, 2, 3]) == 0.0
+
+
 def _scores(predictions):
     return component_scores(
         predictions,

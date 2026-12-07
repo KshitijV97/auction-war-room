@@ -78,6 +78,8 @@ def test_quantiles_are_ordered_and_fmv_scales_the_median():
         f10, f50, f90 = row.fmv_lakh
         assert 0 <= f10 <= f50 <= f90
         assert f50 == pytest.approx(rate * q50)
+    assert rows[1].no_history is True
+    assert rows[0].no_history is False
 
 
 def test_train_years_leave_out_a_past_pools_own_season():
