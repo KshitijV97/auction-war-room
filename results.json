@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-07",
-  "commit": "78652d4",
+  "commit": "4bc434d",
   "band_model": "the base-price-band lookup",
   "auctions": {
     "2023": {
@@ -5384,7 +5384,7 @@
       "reason": "usable by M5. The model beats its baseline on log_loss in both the 2023 and 2024 folds."
     },
     {
-      "name": "P(sold)",
+      "name": "P(sold | shortlisted)",
       "status": "usable",
       "reason": "usable by M5. The model beats its baseline on log_loss in both the 2023 and 2024 folds."
     }

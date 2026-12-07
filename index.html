@@ -105,7 +105,7 @@
         <tbody>
           <tr><td>Which team buys?</td><td>Usable, narrowly. It beats picking uniformly among teams that could legally buy, and ranks the real buyer in its top three about 36% of the time in 2023 against 24% for the baseline.</td></tr>
           <tr><td>What price band?</td><td>Not better than a simple lookup by base price. It loses 2023 and only narrowly wins 2024, so it fails the rule that a model must win both test auctions.</td></tr>
-          <tr><td>Will the player sell?</td><td>The model narrowly beats a base-price lookup in both verdict folds, conditional on the feed pool being the shortlist. That membership still needs player-by-player verification. The frozen 2026 run did not score this later model.</td></tr>
+          <tr><td>Will the player sell?</td><td>P(sold | shortlisted): the model narrowly beats a base-price lookup in both verdict folds. Each year's pool was matched player by player to the official auction list, and only matched players are scored. The frozen 2026 run did not score this later model.</td></tr>
         </tbody>
       </table>
       <div class="finding">
@@ -126,14 +126,14 @@
         <p><strong>Review caught two quiet errors before merge.</strong> The fallback baseline never carried the no-history flag, which pulled prior-only players into its price rate, and two different players could share one Cricsheet id through the name fallback. Both changed real numbers, and both now have regression tests.</p>
       </div>
       <h3 id="the-2026-backtest">The 2026 backtest</h3>
-      <p>The code was frozen with a git tag, and the backtest refuses to run unless the checkout is exactly that commit with nothing changed. It scored the earlier pipeline once on the 2026 auction. The price model was its headline, while today's price output uses the baseline. The later shortlist model and FMV curve were not part of that frozen test.</p>
+      <p>The code was frozen with a git tag, and the backtest refuses to run unless the checkout is exactly that commit with nothing changed. It scored the earlier pipeline once on the 2026 auction. The price model was its headline, while today's price output uses the baseline. The later sale model and FMV curve were not part of that frozen test.</p>
       <table class="rules-table rules-table--outcomes">
         <thead><tr><th scope="col">Question</th><th scope="col">Result on 2026</th></tr></thead>
         <tbody>
           <tr><td>Which team buys?</td><td>The model beat uniform guessing across 77 sales. It ranked the real buyer in its top three 45% of the time, against 29% for the baseline.</td></tr>
           <tr><td>What price band?</td><td>The model lost to the lookup by base price, as it had in 2023. Its pinball loss was 0.242 against 0.213.</td></tr>
           <tr><td>How many season points?</td><td>Both did reasonably well at ranking 219 players. The model ranked them slightly better than the baseline, with a rank correlation of 0.58 against 0.55.</td></tr>
-          <tr><td>Will the player sell?</td><td>The frozen record predates the shortlist model, so it has no P(sold) score. The current model is usable on the 2023 to 2025 auctions; it cannot change the record.</td></tr>
+          <tr><td>Will the player sell?</td><td>The frozen record predates the sale model, so it has no P(sold) score. The current model is usable on the 2023 to 2025 auctions; it cannot change the record.</td></tr>
         </tbody>
       </table>
       <div class="finding">
@@ -141,7 +141,7 @@
       </div>
       <p>The samples are small, so differences of a few hundredths can be noise. People also read the 2026 auction data while building the replay, so the test was clean of model fitting but not of human eyes.</p>
       <div class="finding">
-        <p><strong>Before a bid ceiling:</strong> the project must confirm who was actually shortlisted, pin which auction years each served component learns from, and label players valued from a no-history prior. The 2026 pool links only 46% of players to ball-by-ball history.</p>
+        <p><strong>Before a bid ceiling:</strong> the project has matched each pool to its official shortlist and pinned which auction years each served component learns from; it must still label players valued from a no-history prior. The 2026 pool links only 46% of players to ball-by-ball history.</p>
         <p>Think of the market band as a shelf of past prices for similar base-price tags, and the valuation as a rough scouting estimate. Neither tells a team what it should bid until the remaining purse, squad needs and uncertainty are combined. <a href="learn.html">The learning guide</a> explains the pieces with worked examples.</p>
       </div>
 
