@@ -125,6 +125,7 @@ TEMPLATE = """<!DOCTYPE html>
   <main id="content">
     <div class="column textbook">
 __BODY__
+      <p class="footer">Built by Kshitij Vengurlekar · <a href="https://kshitijv.vercel.app/" rel="noopener">Portfolio</a> · <a href="https://www.linkedin.com/in/kshitijv97/" rel="noopener">LinkedIn</a></p>
     </div>
   </main>
   <script data-goatcounter="https://kshitijv97.goatcounter.com/count"
