@@ -66,3 +66,31 @@ def test_diagnostic_run_scores_only_years_with_floor_lists():
     assert {r.test_year for r in results} == {2024, 2025}
     assert all(r.n > 0 for r in results)
     assert "log_loss" in results[0].model and "brier" in results[0].baseline
+
+
+def shortlist_year(y, n=60, seed=0):
+    """No floor list; the pool is the shortlist, so on_floor is None."""
+    from dataclasses import replace
+
+    floored = floor_year(y, floor=False, n=n, seed=seed)
+    examples = tuple(replace(e, on_floor=None) for e in floored.examples)
+    return replace(floored, examples=examples, shortlist=True)
+
+
+def test_shortlist_years_condition_on_the_whole_pool():
+    data = {y: shortlist_year(y) for y in (2023, 2024, 2025)}
+    assert evaluability(data, (2023, 2024, 2025)) == "verdict"
+    n, _ = score(SoldBaseline([data[2023]]), data[2024])
+    assert n == len(data[2024].examples)
+
+
+def test_a_year_with_no_floor_list_and_no_shortlist_is_left_out():
+    data = {2023: shortlist_year(2023), 2024: floor_year(2024, floor=False)}
+    assert evaluability(data, (2023, 2024)) == "not_evaluable"
+
+
+def test_floor_and_shortlist_years_are_never_mixed():
+    from auction.market.sold import usable_years
+
+    data = {2023: floor_year(2023), 2024: shortlist_year(2024), 2025: floor_year(2025)}
+    assert usable_years(data, (2023, 2024, 2025)) == (2023, 2025)

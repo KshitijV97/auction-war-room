@@ -3,6 +3,7 @@
   "auction_type": "mini",
   "floor_available": false,
   "capped_reliable": false,
+  "pool_is_shortlist": true,
   "row_order_is_lot_order": false,
   "sources": [
     "sales (sold): iplt20.com /api/bff/auction/2023/sold (official); seq is feed order, not lot order",
@@ -13,6 +14,7 @@
     "No floor list: the Wikipedia pages list sold players only and the feed's unsold list is the whole registered pool.",
     "No true lot order available.",
     "Feed capped status disagrees with the Wikipedia table for some players in both directions, so it is not a reliable auction-date value (see findings.md).",
-    "A feed row with basePrice 0 (2023 Shivam Singh) takes the year's lowest base-price slab."
+    "A feed row with basePrice 0 (2023 Shivam Singh) takes the year's lowest base-price slab.",
+    "The pool (sold plus the unsold feed, 402 players) matches the published auction shortlist of 405 in size, so pool_is_shortlist is true and P(sold) is P(sold | shortlisted)."
   ]
 }

@@ -58,9 +58,26 @@ class MarketYear:
     capped_reliable: bool
     teams: tuple[TeamRow, ...]
     examples: tuple[Example, ...]
+    shortlist: bool = False  # the pool is the auction shortlist (remediation F5)
 
     def sold(self) -> list[Example]:
         return [e for e in self.examples if e.outcome.sold]
+
+    @property
+    def p_sold_scope(self) -> str | None:
+        """What P(sold) conditions on: the floor list, else the shortlist, else nothing."""
+        if self.floor_available:
+            return "floor"
+        if self.shortlist:
+            return "shortlist"
+        return None
+
+    def p_sold_rows(self) -> list[Example]:
+        if self.p_sold_scope == "floor":
+            return [e for e in self.examples if e.on_floor]
+        if self.p_sold_scope == "shortlist":
+            return list(self.examples)
+        return []
 
 
 def load_market_year(year: int, data_dir: Path = DATA) -> MarketYear:
@@ -71,6 +88,7 @@ def load_market_year(year: int, data_dir: Path = DATA) -> MarketYear:
     mega = meta.get("auction_type") == "mega"
     floor_available = bool(meta.get("floor_available", False))
     capped_reliable = bool(meta.get("capped_reliable", False))
+    shortlist = bool(meta.get("pool_is_shortlist", False))
 
     floor_ids: set[str] = set()
     if floor_available:
@@ -102,7 +120,7 @@ def load_market_year(year: int, data_dir: Path = DATA) -> MarketYear:
             Example(player, Outcome(sold, s.price, s.buyer if sold else None), on_floor)
         )
     return MarketYear(
-        year, mega, floor_available, capped_reliable, teams, tuple(examples)
+        year, mega, floor_available, capped_reliable, teams, tuple(examples), shortlist
     )
 
 
