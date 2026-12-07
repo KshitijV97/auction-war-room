@@ -132,6 +132,32 @@ def _sales(year: int, data_dir) -> list[dict]:
         return [row for row in csv.DictReader(f) if row["status"] == "SOLD"]
 
 
+def sale_pairs(
+    rows: list[MatchRow],
+    year: int,
+    kind: str = "model",
+    data_dir=DATA,
+) -> list[tuple[float, float, bool]]:
+    """(price, predicted median season points, no-history) for each linked sold player.
+
+    Points come from a fit that leaves the auction's own season out (KTD20).
+    """
+    _, links, by_id = _predict(rows, year, VERDICT_SEASONS, data_dir, kind)
+    pairs = []
+    for sale in _sales(year, data_dir):
+        prediction = by_id.get(links.matched.get(sale["player_id"]))
+        if prediction is None:
+            continue
+        pairs.append(
+            (
+                float(sale["price_lakh"]),
+                prediction.season_points[1],
+                prediction.no_history,
+            )
+        )
+    return pairs
+
+
 def auction_rate(
     rows: list[MatchRow] | None = None,
     years: tuple[int, ...] = (2023, 2024),
@@ -142,16 +168,63 @@ def auction_rate(
     from .fmv import fit_rate
 
     rows = load_table() if rows is None else rows
-    pairs, flags = [], []
+    pairs = [p for year in years for p in sale_pairs(rows, year, kind, data_dir)]
+    return fit_rate(
+        [(price, points) for price, points, _ in pairs],
+        years=years,
+        no_history=[flag for _, _, flag in pairs],
+    )
+
+
+FMV_FOLDS = {2023: (2024,), 2024: (2023,)}  # test year -> fit years (F2)
+FMV_DIAGNOSTIC = (2025, (2023, 2024))
+FMV_SERVED_YEARS = (2023, 2024, 2026)  # the mini auctions; 2026 is recorded
+
+
+@dataclass(frozen=True)
+class FmvSelection:
+    folds: dict[int, dict[str, float]]  # test year -> form -> median abs log error
+    diagnostic: dict[str, float]
+    form: str
+    curve: "object"  # FmvCurve fitted on FMV_SERVED_YEARS
+
+
+def select_fmv_curve(
+    rows: list[MatchRow] | None = None, kind: str = "baseline", data_dir=DATA
+) -> FmvSelection:
+    """Score each FMV form on the F2 folds, pick by the fixed rule, fit it for serving."""
+    from .fmv import FORMS, auction_liquidity, choose_form, fit_curve, log_error
+
+    rows = load_table() if rows is None else rows
+    years = sorted(
+        {*FMV_FOLDS, *FMV_SERVED_YEARS, FMV_DIAGNOSTIC[0]}
+        | {y for fit in FMV_FOLDS.values() for y in fit}
+    )
+    inputs = {}
     for year in years:
-        _, links, by_id = _predict(rows, year, VERDICT_SEASONS, data_dir, kind)
-        for sale in _sales(year, data_dir):
-            prediction = by_id.get(links.matched.get(sale["player_id"]))
-            if prediction is None:
-                continue
-            pairs.append((float(sale["price_lakh"]), prediction.season_points[1]))
-            flags.append(prediction.no_history)
-    return fit_rate(pairs, years=years, no_history=flags)
+        liquidity = auction_liquidity(year, data_dir)
+        inputs[year] = [
+            (price, points, liquidity)
+            for price, points, no_history in sale_pairs(rows, year, kind, data_dir)
+            if not no_history
+        ]
+
+    def score(test: int, fit_years) -> dict[str, float]:
+        train = [row for y in fit_years for row in inputs[y]]
+        return {
+            form: log_error(fit_curve(form, train, fit_years), inputs[test])
+            for form in FORMS
+        }
+
+    folds = {test: score(test, fit) for test, fit in FMV_FOLDS.items()}
+    diagnostic = score(*FMV_DIAGNOSTIC)
+    form = choose_form(folds)
+    served = fit_curve(
+        form,
+        [row for y in FMV_SERVED_YEARS for row in inputs[y]],
+        FMV_SERVED_YEARS,
+    )
+    return FmvSelection(folds, diagnostic, form, served)
 
 
 def run_folds(

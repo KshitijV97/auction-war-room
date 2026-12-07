@@ -6,6 +6,7 @@ import pytest
 from valuation_helpers import meta, season, spell
 
 from auction.valuation.baseline import BaselineModel
+from auction.valuation.fmv import FmvCurve
 from auction.valuation.identity import PoolPlayer
 from auction.valuation.model import PlayerInput, ValuationModel
 from auction.valuation.predict import (
@@ -56,7 +57,9 @@ def test_usable_verdict_serves_the_model():
     train, history = _train()
     entries = [Entry("b1", "A Player", "x", "Batter", False, 30)]
     source, _ = choose({"verdict": "usable", "fmv_rate": {"model": 5.0}})
-    rows = value_entries(entries, train, history, CUT, 2023, source, 5.0)
+    rows = value_entries(
+        entries, train, history, CUT, 2023, source, FmvCurve.linear(5.0)
+    )
     expected = ValuationModel(train).predict(
         [PlayerInput("x", "Batter", False, 30)], history, CUT, 2023
     )[0]
@@ -70,14 +73,14 @@ def test_quantiles_are_ordered_and_fmv_scales_the_median():
         Entry("b1", "A Player", "x", "Batter", False, 30),
         Entry("b2", "Unknown", None, "All-Rounder", False, 30),
     ]
-    source, rate = choose(VERDICT)
-    rows = value_entries(entries, train, history, CUT, 2023, source, rate)
+    source, curve = choose(VERDICT)
+    rows = value_entries(entries, train, history, CUT, 2023, source, curve)
     for row in rows:
         q10, q50, q90 = row.season_points
         assert 0 <= q10 <= q50 <= q90
         f10, f50, f90 = row.fmv_lakh
         assert 0 <= f10 <= f50 <= f90
-        assert f50 == pytest.approx(rate * q50)
+        assert f50 == pytest.approx(2.0 * q50)
     assert rows[1].no_history is True
     assert rows[0].no_history is False
 
@@ -102,3 +105,17 @@ def test_an_explicit_2027_pool_needs_no_2027_data():
     )
     assert [row.name for row in rows] == ["Ghost Player"]
     assert rows[0].source == "baseline"
+
+
+def test_verdict_curve_is_served_over_the_rate():
+    verdict = {**VERDICT, "fmv_curve": {"form": "power", "a": 0.0, "b": 2.0}}
+    source, curve = choose(verdict)
+    assert source == "baseline"
+    assert curve.value(3.0) == pytest.approx(9.0)
+
+
+def test_liquidity_curve_needs_liquidity():
+    curve = FmvCurve("power_liquidity", 0.0, 1.0)
+    with pytest.raises(ValueError, match="liquidity"):
+        curve.value(10.0)
+    assert curve.value(10.0, liquidity=3.0) == pytest.approx(30.0)

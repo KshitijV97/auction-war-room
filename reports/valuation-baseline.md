@@ -74,6 +74,18 @@ The rate is the median of price over predicted season points on 2023 and 2024 so
 | Model | 0.669 | 1.142 |
 | Baseline | 1.192 | 1.681 |
 
+## FMV curve
+
+The served FMV is a curve, FMV = exp(a) * points^b, chosen by a rule fixed before scoring (remediation plan F2). linear is the rate above; power is a median regression of log price on log points; power_liquidity fits price divided by the auction's liquidity (lakh per open squad slot across the league) and multiplies it back. The error is the median absolute log(price / FMV) on the test auction's sold players with history. power_liquidity is chosen if it beats linear in both folds, then power, otherwise linear.
+
+| Test year | Fitted on | linear | power | power_liquidity |
+|---|---|---|---|---|
+| 2023 | 2024 | 1.181 | 1.077 | 1.055 |
+| 2024 | 2023 | 1.390 | 1.439 | 1.387 |
+| 2025 (diagnostic) | 2023, 2024 | 0.803 | 0.888 | 0.828 |
+
+Chosen: **power_liquidity**, refitted on 2023, 2024, 2026 for serving: a = -4.538, b = 0.803. An exponent below 1 means price per point falls as points rise, so the curve does not price stars above the flat rate. A median error of 1 is a factor of about e (2.7) either way: points explain price loosely, so ceilings should lean on the market price quantiles.
+
 ## Reading the numbers
 
 A season has 220 to 230 scored players, so a fold's Spearman moves by a few hundredths with a handful of players. The match rate is the share of pool players linked to ball-by-ball history; unmatched players take the role prior and are flagged. Treat small gaps as noise.
