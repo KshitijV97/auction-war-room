@@ -1,6 +1,6 @@
 {
-  "name": "Auction War Room: IPL 2027 Mini Auction analysis",
-  "short_name": "Auction War Room",
+  "name": "IPL Auction War Room",
+  "short_name": "IPL War Room",
   "start_url": "/auction-war-room/",
   "scope": "/auction-war-room/",
   "display": "standalone",

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About the Project: Modelling the IPL Auction with Open Data | IPL Auction War Room</title>
+  <meta name="description" content="How IPL Auction War Room models the IPL player auction: a rules engine, player valuation, market models for who sells, the price band and the buyer, and an honest 2026 backtest.">
+  <meta name="keywords" content="IPL auction model, IPL auction prediction, IPL auction analysis, cricket analytics">
+  <meta name="author" content="Kshitij Vengurlekar">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://kshitijv97.github.io/auction-war-room/project.html">
+  <meta name="theme-color" content="#1e3a2b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IPL Auction War Room">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Modelling the IPL auction: rules, valuation and market models">
+  <meta property="og:description" content="How IPL Auction War Room models the IPL player auction: a rules engine, player valuation, market models for who sells, the price band and the buyer, and an honest 2026 backtest.">
+  <meta property="og:url" content="https://kshitijv97.github.io/auction-war-room/project.html">
+  <meta property="og:image" content="https://kshitijv97.github.io/auction-war-room/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="IPL Auction War Room: IPL 2027 Mini Auction, by the numbers. 16 December 2026, ₹130 Cr purse, 10 teams.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Modelling the IPL auction: rules, valuation and market models">
+  <meta name="twitter:description" content="How IPL Auction War Room models the IPL player auction: a rules engine, player valuation, market models for who sells, the price band and the buyer, and an honest 2026 backtest.">
+  <meta name="twitter:image" content="https://kshitijv97.github.io/auction-war-room/assets/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://kshitijv97.github.io/auction-war-room/#website",
+      "name": "IPL Auction War Room",
+      "alternateName": [
+        "Auction War Room",
+        "IPL auction results and analysis"
+      ],
+      "url": "https://kshitijv97.github.io/auction-war-room/",
+      "description": "Open data and models for the IPL player auction.",
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://kshitijv97.github.io/auction-war-room/project.html#webpage",
+      "url": "https://kshitijv97.github.io/auction-war-room/project.html",
+      "name": "About the Project: Modelling the IPL Auction with Open Data | IPL Auction War Room",
+      "description": "How IPL Auction War Room models the IPL player auction: a rules engine, player valuation, market models for who sells, the price band and the buyer, and an honest 2026 backtest.",
+      "isPartOf": {
+        "@id": "https://kshitijv97.github.io/auction-war-room/#website"
+      },
+      "dateModified": "2026-12-07",
+      "inLanguage": "en-IN",
+      "primaryImageOfPage": "https://kshitijv97.github.io/auction-war-room/assets/og-image.png"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "auction-war-room",
+      "codeRepository": "https://github.com/KshitijV97/auction-war-room",
+      "programmingLanguage": "Python",
+      "description": "Two-stage valuation and constrained optimisation for the IPL auction.",
+      "url": "https://kshitijv97.github.io/auction-war-room/project.html"
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="./" aria-label="IPL Auction War Room, home"><span>IPL Auction <em>War Room</em></span></a>
+      <nav aria-label="Site">
+        <a href="./">Auction results</a>
+        <a href="ipl-2027-auction.html">IPL 2027 auction</a>
+        <a href="project.html" aria-current="page">About the project</a>
+        <a href="learn.html">How it was built</a>
+        <a href="https://github.com/KshitijV97/auction-war-room">Code</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="project-title">
+    <div class="hero-inner">
+      <h1 id="project-title">Ten teams. One purse each. Every bid is final.</h1>
+      <p>How this project models the IPL player auction: the rules, the models, the scores, and what is still unproven.</p>
+    </div>
+  </section>
+
+  <main id="content">
+    <div class="column">
+      <h2>What the project aims to do</h2>
+      <p>Every December, ten IPL franchises sit at auction tables and bid for players in an open, ascending auction. Each team has a fixed purse, a squad to fill, and a cap on overseas players. A team that overpays early can't afford its key target later. A team that saves too much ends up with an empty seat on the bench.</p>
+      <p>Most public attempts to predict auction prices train a model on player statistics and stop there. Those models explain little, because a player's price depends as much on the room as on the player: how much money rivals have left, which slots they still need, and when in the auction the player comes up.</p>
+      <p>This project treats the auction as what it is, a sequential game under hard rules. It aims to answer four practical questions for any player in the pool:</p>
+      <ul>
+        <li>Will this player be sold at all?</li>
+        <li>Roughly what price band will the bidding reach?</li>
+        <li>What is the player actually worth to a team, in expected impact next season?</li>
+        <li>Given a team's remaining purse and gaps, what is the highest bid it should make?</li>
+      </ul>
+
+      <div class="results-teaser">
+        <p><strong>Want the maths, not just the results?</strong> The textbook walks through every rule, model, score and mistake, assuming no machine-learning or Python background.</p>
+        <a href="learn.html">Read How this was built</a>
+      </div>
+
+      <h2>How it works</h2>
+      <p>The work is split into two stages that can be built and checked separately, sitting on top of a rules engine that everything else depends on.</p>
+      <ol class="steps">
+        <li class="done">
+          <strong>Encode the rules and replay a real auction.</strong> A legality engine checks every purchase against the purse, squad size, overseas cap, the money a team must keep for unfilled slots, and the bid increment ladder. A replay runs the real 2026 auction through it and reports every place the rules and reality disagree.
+        </li>
+        <li class="done">
+          <strong>Value each player.</strong> A shrinkage model turns ball-by-ball T20 history into points per match and expected matches, then season points with an honest range. It currently loses to a simple baseline, so the interface serves the baseline until a better model clears it.
+        </li>
+        <li class="done">
+          <strong>Model the market.</strong> Separate models estimate whether a player sells, which price band the bidding reaches, and which team is most likely to win, using each team's purse and squad gaps.
+        </li>
+        <li class="done">
+          <strong>Record one frozen test.</strong> An earlier pipeline was scored once on the 2026 auction, and its result is preserved. Later changes use earlier auction folds for evaluation. The current full pipeline has no independent 2026 test.
+        </li>
+        <li>
+          <strong>Choose the bid ceiling.</strong> An integer program picks the best squad a team can still afford under every rule. Simulated auctions then test how that ceiling holds up as rivals spend.
+        </li>
+      </ol>
+
+      <h3>The rules every answer must respect</h3>
+      <table class="rules-table rules-table--values">
+        <thead><tr><th scope="col">Rule</th><th scope="col">Value</th><th scope="col">Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td>Auction purse</td><td>₹130 Cr</td><td>The 2027 season total, up from ₹125 Cr in 2026. Retained players are paid from it first.</td></tr>
+          <tr><td>Squad size</td><td>18 to 25</td><td>A team must reach 18 and can never hold more than 25.</td></tr>
+          <tr><td>Overseas players</td><td>8 at most</td><td>Eight of the ten teams finished 2026 at exactly 8.</td></tr>
+          <tr><td>Lowest base price</td><td>₹30 L</td><td>Sets how much a team must keep back for each seat still empty.</td></tr>
+          <tr><td>Bid steps</td><td>+5 L, +10 L, +20 L</td><td>Below ₹1 Cr, from ₹1 Cr to ₹2 Cr, and from ₹2 Cr up.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Where it stands</h2>
+      <p>The rules replay, first market and valuation models, and one-time backtest are built. Replaying all 77 sales from the 2026 Mini Auction reproduces every team's published final purse to the lakh, and every squad ends at 25 players. The dataset lacks true lot order, so order-dependent checks are estimates.</p>
+      <div class="finding">
+        <p><strong>The replay caught a wrong rule on its first run.</strong> The published bid ladder said steps rise to ₹25 L above ₹5 Cr. Under that ladder, nine real 2026 prices were impossible, including Cameron Green's ₹25.20 Cr.</p>
+        <p>All 77 prices fit a ladder that stays at ₹20 L from ₹2 Cr upward. The project uses that inferred ladder and marks it as an assumption because an official rulebook was not found.</p>
+      </div>
+      <p>No official rulebook was reachable, so every rule value records where it came from. The real auction data also has limits: it never pushes a team close to the money it must keep back, so that rule is still untested against reality.</p>
+
+      <div class="results-teaser">
+        <p>Browse every 2023 to 2026 auction buy by team, batters, bowlers, all-rounders, Indian and overseas players, with charts of how each model scored.</p>
+        <a href="./">Open the Results page</a>
+      </div>
+
+      <h3>The first market model</h3>
+      <p>The market model was trained and scored on the 2023, 2024 and 2025 auctions, always holding one auction out and training on the others. The 2026 outcomes were excluded from fitting before the frozen run, though people had seen the auction while building the rules replay. Each model is scored against a plain baseline, so a more complex model has to earn its place.</p>
+      <table class="rules-table rules-table--outcomes">
+        <thead><tr><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>Which team buys?</td><td>Usable, narrowly. It beats picking uniformly among teams that could legally buy, and ranks the real buyer in its top three about 36% of the time in 2023 against 24% for the baseline.</td></tr>
+          <tr><td>What price band?</td><td>Not better than a simple lookup by base price. It loses 2023 and only narrowly wins 2024, so it fails the rule that a model must win both test auctions.</td></tr>
+          <tr><td>Will the player sell?</td><td>P(sold | shortlisted): the model narrowly beats a base-price lookup in both verdict folds. Each year's pool was matched player by player to the official auction list, and only matched players are scored. The frozen 2026 run did not score this later model.</td></tr>
+        </tbody>
+      </table>
+      <div class="finding">
+        <p><strong>The data, not the model, is the limit.</strong> Each auction holds only 70 to 180 sales, so a few players move a score by several points. The official feed's capped and uncapped label also disagrees with Wikipedia for some players in both directions, so it was left out rather than trusted.</p>
+      </div>
+
+      <h3>The first valuation model</h3>
+      <p>Player value comes from Cricsheet ball-by-ball data for eleven T20 competitions, scored with one pinned fantasy-points table and cut at each auction date, so a match played after the auction never leaks in. The model predicts points per match and matches played, then combines them into season points with a 10th, 50th and 90th percentile. A player with no usable history gets the average of comparable past newcomers and is flagged, rather than a guessed link.</p>
+      <table class="rules-table rules-table--outcomes">
+        <thead><tr><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>Does it beat a simple baseline?</td><td>Not yet. It scores above the baseline in the 2023 and 2025 seasons but below it in 2024, so the model is not declared usable and the interface returns the baseline's numbers.</td></tr>
+          <tr><td>What is a point worth?</td><td>About ₹1.2 lakh per predicted season point in the flat-rate baseline, the median of price over points for sold players in the 2023 and 2024 mini auctions. The served value is now a power curve scaled by the auction's liquidity. The 2025 mega auction is a diagnostic only.</td></tr>
+          <tr><td>How many players link to ball-by-ball history?</td><td>70%, 68%, 63% and 46% of the 2023 to 2026 pools. Unmatched players take the role-and-price prior and are flagged.</td></tr>
+        </tbody>
+      </table>
+      <div class="finding">
+        <p><strong>Review caught two quiet errors before merge.</strong> The fallback baseline never carried the no-history flag, which pulled prior-only players into its price rate, and two different players could share one Cricsheet id through the name fallback. Both changed real numbers, and both now have regression tests.</p>
+      </div>
+      <h3 id="the-2026-backtest">The 2026 backtest</h3>
+      <p>The code was frozen with a git tag, and the backtest refuses to run unless the checkout is exactly that commit with nothing changed. It scored the earlier pipeline once on the 2026 auction. The price model was its headline, while today's price output uses the baseline. The later sale model and FMV curve were not part of that frozen test.</p>
+      <table class="rules-table rules-table--outcomes">
+        <thead><tr><th scope="col">Question</th><th scope="col">Result on 2026</th></tr></thead>
+        <tbody>
+          <tr><td>Which team buys?</td><td>The model beat uniform guessing across 77 sales. It ranked the real buyer in its top three 45% of the time, against 29% for the baseline.</td></tr>
+          <tr><td>What price band?</td><td>The model lost to the lookup by base price, as it had in 2023. Its pinball loss was 0.242 against 0.213.</td></tr>
+          <tr><td>How many season points?</td><td>Both did reasonably well at ranking 219 players. The model ranked them slightly better than the baseline, with a rank correlation of 0.58 against 0.55.</td></tr>
+          <tr><td>Will the player sell?</td><td>The frozen record predates the sale model, so it has no P(sold) score. The current model is usable on the 2023 to 2025 auctions; it cannot change the record.</td></tr>
+        </tbody>
+      </table>
+      <div class="finding">
+        <p><strong>One likely reason for the price loss.</strong> In 2026, 50 of 77 sold players went at exactly their base price. A linear price model struggles with that spike. A two-part model estimated the chance of selling at base and the distribution above base; it came close in earlier folds but did not pass the pre-set rule. It was removed. The served price output is the base-price lookup until a candidate beats it in both verdict seasons.</p>
+      </div>
+      <p>The samples are small, so differences of a few hundredths can be noise. People also read the 2026 auction data while building the replay, so the test was clean of model fitting but not of human eyes.</p>
+      <div class="finding">
+        <p><strong>Before a bid ceiling:</strong> the project has matched each pool to its official shortlist and pinned which auction years each served component learns from; it must still label players valued from a no-history prior. The 2026 pool links only 46% of players to ball-by-ball history.</p>
+        <p>Think of the market band as a shelf of past prices for similar base-price tags, and the valuation as a rough scouting estimate. Neither tells a team what it should bid until the remaining purse, squad needs and uncertainty are combined. <a href="learn.html">The learning guide</a> explains the pieces with worked examples.</p>
+      </div>
+
+      <p class="footer">Built in the open. Figures come from iplt20.com and published media coverage; no figure here is an official IPL statement. Last updated 7 December 2026.</p>
+    </div>
+  </main>
+</body>
+</html>

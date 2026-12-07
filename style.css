@@ -568,7 +568,8 @@ body.results main { padding: 0 1.5rem; }
 }
 
 /* Brand mark and IPL 2027 at-a-glance block */
-.wordmark img { width: 2rem; height: 2rem; border-radius: .45rem; flex: none; }
+.wordmark em { font-style: normal; color: var(--willow); }
+.hero-link { color: var(--willow); }
 .glance { margin: 0 0 2.5rem; padding: 1.5rem 1.5rem 1rem; background: #fff; border: 1px solid var(--rule); border-top: 6px solid var(--willow); border-radius: .5rem; }
 .glance h2 { margin-top: 0; }
 .glance .glance-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: .75rem; margin: 1rem 0 1.25rem; padding: 0; list-style: none; }
