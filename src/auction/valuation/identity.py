@@ -11,16 +11,19 @@ skipped on evidence, and identity relies on names plus the override file.
 Cricsheet's register stores scorecard names (``BA Stokes``), while the feed
 stores full names (``Ben Stokes``). Matching is:
 
-1. an exact normalised full name, unique among people active in the two years
-   before the auction;
-2. otherwise the surname plus the first initial, unique among the same people
-   and unique within the year's pool (``Ben Stokes`` -> ``BA Stokes``), with a
-   Cricsheet id used at most once per pool;
-3. otherwise the hand-checked override file, which wins over both.
+1. an exact normalised scorecard name, unique among people active in the two
+   years before the auction;
+2. otherwise an exact normalised alternate name from Cricsheet's names register
+   (``Cameron Green`` for ``C Green``), unique among the same people;
+3. otherwise the surname plus the first initial, unique among the same people
+   and unique within the year's pool (``Ben Stokes`` -> ``BA Stokes``);
+4. the hand-checked override file wins over all three.
 
-A name shared by two active people stays unmatched. Measured sold-player match
-rates are 79% (2023), 65% (2024), 69% (2025) and 55% (2026); unmatched players
-get the R10 prior instead of a guessed link.
+Every tier hands a Cricsheet id to at most one pool player. A name shared by two
+active people stays unmatched, and unmatched players get the R10 prior instead
+of a guessed link. Before the alternate-name tier the 2026 pool was 42% linked,
+and Cameron Green fell through because ``C Green`` and ``CJ Green`` are both
+active (see docs/solutions/logic-errors/scorecard-names-need-alternate-names.md).
 
 The auction date is an input rather than imported from U4 so this module stays
 free of the auction-date table (U3 approach step 3).
@@ -30,6 +33,7 @@ import csv
 import gzip
 import re
 import unicodedata
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -37,6 +41,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "data"
 PEOPLE = DATA / "valuation" / "people.csv"
+NAMES = DATA / "valuation" / "names.csv"
 TABLE = DATA / "valuation" / "player_matches.csv.gz"
 OVERRIDES = DATA / "valuation" / "id_overrides.csv"
 ACTIVITY_YEARS = 2
@@ -45,6 +50,7 @@ ACTIVITY_YEARS = 2
 @dataclass(frozen=True)
 class Person:
     name: str
+    aliases: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -116,18 +122,21 @@ def match_players(
     overrides: dict[str, str],
     year: int | None = None,
 ) -> MatchReport:
-    """Match on exact name, then a pool-unique surname and first initial.
+    """Match on exact name, then alternate name, then pool-unique surname and initial.
 
-    Overrides win. The loose tier only fires when exactly one pool player uses
-    the key and that Cricsheet id is not already claimed by an exact match or
-    override, so two different feed players can never share one id.
+    Overrides win. The alternate-name and loose tiers only take a Cricsheet id
+    that no earlier tier claimed and that exactly one pool player resolves to,
+    so two different feed players can never share one id.
     """
     by_name: dict[str, list[str]] = {}
+    by_alias: dict[str, set[str]] = {}
     by_surname: dict[tuple[str, str], list[str]] = {}
     for cricsheet_id, person in people.items():
         if cricsheet_id not in active_ids:
             continue
         by_name.setdefault(norm(person.name), []).append(cricsheet_id)
+        for alias in (person.name, *person.aliases):
+            by_alias.setdefault(norm(alias), set()).add(cricsheet_id)
         by_surname.setdefault(
             (surname_key(person.name), first_initial(person.name)), []
         ).append(cricsheet_id)
@@ -144,7 +153,26 @@ def match_players(
                 kind = "ambiguous" if exact else "none"
         resolved.append([player, cricsheet_id, kind])
 
+    exact_claims = Counter(cid for _, cid, kind in resolved if kind == "exact")
+    overridden = {cid for _, cid, kind in resolved if kind == "override"}
+    for entry in resolved:
+        if entry[2] == "exact" and (
+            exact_claims[entry[1]] > 1 or entry[1] in overridden
+        ):
+            entry[1:] = [None, "ambiguous"]  # the id belongs to another pool player
+
     used = {cid for _, cid, _ in resolved if cid}
+    claims: dict[str, list[int]] = {}
+    for index, (player, _, kind) in enumerate(resolved):
+        if kind == "none":
+            candidates = by_alias.get(norm(player.name), set())
+            if len(candidates) == 1:
+                claims.setdefault(next(iter(candidates)), []).append(index)
+    for cricsheet_id, indexes in claims.items():
+        if len(indexes) == 1 and cricsheet_id not in used:
+            resolved[indexes[0]][1:] = [cricsheet_id, "alias"]
+            used.add(cricsheet_id)
+
     groups: dict[tuple[str, str], list[int]] = {}
     for index, (player, _, kind) in enumerate(resolved):
         if kind == "none":
@@ -163,9 +191,20 @@ def match_players(
     return MatchReport(year, tuple(links))
 
 
-def load_people(path: Path = PEOPLE) -> dict[str, Person]:
+def load_people(path: Path = PEOPLE, names_path: Path = NAMES) -> dict[str, Person]:
+    """Scorecard names, with alternate names attached when the register is present."""
+    aliases: dict[str, list[str]] = {}
+    if names_path.exists():
+        with open(names_path, newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                aliases.setdefault(row["identifier"], []).append(row["name"])
     with open(path, newline="", encoding="utf-8") as f:
-        return {row["identifier"]: Person(row["name"]) for row in csv.DictReader(f)}
+        return {
+            row["identifier"]: Person(
+                row["name"], tuple(aliases.get(row["identifier"], ()))
+            )
+            for row in csv.DictReader(f)
+        }
 
 
 def load_overrides(path: Path = OVERRIDES) -> dict[str, str]:
