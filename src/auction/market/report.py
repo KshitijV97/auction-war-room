@@ -53,12 +53,6 @@ def render_report(data: dict[int, MarketYear] | None = None) -> str:
     price_two = run_folds(
         WITHOUT_2025, data, price.PriceModel, price.PriceBaseline, price.score
     )
-    hurdle_all = run_folds(
-        YEARS, data, price.HurdlePrice, price.PriceBaseline, price.score
-    )
-    hurdle_two = run_folds(
-        WITHOUT_2025, data, price.HurdlePrice, price.PriceBaseline, price.score
-    )
     buyer_all = run_folds(
         YEARS, data, buyer.BuyerModel, buyer.UniformBuyer, buyer.score
     )
@@ -74,30 +68,28 @@ def render_report(data: dict[int, MarketYear] | None = None) -> str:
         "",
         "## Data",
         "",
-        "| Year | Type | Sold rows | Floor list | Capped status reliable |",
-        "|---|---|---|---|---|",
+        "| Year | Type | Sold rows | Pool rows | Floor list | Pool is shortlist | Capped status reliable |",
+        "|---|---|---|---|---|---|---|",
     ]
     for y in YEARS:
         d = data[y]
         lines.append(
-            f"| {y} | {'mega' if d.mega else 'mini'} | {len(d.sold())} | "
-            f"{'yes' if d.floor_available else 'no'} | {'yes' if d.capped_reliable else 'no'} |"
+            f"| {y} | {'mega' if d.mega else 'mini'} | {len(d.sold())} | {len(d.examples)} | "
+            f"{'yes' if d.floor_available else 'no'} | {'yes' if d.shortlist else 'no'} | "
+            f"{'yes' if d.capped_reliable else 'no'} |"
         )
     lines += ["", "## Verdicts", ""]
     lines.append(_verdict("Price quantiles", price_all, "pinball"))
-    lines.append(_verdict("Price quantiles, hurdle model", hurdle_all, "pinball"))
-    if beats_baseline(hurdle_all, "pinball"):
-        chosen = "the hurdle model"
-    elif beats_baseline(price_all, "pinball"):
+    if beats_baseline(price_all, "pinball"):
         chosen = "the linear quantile model"
     else:
         chosen = "the base-price-band baseline"
     lines.append(f"- **Price quantiles used by M5**: {chosen}.")
     lines.append(_verdict("Buyer", buyer_all, "log_loss"))
     if status == "not_evaluable":
-        floor_years = sum(data[y].floor_available for y in YEARS)
+        scoped = sum(data[y].p_sold_scope is not None for y in YEARS)
         lines.append(
-            f"- **P(sold)**: not evaluable. {floor_years} of {len(YEARS)} years have a floor list and at least two are needed. The registered pool is not used as a stand-in."
+            f"- **P(sold)**: not evaluable. {scoped} of {len(YEARS)} years have a floor list or a shortlist pool and at least two are needed."
         )
         sold_all = sold_two = None
     else:
@@ -112,7 +104,7 @@ def render_report(data: dict[int, MarketYear] | None = None) -> str:
             lines.append(_verdict("P(sold)", sold_all, "log_loss"))
         else:
             lines.append(
-                "- **P(sold)**: diagnostic only, no verdict. Floor lists do not cover both 2023 and 2024."
+                "- **P(sold)**: diagnostic only, no verdict. The scorable years do not cover both 2023 and 2024."
             )
     lines.append("")
 
@@ -121,13 +113,6 @@ def render_report(data: dict[int, MarketYear] | None = None) -> str:
         "Scored on sold players. Target is log(price / base price); pinball loss is averaged over the 0.1, 0.5 and 0.9 quantiles in those units. coverage_80 is the share of sold players whose log ratio falls inside the 0.1 to 0.9 band (target 0.8). Baseline: empirical quantiles within base-price bands.",
         price_all,
         price_two,
-        ["pinball", "coverage_80"],
-    )
-    lines += _section(
-        "Price quantiles, hurdle model",
-        "Same target, folds and baseline as above. The model has two parts: a logistic fit of the chance a player sells at exactly base price, from base-price band, overseas, mega and role; then the above-base ratios within the player's band. Quantile t is base price when that chance is at least t, otherwise the (t - p) / (1 - p) quantile of the above-base ratios.",
-        hurdle_all,
-        hurdle_two,
         ["pinball", "coverage_80"],
     )
     lines += _section(
@@ -141,7 +126,11 @@ def render_report(data: dict[int, MarketYear] | None = None) -> str:
         lines += [
             "## P(sold)",
             "",
-            "Scored on players brought to the floor. Baseline: sale rate within base-price bands.",
+            (
+                "Scored on players brought to the floor. Baseline: sale rate within base-price bands."
+                if sold.scope(data, YEARS) == "floor"
+                else "Target is P(sold | shortlisted): every player in the auction pool, which is the published shortlist (see each year's meta.json). A shortlisted player who never comes up counts as unsold. Baseline: sale rate within base-price bands."
+            ),
             "",
             *_table(sold_all, ["log_loss", "brier"]),
             "",

@@ -20,10 +20,18 @@ def test_all_three_predictions_come_back_per_player():
         assert sum(p.buyer.values()) == pytest.approx(1.0)
 
 
-def test_no_p_sold_when_no_year_has_a_floor_list():
+def test_p_sold_is_given_for_shortlisted_players_only():
     out = predict(PLAYERS, [True, False, False], teams(10))
-    assert all(p.p_sold is None for p in out)  # no year has a floor list yet
+    assert 0.0 < out[0].p_sold < 1.0  # committed pools are shortlists (F5)
+    assert out[1].p_sold is None and out[2].p_sold is None
     assert out[1].price_lakh and out[1].buyer
+
+
+def test_served_p_sold_follows_its_verdict():
+    from auction.market.predict import chosen_sold
+    from auction.market.sold import SoldModel
+
+    assert chosen_sold() is SoldModel  # the market report's P(sold) verdict
 
 
 def test_a_2027_shaped_pool_is_accepted_with_no_year_specific_input():
@@ -60,7 +68,7 @@ def test_p_sold_only_for_confirmed_floor_players_when_floor_lists_exist(tmp_path
         train_years=(2023, 2024),
         data_dir=tmp_path,
     )
-    assert 0 < out[0].p_sold < 1
+    assert out[0].p_sold is not None and 0 < out[0].p_sold <= 1
     assert out[1].p_sold is None and out[2].p_sold is None
 
 
@@ -78,10 +86,10 @@ def test_price_follows_the_verdict(monkeypatch, tmp_path):
     module.chosen_price.cache_clear()
     try:
         assert module.chosen_price() is price.PriceBaseline
-        assert calls == ["pinball", "pinball"]
+        assert calls == ["pinball"]  # one candidate since the hurdle model went (F3)
         monkeypatch.setattr(module, "beats_baseline", lambda r, m: True)
         module.chosen_price.cache_clear()
-        assert module.chosen_price() is price.HurdlePrice
+        assert module.chosen_price() is price.PriceModel
     finally:
         module.chosen_price.cache_clear()
 
@@ -91,3 +99,27 @@ def test_missing_verdict_years_fall_back_to_the_baseline(tmp_path):
     from auction.market import price
 
     assert module.chosen_price(tmp_path) is price.PriceBaseline
+
+
+def test_served_predictors_match_the_committed_report():
+    """F3: what predict() serves must be what the committed report says M5 uses."""
+    from pathlib import Path
+
+    from auction.market import predict as module
+    from auction.market import price
+    from auction.market.sold import SoldModel
+
+    report = (
+        Path(__file__).parent.parent / "reports" / "market-model-baseline.md"
+    ).read_text(encoding="utf-8")
+    served_price = {
+        "the base-price-band baseline": price.PriceBaseline,
+        "the linear quantile model": price.PriceModel,
+    }
+    line = next(
+        row for row in report.splitlines() if "**Price quantiles used by M5**" in row
+    )
+    named = line.split(": ", 1)[1].rstrip(".")
+    assert module.chosen_price() is served_price[named]
+    p_sold_usable = "- **P(sold)**: usable by M5." in report
+    assert (module.chosen_sold() is SoldModel) == p_sold_usable

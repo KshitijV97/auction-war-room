@@ -111,3 +111,74 @@ def test_rate_counts_matched_share():
         overrides={},
     )
     assert report.rate == 0.5
+
+
+def test_alternate_name_links_when_scorecard_initials_collide():
+    # Cameron Green: "C Green" and "CJ Green" share the loose key (green, c).
+    roster = {
+        "c1": Person("C Green", ("Cameron Green",)),
+        "c2": Person("CJ Green", ("Chris Green",)),
+    }
+    report = match_players(
+        [PoolPlayer("p1", "Cameron Green")],
+        roster,
+        active_ids={"c1", "c2"},
+        overrides={},
+    )
+    assert report.matched == {"p1": "c1"}
+
+
+def test_alternate_name_of_an_inactive_person_is_ignored():
+    roster = {"c1": Person("C Green", ("Cameron Green",))}
+    report = match_players(
+        [PoolPlayer("p1", "Cameron Green")], roster, active_ids=set(), overrides={}
+    )
+    assert report.matched == {}
+
+
+def test_alternate_name_shared_by_two_active_people_stays_unmatched():
+    roster = {
+        "c1": Person("SPD Smith", ("Steve Smith",)),
+        "c2": Person("S Smith", ("Steve Smith",)),
+    }
+    report = match_players(
+        [PoolPlayer("p1", "Steve Smith")],
+        roster,
+        active_ids={"c1", "c2"},
+        overrides={},
+    )
+    assert report.matched == {}
+
+
+def test_alternate_name_cannot_take_an_id_already_matched_exactly():
+    roster = {"c1": Person("Mujeeb Ur Rahman", ("Mujeeb Rahman",))}
+    report = match_players(
+        [PoolPlayer("p1", "Mujeeb Ur Rahman"), PoolPlayer("p2", "Mujeeb Rahman")],
+        roster,
+        active_ids={"c1"},
+        overrides={},
+    )
+    assert report.matched == {"p1": "c1"}
+
+
+def test_two_pool_players_with_one_exact_name_stay_unmatched():
+    # 2024: two feed players named Shashank Singh, one Cricsheet person.
+    roster = people(c1="Shashank Singh")
+    report = match_players(
+        [PoolPlayer("p1", "Shashank Singh"), PoolPlayer("p2", "Shashank Singh")],
+        roster,
+        active_ids={"c1"},
+        overrides={},
+    )
+    assert report.matched == {}
+
+
+def test_exact_name_cannot_take_an_overridden_id():
+    roster = people(c1="Shashank Singh")
+    report = match_players(
+        [PoolPlayer("p1", "Shashank Singh"), PoolPlayer("p2", "Shashank Singh")],
+        roster,
+        active_ids={"c1"},
+        overrides={"p2": "c1"},
+    )
+    assert report.matched == {"p2": "c1"}

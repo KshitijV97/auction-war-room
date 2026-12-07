@@ -8,9 +8,22 @@ Shared domain vocabulary for this project — entities, named processes, and sta
 
 Every player available in one auction, whether sold or unsold. Distinct from a squad, which is the roster a buyer assembles from the pool.
 
+### Shortlist
+
+The players the auction can call: the pool published before the auction,
+smaller than the full list of registrations. Each year's feed pool (sold plus
+unsold) is the shortlist, so P(sold) is P(sold | shortlisted), and a
+shortlisted player who is never called counts as unsold.
+
 ### Cricsheet id
 
 The player identifier Cricsheet's register assigns to a person, used to attach ball-by-ball match history to an auction-pool player. It is a different namespace from the auction feed's own player identifier; a player has no Cricsheet id when no confident link exists.
+
+### Alternate name
+
+A name Cricsheet's names register records for a person besides their scorecard
+name, often the full name (`Cameron Green` for `C Green`). Used to link pool
+players whose scorecard initials are shared by another active player.
 
 ### Season points
 
@@ -28,6 +41,23 @@ A per-competition multiplier that puts match points on an IPL scale. Estimated f
 
 The median price paid per predicted season point by sold players with history in earlier auctions. Converts predicted season points into lakh.
 
+### Shortlist
+
+The set of players published as available for an auction. The project treats the auction pool as the shortlist for P(sold), so a shortlisted player who never comes up counts as unsold; the assumption is recorded per year as `pool_is_shortlist`.
+
+### Liquidity
+
+Lakh available per open squad slot across the league going into an auction:
+the sum of team starting purses divided by the sum of open squad slots. The
+served FMV curve scales with it, so a richer auction gets a higher FMV.
+
+### FMV curve
+
+The served map from predicted season points to lakh, FMV = exp(a) * points^b,
+times liquidity for the `power_liquidity` form. Chosen from the flat rate and
+two power-law forms by a rule fixed before scoring, and stored in
+`data/valuation/verdict.json`.
+
 ### Baseline
 
 The substitute valuation served when the verdict is not usable: last IPL season's points if the player appeared, otherwise a strength-adjusted career rate times expected matches, otherwise the no-history prior. It carries its own quantiles and its own FMV rate so serving it never mixes the two models.
@@ -37,6 +67,13 @@ The substitute valuation served when the verdict is not usable: last IPL season'
 ### Verdict
 
 The decision that the model is usable only when it beats the baseline's rank correlation in every held-out season. Otherwise the verdict is not usable and the interface serves the baseline.
+
+### Served source
+
+What the interface actually serves, read from the committed verdict: the model
+when usable, else a pre-registered alternative that passed the same test,
+else the baseline. A test ties the served predictor to the committed report, so
+the two cannot drift apart.
 
 ### Backtest record
 

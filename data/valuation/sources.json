@@ -88,5 +88,11 @@
     "url": "https://cricsheet.org/register/people.csv",
     "sha256": "85c8964d82069f3cfc3d6c4679ddde15290bc0a9ff37d5d513710ba5de1914fa",
     "rows": 6204
+  },
+  "names": {
+    "url": "https://cricsheet.org/register/names.csv",
+    "sha256": "a9be57fafd5299f511ccb5b4bb2555341ecbc6c49ea8cecd9b3d7bf9ff175a8d",
+    "downloaded": "2026-12-07",
+    "rows": 2474
   }
 }

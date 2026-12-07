@@ -5,11 +5,18 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .evaluate import (
+    FMV_DIAGNOSTIC,
+    FMV_FOLDS,
+    FMV_SERVED_YEARS,
+    FmvSelection,
     SeasonScore,
     auction_rate,
+    decide_served,
     decide_verdict,
     run_folds,
+    select_fmv_curve,
 )
+from .fmv import FORMS
 from .history import DATA, load_table, strength_factors
 from .holdout import auction_date
 from .identity import link_year
@@ -31,6 +38,8 @@ class ValuationReport:
     verdict: str
     rates: dict[str, float]
     diagnostic: dict[str, float]
+    fmv: FmvSelection | None = None
+    served: str = "baseline"
 
 
 def _fmt(value: float) -> str:
@@ -60,6 +69,10 @@ def build_report(rows=None) -> ValuationReport:
         match_rates[year] = (len(report.matched), len(report.links))
         unmatched[year] = tuple(link.name for link in report.unmatched)
 
+    verdict = decide_verdict([(f.model_spearman, f.baseline_spearman) for f in folds])
+    served = decide_served(
+        verdict, [(f.hybrid_spearman, f.baseline_spearman) for f in folds]
+    )
     return ValuationReport(
         sources["competitions"],
         match_rates,
@@ -68,10 +81,65 @@ def build_report(rows=None) -> ValuationReport:
             [row for row in rows if row.date < auction_date(2025)], auction_date(2025)
         ),
         tuple(folds),
-        decide_verdict([(f.model_spearman, f.baseline_spearman) for f in folds]),
+        verdict,
         rates,
         diagnostic,
+        select_fmv_curve(rows, kind=served),
+        served,
     )
+
+
+def _fmv_lines(fmv: FmvSelection) -> list[str]:
+    def years(ys) -> str:
+        return ", ".join(str(y) for y in ys)
+
+    lines = [
+        "## FMV curve",
+        "",
+        (
+            "The served FMV is a curve, FMV = exp(a) * points^b, chosen by a rule "
+            "fixed before scoring (remediation plan F2). linear is the rate above; "
+            "power is a median regression of log price on log points; "
+            "power_liquidity fits price divided by the auction's liquidity (lakh "
+            "per open squad slot across the league) and multiplies it back. The "
+            "error is the median absolute log(price / FMV) on the test auction's "
+            "sold players with history. power_liquidity is chosen if it beats "
+            "linear in both folds, then power, otherwise linear."
+        ),
+        "",
+        "| Test year | Fitted on | " + " | ".join(FORMS) + " |",
+        "|---|---|" + "---|" * len(FORMS),
+    ]
+    for test, errors in fmv.folds.items():
+        lines.append(
+            f"| {test} | {years(FMV_FOLDS[test])} | "
+            + " | ".join(_fmt(errors[f]) for f in FORMS)
+            + " |"
+        )
+    test, fit = FMV_DIAGNOSTIC
+    lines.append(
+        f"| {test} (diagnostic) | {years(fit)} | "
+        + " | ".join(_fmt(fmv.diagnostic[f]) for f in FORMS)
+        + " |"
+    )
+    lines += [
+        "",
+        (
+            f"Chosen: **{fmv.form}**, refitted on {years(FMV_SERVED_YEARS)} for "
+            f"serving: a = {_fmt(fmv.curve.a)}, b = {_fmt(fmv.curve.b)}. "
+            + (
+                "An exponent below 1 means price per point falls as points rise, "
+                "so the curve does not price stars above the flat rate. "
+                if fmv.curve.b < 1
+                else "An exponent above 1 means price per point rises with points. "
+            )
+            + "A median error of 1 is a factor of about e (2.7) either way: "
+            "points explain price loosely, so ceilings should lean on the market "
+            "price quantiles."
+        ),
+        "",
+    ]
+    return lines
 
 
 def render(report: ValuationReport) -> str:
@@ -114,13 +182,14 @@ def render(report: ValuationReport) -> str:
         "",
         "## Per-season scores",
         "",
-        "| Season | Players | Share from prior | Model Spearman | Baseline Spearman |",
-        "|---|---|---|---|---|",
+        "| Season | Players | Share from prior | Model Spearman | Baseline Spearman | Hybrid Spearman |",
+        "|---|---|---|---|---|---|",
     ]
     for fold in report.folds:
         lines.append(
             f"| {fold.year} | {fold.players} | {_fmt(fold.prior_share)} | "
-            f"{_fmt(fold.model_spearman)} | {_fmt(fold.baseline_spearman)} |"
+            f"{_fmt(fold.model_spearman)} | {_fmt(fold.baseline_spearman)} | "
+            f"{_fmt(fold.hybrid_spearman)} |"
         )
 
     lines += [
@@ -148,14 +217,28 @@ def render(report: ValuationReport) -> str:
         )
     else:
         verdict_note = (
-            "The model does not beat the baseline in all three seasons. The "
-            "interface serves the baseline instead (R18)."
+            "The model does not beat the baseline in all three seasons (R18)."
         )
+    served_note = {
+        "model": "the model.",
+        "hybrid": (
+            "the hybrid (remediation F4): the baseline's last-season points per "
+            "appearance times expected matches. It beats the baseline's Spearman "
+            "in all three seasons."
+        ),
+        "baseline": (
+            "the baseline. The one hybrid candidate (remediation F4: last-season "
+            "points per appearance times expected matches) does not beat it in "
+            "all three seasons either."
+        ),
+    }[report.served]
+    served_line = f"- **Served**: {served_note}"
     lines += [
         "",
         "## Verdict",
         "",
         f"- **{report.verdict}**: {verdict_note}",
+        served_line,
         "",
         "## FMV rate",
         "",
@@ -169,6 +252,7 @@ def render(report: ValuationReport) -> str:
         f"| Model | {_fmt(report.rates['model'])} | {_fmt(report.diagnostic['model'])} |",
         f"| Baseline | {_fmt(report.rates['baseline'])} | {_fmt(report.diagnostic['baseline'])} |",
         "",
+        *(_fmv_lines(report.fmv) if report.fmv else []),
         "## Reading the numbers",
         "",
         (
@@ -203,6 +287,7 @@ def verdict_json(report: ValuationReport) -> str:
                 "matches_mae": _round(fold.matches_mae),
                 "baseline_matches_mae": _round(fold.baseline_matches_mae),
                 "prior_share": _round(fold.prior_share),
+                "hybrid_spearman": _round(fold.hybrid_spearman),
             }
             for fold in report.folds
         ],
@@ -211,6 +296,13 @@ def verdict_json(report: ValuationReport) -> str:
             kind: _round(rate) for kind, rate in report.diagnostic.items()
         },
     }
+    payload["served"] = report.served
+    if report.fmv is not None:
+        payload["fmv_curve"] = report.fmv.curve.to_json()
+        payload["fmv_curve_folds"] = {
+            str(test): {form: _round(e) for form, e in errors.items()}
+            for test, errors in report.fmv.folds.items()
+        }
     return json.dumps(payload, indent=2, sort_keys=True) + "\n"
 
 

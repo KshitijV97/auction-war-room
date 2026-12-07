@@ -1,6 +1,7 @@
 {
   "year": 2026,
   "row_order_is_lot_order": false,
+  "pool_is_shortlist": true,
   "sources": [
     "sales (sold): iplt20.com /api/bff/auction/2026/sold (official); seq = serial number from Wikipedia 'List of 2026 Indian Premier League personnel changes' sold tables (auction-list order, not true lot order: accelerated rounds and re-entries are not captured)",
     "sales (unsold): iplt20.com /api/bff/auction/2026/unsold (official); lists all 292 registered players not sold, not only those brought to the floor; seq is synthetic (1000+)",
@@ -9,6 +10,7 @@
   ],
   "gaps": [
     "No true lot order available; order-dependent results are estimates.",
-    "Unsold file has 292 players, not the 79 the plan expected; the extra are registered players never sold."
+    "Unsold file has 292 players, not the 79 the plan expected; the extra are registered players never sold.",
+    "The pool (sold plus the unsold feed, 369 players) is read as the auction shortlist, as for 2023 to 2025; its size was not cross-checked against a published count."
   ]
 }

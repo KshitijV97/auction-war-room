@@ -19,7 +19,7 @@ flowchart TB
   BL --> E
   E --> V{"Model beats baseline<br/>in every season?"}
   M --> R["fmv.py<br/>median lakh per point, sold players with history,<br/>earlier auctions only"]
-  V --> VJ["data/valuation/verdict.json<br/>usable or not usable, plus the FMV rates"]
+  V --> VJ["data/valuation/verdict.json<br/>usable or not usable, plus the FMV curve"]
   R --> VJ
   VJ --> PRED["predict.value_pool(year)<br/>serves model if usable, else baseline"]
 ```

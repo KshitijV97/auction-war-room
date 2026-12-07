@@ -4,9 +4,9 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-from .baseline import BaselineModel
+from .baseline import make_model
 from .evaluate import VERDICT_SEASONS
-from .fmv import fmv_interval
+from .fmv import FmvCurve, auction_liquidity
 from .history import DATA, history, load_table, sold_player_ids
 from .holdout import auction_date
 from .identity import (
@@ -22,7 +22,7 @@ from .identity import (
     match_players,
     years_before,
 )
-from .model import PlayerInput, SeasonData, ValuationModel, build_season
+from .model import PlayerInput, SeasonData, build_season
 
 VERDICT = DATA / "valuation" / "verdict.json"
 
@@ -57,14 +57,18 @@ def train_years_for(year: int) -> tuple[int, ...]:
     return VERDICT_SEASONS
 
 
-def choose(verdict: dict) -> tuple[str, float]:
-    """U7/KTD19: read the committed verdict and its single rate.
+def choose(verdict: dict) -> tuple[str, FmvCurve]:
+    """U7/KTD19: read the committed verdict and the FMV curve it serves.
 
-    One rate is fitted on the 2023 and 2024 mini auctions and served for every
-    pool, so a past pool's FMV uses that same global rate.
+    The verdict's ``fmv_curve`` (remediation F2) is served when present;
+    otherwise the source's single M2 rate, as a linear curve.
     """
-    source = "model" if verdict.get("verdict") == "usable" else "baseline"
-    return source, float(verdict["fmv_rate"][source])
+    source = verdict.get("served") or (
+        "model" if verdict.get("verdict") == "usable" else "baseline"
+    )
+    if "fmv_curve" in verdict:
+        return source, FmvCurve.from_json(verdict["fmv_curve"])
+    return source, FmvCurve.linear(float(verdict["fmv_rate"][source]))
 
 
 def value_entries(
@@ -74,9 +78,10 @@ def value_entries(
     cutoff,
     year: int,
     source: str,
-    rate: float,
+    curve: FmvCurve,
+    liquidity: float | None = None,
 ) -> list[ValueRow]:
-    model = ValuationModel(train) if source == "model" else BaselineModel(train)
+    model = make_model(source, train)
     predictions = model.predict(
         [
             PlayerInput(e.cricsheet_id, e.role, e.overseas, e.base_price)
@@ -94,7 +99,7 @@ def value_entries(
             prediction.expected_matches,
             prediction.points_per_match,
             prediction.season_points,
-            fmv_interval(prediction.season_points, rate),
+            curve.interval(prediction.season_points, liquidity),
             prediction.no_history,
             source,
         )
@@ -144,18 +149,28 @@ def value_pool(
     table_path: Path = TABLE,
     people_path: Path = PEOPLE,
     overrides_path: Path = OVERRIDES,
+    liquidity: float | None = None,
 ) -> list[ValueRow]:
     """Value every player in a pool, cutting history at that auction's date.
 
     ``players`` carries the pool directly, so a 2027 call needs no
     ``data/2027``. The committed verdict picks the model or its baseline.
+    ``liquidity`` is lakh per open squad slot going into the auction; it is
+    read from ``data/<year>/teams.csv`` when not given and the curve needs it.
     """
     verdict = (
         verdict
         if verdict is not None
         else json.loads(verdict_path.read_text(encoding="utf-8"))
     )
-    source, rate = choose(verdict)
+    source, curve = choose(verdict)
+    if curve.needs_liquidity and liquidity is None:
+        if not (data_dir / str(year) / "teams.csv").exists():
+            raise ValueError(
+                f"the FMV curve needs {year}'s liquidity; pass liquidity= or add "
+                f"data/{year}/teams.csv"
+            )
+        liquidity = auction_liquidity(year, data_dir)
     cutoff = auction_date(year)
     rows = load_table() if rows is None else rows
     if train is None:
@@ -179,4 +194,6 @@ def value_pool(
     entries = _entries(
         pool, _link(pool, cutoff, table_path, people_path, overrides_path)
     )
-    return value_entries(entries, train, history_rows, cutoff, year, source, rate)
+    return value_entries(
+        entries, train, history_rows, cutoff, year, source, curve, liquidity
+    )

@@ -15,7 +15,7 @@ Mermaid diagrams that explain how Auction War Room fits together. GitHub renders
 
 ## Suggested paths
 
-- **New to the project:** 1, then 7 for the idea that makes the results trustworthy.
+- **New to the project:** read [How this was built](../learning-pathway.md), then 1 and 7 for the ideas that make the results trustworthy.
 - **Want to run or extend a model:** 2, 3, then 5 or 6.
 - **Care about the auction rules:** 4.
 
