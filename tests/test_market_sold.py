@@ -64,5 +64,5 @@ def test_diagnostic_run_scores_only_years_with_floor_lists():
     }
     results = run_folds((2023, 2024, 2025), d, SoldModel, SoldBaseline, score, True)
     assert {r.test_year for r in results} == {2024, 2025}
-    assert all(isinstance(r, object) and r.n > 0 for r in results)
+    assert all(r.n > 0 for r in results)
     assert "log_loss" in results[0].model and "brier" in results[0].baseline

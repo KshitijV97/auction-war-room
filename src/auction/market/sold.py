@@ -8,7 +8,7 @@ import numpy as np
 from sklearn.linear_model import LogisticRegression
 
 from .features import MarketYear, PlayerRow, capped_usable, player_vector
-from .price import BAND_EDGES, MIN_BAND_ROWS, MIN_ROWS, _band
+from .price import BAND_EDGES, MIN_BAND_ROWS, MIN_ROWS, band
 
 EPS = 1e-6
 
@@ -56,7 +56,7 @@ class SoldModel:
 class SoldBaseline:
     def __init__(self, train: list[MarketYear]):
         players, y = _rows(train)
-        bands = np.array([_band(p.base_price) for p in players])
+        bands = np.array([band(p.base_price) for p in players])
         overall = float(y.mean())
         self.rate = {
             b: float(y[bands == b].mean())
@@ -69,7 +69,7 @@ class SoldBaseline:
         self, players: list[PlayerRow], on_floor: list[bool]
     ) -> list[float | None]:
         return [
-            self.rate[_band(p.base_price)] if f else None
+            self.rate[band(p.base_price)] if f else None
             for p, f in zip(players, on_floor)
         ]
 

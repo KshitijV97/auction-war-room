@@ -14,7 +14,7 @@ BAND_EDGES = (30, 75, 150)  # lakh: <=30, 31-75, 76-150, >150
 MIN_BAND_ROWS = 5
 
 
-def _band(base_price: int) -> int:
+def band(base_price: int) -> int:
     return sum(base_price > e for e in BAND_EDGES)
 
 
@@ -61,7 +61,7 @@ class PriceBaseline:
 
     def __init__(self, train: list[MarketYear]):
         players, y = _training_rows(train)
-        bands = np.array([_band(p.base_price) for p in players])
+        bands = np.array([band(p.base_price) for p in players])
         overall = np.quantile(y, TAUS)
         self.by_band = {
             b: (
@@ -73,7 +73,7 @@ class PriceBaseline:
         }
 
     def log_ratios(self, players: list[PlayerRow]) -> np.ndarray:
-        return _finish(np.array([self.by_band[_band(p.base_price)] for p in players]))
+        return _finish(np.array([self.by_band[band(p.base_price)] for p in players]))
 
     def price_quantiles(self, players: list[PlayerRow]) -> np.ndarray:
         base = np.array([p.base_price for p in players])[:, None]
