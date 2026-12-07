@@ -125,7 +125,7 @@
         </tbody>
       </table>
       <div class="finding">
-        <p><strong>The price loss had one cause.</strong> About 60% of sold players go at exactly their base price. The price model draws a straight line through base price, so for many cheaper players it predicts a price above base when most of them sell at base. A two-part model was then built to fix this. It first estimates the chance a player sells at base, then the price above base. It was scored once on the 2023 and 2024 auctions, under a pass condition set beforehand, and came close but didn't pass. The market's price output is being switched to the base-price lookup, and that change is in review.</p>
+        <p><strong>The price loss had one cause.</strong> About 60% of sold players go at exactly their base price. The price model draws a straight line through base price, so for many cheaper players it predicts a price above base when most of them sell at base. A two-part model was then built to fix this. It first estimates the chance a player sells at base, then the price above base. It was scored once on the 2023 and 2024 auctions, under a pass condition set beforehand, and came close but didn't pass. The market's price output now uses the base-price lookup, and the code switches to a model only if it beats that lookup in both test seasons.</p>
       </div>
       <p>The samples are small, so differences of a few hundredths can be noise. People also read the 2026 auction data while building the replay, so the test was clean of model fitting but not of human eyes.</p>
       <p>Next up is the bid ceiling for the 2027 Mini Auction.</p>
