@@ -1,8 +1,4 @@
-<p align="center">
-  <a href="https://kshitijv97.github.io/auction-war-room/"><img src="docs/assets/logo.svg" alt="Auction War Room logo" width="96" height="96"></a>
-</p>
-
-<h1 align="center">Auction War Room</h1>
+<h1 align="center">IPL Auction War Room</h1>
 
 <p align="center"><strong>Open data and models for the IPL 2027 Mini Auction (16 December 2026): team purses, open slots, who sells, the likely price band and which team buys.</strong></p>
 
@@ -13,8 +9,9 @@
 </p>
 
 <p align="center">
-  <a href="https://kshitijv97.github.io/auction-war-room/">IPL 2027 auction overview</a> ·
-  <a href="https://kshitijv97.github.io/auction-war-room/results.html">IPL auction results 2023 to 2026</a> ·
+  <a href="https://kshitijv97.github.io/auction-war-room/">IPL auction results 2023 to 2026</a> ·
+  <a href="https://kshitijv97.github.io/auction-war-room/ipl-2027-auction.html">IPL 2027 auction purses and slots</a> ·
+  <a href="https://kshitijv97.github.io/auction-war-room/project.html">About the project</a> ·
   <a href="https://kshitijv97.github.io/auction-war-room/learn.html">How to model the IPL auction</a>
 </p>
 
