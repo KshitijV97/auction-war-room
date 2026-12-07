@@ -14,7 +14,7 @@ def test_export_matches_committed_reports():
     status = {v["name"]: v["status"] for v in data["market_verdicts"]}
     assert status["Buyer"] == "usable"
     assert status["Price quantiles"] == "baseline"
-    assert status["P(sold)"] == "unknown"
+    assert status["P(sold)"] == "usable"
     assert [m["key"] for m in data["market_models"]] == ["price", "price_hurdle", "buyer"]
     for model in data["market_models"]:
         assert [f["year"] for f in model["folds"]] == [2023, 2024, 2025]

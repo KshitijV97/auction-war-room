@@ -74,14 +74,15 @@ def render_report(data: dict[int, MarketYear] | None = None) -> str:
         "",
         "## Data",
         "",
-        "| Year | Type | Sold rows | Floor list | Capped status reliable |",
-        "|---|---|---|---|---|",
+        "| Year | Type | Sold rows | Pool rows | Floor list | Pool is shortlist | Capped status reliable |",
+        "|---|---|---|---|---|---|---|",
     ]
     for y in YEARS:
         d = data[y]
         lines.append(
-            f"| {y} | {'mega' if d.mega else 'mini'} | {len(d.sold())} | "
-            f"{'yes' if d.floor_available else 'no'} | {'yes' if d.capped_reliable else 'no'} |"
+            f"| {y} | {'mega' if d.mega else 'mini'} | {len(d.sold())} | {len(d.examples)} | "
+            f"{'yes' if d.floor_available else 'no'} | {'yes' if d.shortlist else 'no'} | "
+            f"{'yes' if d.capped_reliable else 'no'} |"
         )
     lines += ["", "## Verdicts", ""]
     lines.append(_verdict("Price quantiles", price_all, "pinball"))
@@ -95,9 +96,9 @@ def render_report(data: dict[int, MarketYear] | None = None) -> str:
     lines.append(f"- **Price quantiles used by M5**: {chosen}.")
     lines.append(_verdict("Buyer", buyer_all, "log_loss"))
     if status == "not_evaluable":
-        floor_years = sum(data[y].floor_available for y in YEARS)
+        scoped = sum(data[y].p_sold_scope is not None for y in YEARS)
         lines.append(
-            f"- **P(sold)**: not evaluable. {floor_years} of {len(YEARS)} years have a floor list and at least two are needed. The registered pool is not used as a stand-in."
+            f"- **P(sold)**: not evaluable. {scoped} of {len(YEARS)} years have a floor list or a shortlist pool and at least two are needed."
         )
         sold_all = sold_two = None
     else:
@@ -112,7 +113,7 @@ def render_report(data: dict[int, MarketYear] | None = None) -> str:
             lines.append(_verdict("P(sold)", sold_all, "log_loss"))
         else:
             lines.append(
-                "- **P(sold)**: diagnostic only, no verdict. Floor lists do not cover both 2023 and 2024."
+                "- **P(sold)**: diagnostic only, no verdict. The scorable years do not cover both 2023 and 2024."
             )
     lines.append("")
 
@@ -141,7 +142,11 @@ def render_report(data: dict[int, MarketYear] | None = None) -> str:
         lines += [
             "## P(sold)",
             "",
-            "Scored on players brought to the floor. Baseline: sale rate within base-price bands.",
+            (
+                "Scored on players brought to the floor. Baseline: sale rate within base-price bands."
+                if sold.scope(data, YEARS) == "floor"
+                else "Target is P(sold | shortlisted): every player in the auction pool, which is the published shortlist (see each year's meta.json). A shortlisted player who never comes up counts as unsold. Baseline: sale rate within base-price bands."
+            ),
             "",
             *_table(sold_all, ["log_loss", "brier"]),
             "",

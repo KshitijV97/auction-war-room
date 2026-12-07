@@ -70,11 +70,13 @@ def run_folds(
 ) -> list[FoldResult]:
     """Score a model and its baseline on identical folds.
 
-    With requires_floor, years without a floor list are left out of both the
-    training and the test sides.
+    With requires_floor, only years P(sold) can be scored on (a floor list, else
+    a shortlist, never mixed) are kept, on both the training and the test sides.
     """
     if requires_floor:
-        years = tuple(y for y in years if data[y].floor_available)
+        from .sold import usable_years
+
+        years = usable_years(data, years)
     results = []
     for fold in make_folds(years):
         train = [data[y] for y in fold.train_years]

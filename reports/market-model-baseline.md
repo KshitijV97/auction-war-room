@@ -4,11 +4,11 @@ Each fold holds out one auction and trains on the others. 2026 is held out for M
 
 ## Data
 
-| Year | Type | Sold rows | Floor list | Capped status reliable |
-|---|---|---|---|---|
-| 2023 | mini | 80 | no | no |
-| 2024 | mini | 72 | no | no |
-| 2025 | mega | 182 | no | no |
+| Year | Type | Sold rows | Pool rows | Floor list | Pool is shortlist | Capped status reliable |
+|---|---|---|---|---|---|---|
+| 2023 | mini | 80 | 402 | no | yes | no |
+| 2024 | mini | 72 | 332 | no | yes | no |
+| 2025 | mega | 182 | 575 | no | yes | no |
 
 ## Verdicts
 
@@ -16,7 +16,7 @@ Each fold holds out one auction and trains on the others. 2026 is held out for M
 - **Price quantiles, hurdle model**: not usable beyond its baseline. The model does not beat the baseline on pinball in both the 2023 and 2024 folds.
 - **Price quantiles used by M5**: the base-price-band baseline.
 - **Buyer**: usable by M5. The model beats its baseline on log_loss in both the 2023 and 2024 folds.
-- **P(sold)**: not evaluable. 0 of 3 years have a floor list and at least two are needed. The registered pool is not used as a stand-in.
+- **P(sold)**: usable by M5. The model beats its baseline on log_loss in both the 2023 and 2024 folds.
 
 ## Price quantiles
 
@@ -68,6 +68,23 @@ Without 2025 (2023 and 2024 folds only):
 |---|---|---|---|---|
 | 2023 | 2024 | 80 | 2.288 / 2.303 | 0.362 / 0.237 |
 | 2024 | 2023 | 72 | 2.287 / 2.303 | 0.375 / 0.319 |
+
+## P(sold)
+
+Target is P(sold | shortlisted): every player in the auction pool, which is the published shortlist (see each year's meta.json). A shortlisted player who never comes up counts as unsold. Baseline: sale rate within base-price bands.
+
+| Test year | Trained on | Rows | log_loss (model / baseline) | brier (model / baseline) |
+|---|---|---|---|---|
+| 2023 | 2024, 2025 | 402 | 0.472 / 0.490 | 0.148 / 0.156 |
+| 2024 | 2023, 2025 | 332 | 0.476 / 0.492 | 0.151 / 0.157 |
+| 2025 (diagnostic) | 2023, 2024 | 575 | 0.558 / 0.603 | 0.186 / 0.203 |
+
+Without 2025:
+
+| Test year | Trained on | Rows | log_loss (model / baseline) | brier (model / baseline) |
+|---|---|---|---|---|
+| 2023 | 2024 | 402 | 0.468 / 0.480 | 0.148 / 0.152 |
+| 2024 | 2023 | 332 | 0.481 / 0.489 | 0.153 / 0.156 |
 
 ## Reading the numbers
 

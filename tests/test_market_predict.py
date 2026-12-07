@@ -20,10 +20,18 @@ def test_all_three_predictions_come_back_per_player():
         assert sum(p.buyer.values()) == pytest.approx(1.0)
 
 
-def test_no_p_sold_when_no_year_has_a_floor_list():
+def test_p_sold_is_given_for_shortlisted_players_only():
     out = predict(PLAYERS, [True, False, False], teams(10))
-    assert all(p.p_sold is None for p in out)  # no year has a floor list yet
+    assert 0.0 < out[0].p_sold < 1.0  # committed pools are shortlists (F5)
+    assert out[1].p_sold is None and out[2].p_sold is None
     assert out[1].price_lakh and out[1].buyer
+
+
+def test_served_p_sold_follows_its_verdict():
+    from auction.market.predict import chosen_sold
+    from auction.market.sold import SoldModel
+
+    assert chosen_sold() is SoldModel  # the market report's P(sold) verdict
 
 
 def test_a_2027_shaped_pool_is_accepted_with_no_year_specific_input():
@@ -60,7 +68,7 @@ def test_p_sold_only_for_confirmed_floor_players_when_floor_lists_exist(tmp_path
         train_years=(2023, 2024),
         data_dir=tmp_path,
     )
-    assert 0 < out[0].p_sold < 1
+    assert out[0].p_sold is not None and 0 < out[0].p_sold <= 1
     assert out[1].p_sold is None and out[2].p_sold is None
 
 

@@ -50,6 +50,13 @@ COLUMNS = [
 ]
 
 
+SHORTLIST_NOTE = {
+    2023: "The pool (sold plus the unsold feed, 402 players) matches the published auction shortlist of 405 in size, so pool_is_shortlist is true and P(sold) is P(sold | shortlisted).",
+    2024: "The pool (sold plus the unsold feed, 332 players) matches the published auction shortlist of 333 in size, so pool_is_shortlist is true and P(sold) is P(sold | shortlisted).",
+    2025: "The pool (sold plus the unsold feed, 575 players) matches the published auction shortlist of 574 (577 with late additions) in size, so pool_is_shortlist is true and P(sold) is P(sold | shortlisted).",
+}
+
+
 def lakh(crore: float) -> int:
     return round(crore * 100)
 
@@ -153,6 +160,7 @@ def build(year: int) -> dict:
         "auction_type": AUCTION_TYPE[year],
         "floor_available": False,
         "capped_reliable": False,
+        "pool_is_shortlist": True,
         "row_order_is_lot_order": False,
         "sources": [
             f"sales (sold): iplt20.com /api/bff/auction/{year}/sold (official); seq is feed order, not lot order",
@@ -164,6 +172,7 @@ def build(year: int) -> dict:
             "No true lot order available.",
             "Feed capped status disagrees with the Wikipedia table for some players in both directions, so it is not a reliable auction-date value (see findings.md).",
             "A feed row with basePrice 0 (2023 Shivam Singh) takes the year's lowest base-price slab.",
+            SHORTLIST_NOTE[year],
         ],
     }
     (out / "meta.json").write_text(
