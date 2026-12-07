@@ -1,0 +1,27 @@
+{
+  "2023": {
+    "date": "2022-12-23",
+    "source": "https://en.wikipedia.org/wiki/2023_Indian_Premier_League",
+    "note": "Kochi. Wikipedia: the IPL auction took place on 23 December 2022 in Kochi."
+  },
+  "2024": {
+    "date": "2023-12-19",
+    "source": "https://en.wikipedia.org/wiki/2024_Indian_Premier_League",
+    "note": "Dubai. Coca-Cola Arena, 19 December 2023."
+  },
+  "2025": {
+    "date": "2024-11-24",
+    "source": "https://en.wikipedia.org/wiki/2025_Indian_Premier_League",
+    "note": "Jeddah, mega auction on 24 and 25 November 2024; the first day is the cutoff."
+  },
+  "2026": {
+    "date": "2025-12-16",
+    "source": "https://en.wikipedia.org/wiki/2026_Indian_Premier_League",
+    "note": "Abu Dhabi, 16 December 2025."
+  },
+  "2027": {
+    "date": "2026-12-16",
+    "source": "https://en.wikipedia.org/wiki/2027_Indian_Premier_League",
+    "note": "Goa, 16 December 2026."
+  }
+}
