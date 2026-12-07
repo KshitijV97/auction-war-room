@@ -3,3 +3,4 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 compound_engineering_plan.md
+data/raw/cricsheet/

@@ -30,7 +30,29 @@ def main(argv=None) -> int:
         help="evaluate the market model on 2023-2025 (needs the model extra)",
     )
     mr.add_argument("--out", type=Path, help="output path (default: stdout)")
+    vr = sub.add_parser(
+        "valuation-report",
+        help="evaluate the valuation model and write the verdict (needs the model extra)",
+    )
+    vr.add_argument(
+        "--out",
+        type=Path,
+        default=Path("reports/valuation-baseline.md"),
+        help="report path (default: reports/valuation-baseline.md)",
+    )
+    vr.add_argument(
+        "--verdict",
+        type=Path,
+        default=Path("data/valuation/verdict.json"),
+        help="verdict path (default: data/valuation/verdict.json)",
+    )
     args = parser.parse_args(argv)
+
+    if args.command == "valuation-report":
+        from .valuation.report import write
+
+        write(args.out, args.verdict)
+        return 0
 
     if args.command == "market-report":
         from .market.report import render_report as render_market

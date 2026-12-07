@@ -1,0 +1,23 @@
+{
+  "meta": {"data_version": "1.3.0"},
+  "info": {
+    "balls_per_over": 6,
+    "dates": ["2020-01-01"],
+    "season": "2020",
+    "registry": {"people": {"New A": "n0000001", "New B": "n0000002"}},
+    "players": {"Team A": ["New A"], "Team B": ["New B"]}
+  },
+  "innings": [
+    {
+      "team": "Team A",
+      "overs": [
+        {
+          "over": 0,
+          "deliveries": [
+            {"batter": "New A", "bowler": "New B", "non_striker": "New A", "runs": {"batter": 1, "extras": 0, "total": 1}}
+          ]
+        }
+      ]
+    }
+  ]
+}

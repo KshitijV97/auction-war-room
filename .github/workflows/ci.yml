@@ -48,3 +48,10 @@ jobs:
         run: |
           uv run --python 3.12 --extra model python -m auction market-report --out "$RUNNER_TEMP/market.md"
           diff reports/market-model-baseline.md "$RUNNER_TEMP/market.md"
+      - name: Valuation data cross-checks
+        run: uv run python scripts/check_valuation_data.py
+      - name: Committed valuation report is current
+        run: |
+          uv run --python 3.12 --extra model python -m auction valuation-report --out "$RUNNER_TEMP/valuation.md" --verdict "$RUNNER_TEMP/verdict.json"
+          diff reports/valuation-baseline.md "$RUNNER_TEMP/valuation.md"
+          diff data/valuation/verdict.json "$RUNNER_TEMP/verdict.json"

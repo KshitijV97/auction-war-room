@@ -1,0 +1,56 @@
+{
+  "source": "Modelled on the Dream11 T20 classic scoring system. Published Dream11 values disagree across sources; this table is the project's fixed choice (KTD15).",
+  "date": "2026-12-06",
+  "appearance": 4,
+  "batting": {
+    "run": 1,
+    "four": 1,
+    "six": 2,
+    "milestone_30": 4,
+    "milestone_50": 8,
+    "milestone_100": 16,
+    "duck": -2
+  },
+  "bowling": {
+    "wicket": 25,
+    "bowled_lbw": 8,
+    "three_wickets": 4,
+    "four_wickets": 8,
+    "five_wickets": 16,
+    "maiden": 12
+  },
+  "fielding": {
+    "catch": 8,
+    "three_catches": 4,
+    "stumping": 12,
+    "run_out_direct": 12,
+    "run_out_indirect": 6
+  },
+  "economy": {
+    "min_balls": 12,
+    "rules": [
+      {"lt": 5, "points": 6},
+      {"lt": 6, "points": 4},
+      {"lte": 7, "points": 2},
+      {"lt": 10, "points": 0},
+      {"lte": 11, "points": -2},
+      {"lte": 12, "points": -4},
+      {"gt": 12, "points": -6}
+    ]
+  },
+  "strike_rate": {
+    "min_balls": 10,
+    "rules": [
+      {"gt": 170, "points": 6},
+      {"gt": 150, "points": 4},
+      {"gte": 130, "points": 2},
+      {"gte": 60, "points": -2},
+      {"gte": 50, "points": -4},
+      {"lt": 50, "points": -6}
+    ]
+  },
+  "simplifications": [
+    "The duck penalty and strike-rate points apply to every player regardless of role.",
+    "The Hundred is scored with the same table."
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "licence": {
+    "name": "ODC-By 1.0",
+    "url": "https://opendatacommons.org/licenses/odbl/",
+    "attribution": "Cricsheet (https://cricsheet.org/), licensed under ODC-By 1.0 (https://opendatacommons.org/licenses/odbl/)."
+  },
+  "downloaded": "2026-12-06",
+  "competitions": {
+    "ipl": {
+      "name": "Indian Premier League",
+      "url": "https://cricsheet.org/downloads/ipl_male_json.zip",
+      "sha256": "96095d5d091d155a459f99c20fcc5e641bcfe1812f81be5514e758a0ba0b5f4c",
+      "matches": 487,
+      "rows": 11277
+    },
+    "t20s": {
+      "name": "Men's T20 Internationals",
+      "url": "https://cricsheet.org/downloads/t20s_male_json.zip",
+      "sha256": "dfb282f669c827208198d11ae62860af5c071427e42e624051f2b37d2a2ac5cb",
+      "matches": 2843,
+      "rows": 62553
+    },
+    "sma": {
+      "name": "Syed Mushtaq Ali Trophy",
+      "url": "https://cricsheet.org/downloads/sma_male_json.zip",
+      "sha256": "a0c61542d6fa8339bb19a3f8b7ce0c80b82f4757b40e720ea0cd0ee49816bf60",
+      "matches": 405,
+      "rows": 9045
+    },
+    "bbl": {
+      "name": "Big Bash League",
+      "url": "https://cricsheet.org/downloads/bbl_male_json.zip",
+      "sha256": "17b927767189d5b4aca03e0345682c1a3fd8e6eac6f20886734749d6d58c9e09",
+      "matches": 353,
+      "rows": 7814
+    },
+    "psl": {
+      "name": "Pakistan Super League",
+      "url": "https://cricsheet.org/downloads/psl_male_json.zip",
+      "sha256": "1eedd0d3fc3cb8fad3beeb03abbe06ae1eea638a30a2bcd9ff309b8bd6892a73",
+      "matches": 243,
+      "rows": 5350
+    },
+    "cpl": {
+      "name": "Caribbean Premier League",
+      "url": "https://cricsheet.org/downloads/cpl_male_json.zip",
+      "sha256": "8c826be59c4ea31787fab4813f0b2d362bb7243b568ce12e3e94c6926b69a29c",
+      "matches": 233,
+      "rows": 5127
+    },
+    "sat": {
+      "name": "SA20",
+      "url": "https://cricsheet.org/downloads/sat_male_json.zip",
+      "sha256": "34ca1c7dd6f2159ddcd8539a8dae628e6b6d519fce8ce277d54355f8d5a7ec98",
+      "matches": 130,
+      "rows": 2860
+    },
+    "ilt": {
+      "name": "International League T20",
+      "url": "https://cricsheet.org/downloads/ilt_male_json.zip",
+      "sha256": "c7bceeb6bbb6a579ffe6724dd612545d0f39e92fb6bed06f9bc43e9e26c022bd",
+      "matches": 155,
+      "rows": 3651
+    },
+    "hnd": {
+      "name": "The Hundred",
+      "url": "https://cricsheet.org/downloads/hnd_male_json.zip",
+      "sha256": "ee42902c8871987e614e87de3e7e155060e8d34c8bcd6f646c3d9815df03d7f4",
+      "matches": 201,
+      "rows": 4422
+    },
+    "ntb": {
+      "name": "Vitality Blast",
+      "url": "https://cricsheet.org/downloads/ntb_male_json.zip",
+      "sha256": "29213b6730456d4894715b41ab89114978c18c41891bf19266c33520764d0e9f",
+      "matches": 844,
+      "rows": 18570
+    },
+    "mlc": {
+      "name": "Major League Cricket",
+      "url": "https://cricsheet.org/downloads/mlc_male_json.zip",
+      "sha256": "71a741873ec3231f9a61ced8efc7d0711acc70534bd6599961247fd74c095713",
+      "matches": 109,
+      "rows": 2398
+    }
+  },
+  "people": {
+    "url": "https://cricsheet.org/register/people.csv",
+    "sha256": "85c8964d82069f3cfc3d6c4679ddde15290bc0a9ff37d5d513710ba5de1914fa",
+    "rows": 6204
+  }
+}

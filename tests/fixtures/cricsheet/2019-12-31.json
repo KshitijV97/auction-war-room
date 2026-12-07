@@ -1,0 +1,23 @@
+{
+  "meta": {"data_version": "1.3.0"},
+  "info": {
+    "balls_per_over": 6,
+    "dates": ["2019-12-31"],
+    "season": "2019",
+    "registry": {"people": {"Old A": "o0000001", "Old B": "o0000002"}},
+    "players": {"Team A": ["Old A"], "Team B": ["Old B"]}
+  },
+  "innings": [
+    {
+      "team": "Team A",
+      "overs": [
+        {
+          "over": 0,
+          "deliveries": [
+            {"batter": "Old A", "bowler": "Old B", "non_striker": "Old A", "runs": {"batter": 1, "extras": 0, "total": 1}}
+          ]
+        }
+      ]
+    }
+  ]
+}
