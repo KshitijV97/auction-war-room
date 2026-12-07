@@ -196,13 +196,18 @@ main { padding: 0 1.5rem; }
   padding: .55rem .5rem .55rem 0;
   border-bottom: 1px solid var(--rule);
   vertical-align: top;
+  overflow-wrap: break-word;
 }
 .rules-table th { font-weight: 600; }
-.rules-table td:nth-child(2) {
+.rules-table--values td:nth-child(2) {
   font-family: var(--display);
   font-weight: 800;
   font-size: 1.25rem;
   white-space: nowrap;
+  width: 1%;
+}
+.rules-table--outcomes td:first-child {
+  width: 9.5rem;
 }
 
 /* Pipeline and steps: genuine sequences */
@@ -277,6 +282,11 @@ main { padding: 0 1.5rem; }
 
 @media (max-width: 52rem) {
   .slots { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 40rem) {
+  .rules-table--values td:nth-child(2) { white-space: normal; width: auto; }
+  .rules-table--outcomes td:first-child { width: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

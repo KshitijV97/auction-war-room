@@ -52,8 +52,8 @@
         <li class="done">
           <strong>Encode the rules and replay a real auction.</strong> A legality engine checks every purchase against the purse, squad size, overseas cap, the money a team must keep for unfilled slots, and the bid increment ladder. A replay runs the real 2026 auction through it and reports every place the rules and reality disagree.
         </li>
-        <li>
-          <strong>Value each player.</strong> Gradient-boosted models trained on ball-by-ball data predict each player's impact next season, with an honest range rather than a single number.
+        <li class="done">
+          <strong>Value each player.</strong> A shrinkage model turns ball-by-ball T20 history into points per match and expected matches, then season points with an honest range. It currently loses to a simple baseline, so the interface serves the baseline until a better model clears it.
         </li>
         <li class="done">
           <strong>Model the market.</strong> Separate models estimate whether a player sells, which price band the bidding reaches, and which team is most likely to win, using each team's purse and squad gaps.
@@ -64,7 +64,7 @@
       </ol>
 
       <h3>The rules every answer must respect</h3>
-      <table class="rules-table">
+      <table class="rules-table rules-table--values">
         <thead><tr><th scope="col">Rule</th><th scope="col">Value</th><th scope="col">Why it matters</th></tr></thead>
         <tbody>
           <tr><td>Auction purse</td><td>₹130 Cr</td><td>The 2027 season total, up from ₹125 Cr in 2026. Retained players are paid from it first.</td></tr>
@@ -76,7 +76,7 @@
       </table>
 
       <h2>Where it stands</h2>
-      <p>Two pieces are built and tested: the rules engine with its replay, and a first market model. Replaying all 77 sales from the 2026 Mini Auction reproduces every team's published final purse to the lakh, and every squad ends at 25 players.</p>
+      <p>Three pieces are built and tested: the rules engine with its replay, a first market model, and a first player valuation model. Replaying all 77 sales from the 2026 Mini Auction reproduces every team's published final purse to the lakh, and every squad ends at 25 players.</p>
       <div class="finding">
         <p><strong>The replay caught a wrong rule on its first run.</strong> The published bid ladder said steps rise to ₹25 L above ₹5 Cr. Under that ladder, nine real 2026 prices were impossible, including Cameron Green's ₹25.20 Cr.</p>
         <p>All 77 prices fit a ladder that stays at ₹20 L from ₹2 Cr upward, so the rules were corrected to match. This is the kind of quiet error that would otherwise have skewed every bid ceiling built on top.</p>
@@ -85,7 +85,7 @@
 
       <h3>The first market model</h3>
       <p>The market model was trained and scored on the 2023, 2024 and 2025 auctions, always holding one auction out and training on the others. The 2026 auction stays locked away for the backtest, and the code refuses to touch it. Each model is scored against a plain baseline, so a fancy model has to earn its place.</p>
-      <table class="rules-table">
+      <table class="rules-table rules-table--outcomes">
         <thead><tr><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
         <tbody>
           <tr><td>Which team buys?</td><td>Usable, narrowly. It beats picking uniformly among teams that could legally buy, and ranks the real buyer in its top three about 36% of the time in 2023 against 24% for the baseline.</td></tr>
@@ -96,7 +96,21 @@
       <div class="finding">
         <p><strong>The data, not the model, is the limit.</strong> Each auction holds only 70 to 180 sales, so a few players move a score by several points. The official feed's capped and uncapped label also disagrees with Wikipedia for some players in both directions, so it was left out rather than trusted.</p>
       </div>
-      <p>Next up is the backtest on the 2026 auction, then the player valuation model.</p>
+
+      <h3>The first valuation model</h3>
+      <p>Player value comes from Cricsheet ball-by-ball data for eleven T20 competitions, scored with one pinned fantasy-points table and cut at each auction date, so a match played after the auction never leaks in. The model predicts points per match and matches played, then combines them into season points with a 10th, 50th and 90th percentile. A player with no usable history gets the average of comparable past newcomers and is flagged, rather than a guessed link.</p>
+      <table class="rules-table rules-table--outcomes">
+        <thead><tr><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>Does it beat a simple baseline?</td><td>Not yet. It scores above the baseline in the 2023 and 2025 seasons but below it in 2024, so the model is not declared usable and the interface returns the baseline's numbers.</td></tr>
+          <tr><td>What is a point worth?</td><td>About ₹1.1 lakh per predicted season point: the median of price over points for sold players in the 2023 and 2024 mini auctions. The 2025 mega auction is a diagnostic only.</td></tr>
+          <tr><td>How many players link to ball-by-ball history?</td><td>66%, 59%, 56% and 42% of the 2023 to 2026 pools. Unmatched players take the role-and-price prior and are flagged.</td></tr>
+        </tbody>
+      </table>
+      <div class="finding">
+        <p><strong>Review caught two quiet errors before merge.</strong> The fallback baseline never carried the no-history flag, which pulled prior-only players into its price rate, and two different players could share one Cricsheet id through the name fallback. Both changed real numbers, and both now have regression tests.</p>
+      </div>
+      <p>Next up is the backtest on the 2026 auction.</p>
 
       <p class="footer">Built in the open. Figures come from iplt20.com and published media coverage; no figure here is an official IPL statement. Last updated 6 December 2026.</p>
     </div>
