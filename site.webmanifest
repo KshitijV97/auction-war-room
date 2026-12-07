@@ -1,8 +1,8 @@
 {
   "name": "IPL Auction War Room",
   "short_name": "IPL War Room",
-  "start_url": "/auction-war-room/",
-  "scope": "/auction-war-room/",
+  "start_url": "/ipl-auction-war-room/",
+  "scope": "/ipl-auction-war-room/",
   "display": "standalone",
   "background_color": "#f3f5f0",
   "theme_color": "#1e3a2b",

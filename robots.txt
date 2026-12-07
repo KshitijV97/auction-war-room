@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kshitijv97.github.io/auction-war-room/sitemap.xml
+Sitemap: https://kshitijv97.github.io/ipl-auction-war-room/sitemap.xml
