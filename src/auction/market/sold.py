@@ -1,10 +1,11 @@
 """P(sold), with a base-price-band sale-rate baseline.
 
 A year with a floor list conditions on players brought to the floor. A year
-without one conditions on its shortlist when the pool is the shortlist
-(remediation F5), so the target there is P(sold | shortlisted): a shortlisted
-player who never comes up counts as unsold. A year with neither is left out.
-Floor and shortlist years are never mixed in one fit.
+without one conditions on its reconciled shortlist (P(sold | shortlisted), matched
+rows only), else on the official feed pool (P(sold | feed pool)) when the
+shortlist is unknown. See population.py. A year with no scope is left out.
+Years with different scopes are never mixed in one fit; the most specific
+scope present wins.
 """
 
 import numpy as np
@@ -16,12 +17,13 @@ from .price import BAND_EDGES, MIN_BAND_ROWS, MIN_ROWS, band
 EPS = 1e-6
 
 
+SCOPE_ORDER = ("floor", "shortlist", "feed_pool")
+
+
 def scope(data: dict[int, MarketYear], years: tuple[int, ...]) -> str | None:
-    """floor when any year has a floor list, else shortlist when any has one."""
-    scopes = {data[y].p_sold_scope for y in years} - {None}
-    if "floor" in scopes:
-        return "floor"
-    return "shortlist" if scopes else None
+    """The most specific scope any of these years has: floor, shortlist, then feed pool."""
+    scopes = {data[y].p_sold_scope for y in years}
+    return next((s for s in SCOPE_ORDER if s in scopes), None)
 
 
 def usable_years(
@@ -45,8 +47,7 @@ def _rows(train: list[MarketYear]):
     rows = [e for y in train if y.year in keep for e in y.p_sold_rows()]
     if len(rows) < MIN_ROWS:
         raise ValueError(
-            f"P(sold) fit needs at least {MIN_ROWS} floor or shortlist rows, "
-            f"got {len(rows)}"
+            f"P(sold) fit needs at least {MIN_ROWS} in-scope rows, got {len(rows)}"
         )
     labels = np.array([e.outcome.sold for e in rows], dtype=float)
     if labels.min() == labels.max():
@@ -64,7 +65,7 @@ class SoldModel:
     def probabilities(
         self, players: list[PlayerRow], on_floor: list[bool]
     ) -> list[float | None]:
-        """A probability for each player in scope (on the floor, or shortlisted), None for the rest (R8)."""
+        """A probability for each player marked in scope, None for the rest (R8)."""
         out: list[float | None] = [None] * len(players)
         idx = [i for i, f in enumerate(on_floor) if f]
         if idx:

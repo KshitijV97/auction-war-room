@@ -15,6 +15,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from auction.market.population import carry_reconciliation
+
 ROOT = Path(__file__).resolve().parents[1]
 
 AUCTION_TYPE = {2023: "mini", 2024: "mini", 2025: "mega"}
@@ -51,9 +53,9 @@ COLUMNS = [
 
 
 SHORTLIST_NOTE = {
-    2023: "The pool (sold plus the unsold feed, 402 players) matches the published auction shortlist of 405 in size, so pool_is_shortlist is true and P(sold) is P(sold | shortlisted).",
-    2024: "The pool (sold plus the unsold feed, 332 players) matches the published auction shortlist of 333 in size, so pool_is_shortlist is true and P(sold) is P(sold | shortlisted).",
-    2025: "The pool (sold plus the unsold feed, 575 players) matches the published auction shortlist of 574 (577 with late additions) in size, so pool_is_shortlist is true and P(sold) is P(sold | shortlisted).",
+    2023: "The pool (sold plus the unsold feed, 402 players) is close in size to the published auction shortlist of 405, but no player-by-player reconciliation exists. shortlist_scope is unknown, so P(sold) is P(sold | feed pool), not P(sold | shortlisted).",
+    2024: "The pool (sold plus the unsold feed, 332 players) is close in size to the published auction shortlist of 333, but no player-by-player reconciliation exists. shortlist_scope is unknown, so P(sold) is P(sold | feed pool), not P(sold | shortlisted).",
+    2025: "The pool (sold plus the unsold feed, 575 players) is close in size to the published auction shortlist of 574 (577 with late additions), but no player-by-player reconciliation exists. shortlist_scope is unknown, so P(sold) is P(sold | feed pool), not P(sold | shortlisted).",
 }
 
 
@@ -160,7 +162,8 @@ def build(year: int) -> dict:
         "auction_type": AUCTION_TYPE[year],
         "floor_available": False,
         "capped_reliable": False,
-        "pool_is_shortlist": True,
+        "pool_is_shortlist": False,
+        "shortlist_scope": "unknown",
         "row_order_is_lot_order": False,
         "sources": [
             f"sales (sold): iplt20.com /api/bff/auction/{year}/sold (official); seq is feed order, not lot order",
@@ -175,7 +178,12 @@ def build(year: int) -> dict:
             SHORTLIST_NOTE[year],
         ],
     }
-    (out / "meta.json").write_text(
+    meta_path = out / "meta.json"
+    previous = (
+        json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+    )
+    meta = carry_reconciliation(meta, previous)  # see build_shortlist_reconciliation.py
+    meta_path.write_text(
         json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     return {"sold": len(sold), "unsold": len(unsold)}

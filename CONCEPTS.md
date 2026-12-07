@@ -12,8 +12,11 @@ Every player available in one auction, whether sold or unsold. Distinct from a s
 
 The players the auction can call: the pool published before the auction,
 smaller than the full list of registrations. Each year's feed pool (sold plus
-unsold) is the shortlist, so P(sold) is P(sold | shortlisted), and a
-shortlisted player who is never called counts as unsold.
+unsold) is reconciled player by player with the official auction list
+(`shortlist_reconciliation.csv`), so P(sold) is P(sold | shortlisted), scored
+on matched rows only (`shortlist_scope: "reconciled"`). A
+year becomes P(sold | shortlisted) only with a committed reconciliation. A pool
+player who is never called counts as unsold.
 
 ### Cricsheet id
 
@@ -43,7 +46,7 @@ The median price paid per predicted season point by sold players with history in
 
 ### Shortlist
 
-The set of players published as available for an auction. The project treats the auction pool as the shortlist for P(sold), so a shortlisted player who never comes up counts as unsold; the assumption is recorded per year as `pool_is_shortlist`.
+The set of players published as available for an auction. P(sold) is P(sold | shortlisted) for a year reconciled against a dated official shortlist (`shortlist_scope: "reconciled"`); otherwise it is P(sold | feed pool).
 
 ### Liquidity
 

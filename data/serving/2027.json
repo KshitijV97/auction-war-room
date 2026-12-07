@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "target_auction": 2027,
+  "cutoff_date": "2026-12-16",
+  "decisions": [
+    "2026 joins every component's final fit. The frozen 2026 backtest is recorded, so 2026 is no longer held out for fitting; it stays out of every evaluation fold (STRATEGY M6).",
+    "Predictor choices come from the 2023 and 2024 verdict folds, never from a 2026 score.",
+    "The FMV curve is fitted on the mini auctions only (2023, 2024, 2026); the 2025 mega auction is excluded.",
+    "P(sold) is P(sold | shortlisted): every training year's pool is reconciled player by player with the official auction list, and only matched rows are fitted."
+  ],
+  "components": {
+    "price": {
+      "train_years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "auction_types": [
+        "mega",
+        "mini"
+      ],
+      "predictor": "PriceBaseline",
+      "verdict_source": "reports/market-model-baseline.md, 2023 and 2024 folds"
+    },
+    "buyer": {
+      "train_years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "auction_types": [
+        "mega",
+        "mini"
+      ],
+      "predictor": "BuyerModel",
+      "verdict_source": "reports/market-model-baseline.md, 2023 and 2024 folds"
+    },
+    "p_sold": {
+      "train_years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "auction_types": [
+        "mega",
+        "mini"
+      ],
+      "predictor": "SoldModel",
+      "population": "shortlist",
+      "verdict_source": "reports/market-model-baseline.md, 2023 and 2024 folds"
+    },
+    "points": {
+      "train_years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "predictor": "baseline",
+      "verdict_source": "data/valuation/verdict.json served"
+    },
+    "fmv": {
+      "train_years": [
+        2023,
+        2024,
+        2026
+      ],
+      "auction_types": [
+        "mini"
+      ],
+      "predictor": "power_liquidity",
+      "verdict_source": "data/valuation/verdict.json fmv_curve, 2023 and 2024 folds"
+    }
+  },
+  "fmv_curve": {
+    "a": -4.538054,
+    "b": 0.802942,
+    "form": "power_liquidity"
+  },
+  "inputs": {
+    "data/2023/meta.json": "48a77beaa2c19af608a02609db2077fda3ad77ec100c9d22c80e8e12e520f12b",
+    "data/2023/sales.csv": "00c2e23bd31cd4952f3602b1dcd8faeb801813bd8d3a6912f1647bc2faf4c34c",
+    "data/2023/shortlist_reconciliation.csv": "e5a5a6f2e01133bff9a65032260d26cad8941a520441a93a9940667f30e28bfe",
+    "data/2023/team_aliases.csv": "16827b273a0e40d8a96eacd5f444245681346a8726974e07706e7318e1037e02",
+    "data/2023/teams.csv": "f79808357061150d80556ea4104a7a7aec1e04d4f6b8db10ce14dedd8991ea51",
+    "data/2024/meta.json": "5352dd542586d037238aa03123f9831f2e2641d04674bcc302fe9b1b108a9508",
+    "data/2024/sales.csv": "a8fc07fc62a6259f086ead36700f2953ceee374f909e06867c440c10128b5c47",
+    "data/2024/shortlist_reconciliation.csv": "d07a2069db6ef8c563858888e99f46f8e9d66de5700d04536d01fdf89f0a5e76",
+    "data/2024/team_aliases.csv": "16827b273a0e40d8a96eacd5f444245681346a8726974e07706e7318e1037e02",
+    "data/2024/teams.csv": "a8e097775681f90a6e632c43c7cad7214f79441047efc6334bd7339ee307ef32",
+    "data/2025/meta.json": "ddee148a1520c6759477c6114c101e65fcb0bac91f2f841a5ca6135fa6f7f938",
+    "data/2025/sales.csv": "cee28381afd0d3fd0d454df721eb3d1b0fc665ec8926de1d6b61a86d7d3445d3",
+    "data/2025/shortlist_reconciliation.csv": "99e017a2ba9ac75d2b748e5f177a2f2af0c405a8565b92387fc09c581e7de938",
+    "data/2025/team_aliases.csv": "16827b273a0e40d8a96eacd5f444245681346a8726974e07706e7318e1037e02",
+    "data/2025/teams.csv": "ff0ceae5094f59478f0e484e778dd9ad51c445062fde45605fc520450f19330c",
+    "data/2026/meta.json": "90813f4c0f8e2ab72acba1ef2d4c6a316b80339642cedea8101796f52718b9f2",
+    "data/2026/sales.csv": "97c3c5aefad5ff7c5749b5cb15804f13c31a171598e1fccb63f9bb3b7629bf20",
+    "data/2026/shortlist_reconciliation.csv": "1149897acf0c5f5a9cef9d6470e9dd19cb3d370f74409871b957a50a2c861dd7",
+    "data/2026/team_aliases.csv": "56046223697b0c0850f3bfd5ad07b2b905ed78b1c18019c199cba88f6cacfa37",
+    "data/2026/teams.csv": "5784bcc31256f43fa2cabdbafe455e4bf156c22069a04ff4ba648adc1ad25f11",
+    "data/valuation/auction_dates.json": "d81850a3829f9bc4acb27148184c1fc75518c4652820909b1ac8d3f69a240752",
+    "data/valuation/id_overrides.csv": "606ae8deb942cccad2a2d8a209d9012be7d8d49352b4615791c90171856d43c2",
+    "data/valuation/names.csv": "9957941c65d2572ca94d11461f4cb359f3a41fbb4fc4f663ac500263cc4a6bf6",
+    "data/valuation/people.csv": "098f9c7eb957157fde079c2887d7373e2539e4aa03d8f053a7b964886a3f9cd1",
+    "data/valuation/player_matches.csv.gz": "b5c9626391b192a2187dd4360448db8b2aaeda36e3f62ec94c48b4e6cb3c5aa9",
+    "data/valuation/verdict.json": "652373eb21b73f5f9b49326b20a9fbefffc312dcec8a5d8669a9775febe96a13",
+    "rules/2023.json": "5d41dc75e1746ccaba468e30ef0706ed44824d2b0002126daeab4abb8d684fde",
+    "rules/2024.json": "5026f2dd0af01739873aa237ec75bee564b228b3fa3499c69b3b8973bc45505d",
+    "rules/2025.json": "9fb935d72e005f3c4aa483c2c5d4eb57c6da43589b18648acfdeb387ca0d9bfc",
+    "rules/2026.json": "c6473e5246731477a7162e28d5d1e3bee7ef1ae86217edcdeac547110a6e9017",
+    "rules/2027.json": "3e9d34b0515bf2982fd42486cbaf9953141479052a79bc23551db6e979dd573c",
+    "rules/fantasy_points.json": "865436ddef1899c6fe23fe008fd5bc2b998838aedcb7a271a22bdf59f5bf8892"
+  }
+}

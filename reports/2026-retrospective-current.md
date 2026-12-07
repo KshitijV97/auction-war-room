@@ -8,8 +8,8 @@ The market fits below use 2023, 2024 and 2025 as training auctions and score 202
 |---|---:|---:|---:|---|
 | Price given sale, pinball (lower better) | 77 | 0.2133 served base-price lookup | 0.242 frozen linear-model headline | The baseline was already measured as the comparator in the frozen record; this is its current serving value. |
 | Price given sale, 10th–90th coverage | 77 | 0.9221 served lookup | 0.935 frozen linear model | Both bands are wider than an 80% nominal target on this auction. |
-| P(sold \| feed pool), log loss (lower better) | 369 | 0.4844 logistic model | 0.4870 base-price-band sale rate | A small retrospective gain, conditional on the feed pool being the actual shortlist. That membership is not yet reconciled player by player. |
-| P(sold \| feed pool), Brier (lower better) | 369 | 0.1541 logistic model | 0.1549 sale-rate baseline | The difference is also small on squared-probability error. |
+| P(sold \| shortlisted), log loss (lower better) | 369 | 0.4833 logistic model | 0.4869 base-price-band sale rate | A small retrospective gain. Recomputed after the pools were reconciled with the official lists: all 369 rows of 2026 matched, and training used matched 2023 to 2025 rows only (first run on the unreconciled feed pool: 0.4844 / 0.4870). |
+| P(sold \| shortlisted), Brier (lower better) | 369 | 0.1537 logistic model | 0.1548 sale-rate baseline | The difference is also small on squared-probability error (first run: 0.1541 / 0.1549). |
 | Buyer given sale, log loss (lower better) | 77 | 2.2366 conditional logit | 2.3026 uniform | Reproduces the frozen buyer comparison to rounding. |
 | Buyer given sale, top-three hit | 77 | 0.4545 conditional logit | 0.2857 uniform | Uses pre-auction team states, not a live sequence of purses. |
 

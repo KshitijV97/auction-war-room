@@ -1,7 +1,8 @@
 import dataclasses
 import json
-import shutil
 from pathlib import Path
+
+from market_helpers import copy_year
 
 from auction.market.features import (
     Outcome,
@@ -43,7 +44,7 @@ def test_unreliable_capped_year_has_no_capped_field():
 
 def test_reliable_capped_year_keeps_the_field(tmp_path):
     d = tmp_path / "2024"
-    shutil.copytree(ROOT / "data/2024", d)
+    copy_year(2024, tmp_path)
     meta = json.loads((d / "meta.json").read_text())
     meta["capped_reliable"] = True
     (d / "meta.json").write_text(json.dumps(meta))
@@ -67,7 +68,7 @@ def test_year_flags_and_floor():
 
 def test_floor_list_marks_sold_and_listed_unsold_players_on_the_floor(tmp_path):
     d = tmp_path / "2024"
-    shutil.copytree(ROOT / "data/2024", d)
+    copy_year(2024, tmp_path)
     meta = json.loads((d / "meta.json").read_text())
     meta["floor_available"] = True
     (d / "meta.json").write_text(json.dumps(meta))

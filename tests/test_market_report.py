@@ -11,7 +11,7 @@ SMALL = ROOT / "tests" / "fixtures" / "small"
 def test_report_labels_2025_a_diagnostic_and_has_a_verdict_per_type():
     text = render_report()
     assert "2025 (diagnostic)" in text
-    for name in ("Price quantiles", "Buyer", "P(sold)"):
+    for name in ("Price quantiles", "Buyer", "P(sold | shortlisted)"):
         assert any(line.startswith(f"- **{name}**") for line in text.splitlines()), name
 
 
@@ -52,9 +52,10 @@ def _floor_data(floor_years):
 
 def test_report_gives_a_p_sold_verdict_when_2023_and_2024_have_floor_lists():
     text = render_report(_floor_data({2023, 2024, 2025}))
-    assert "## P(sold)" in text
+    assert "## P(sold | brought to the floor)" in text
     assert any(
-        line.startswith("- **P(sold)**: ") and "no verdict" not in line
+        line.startswith("- **P(sold | brought to the floor)**: ")
+        and "no verdict" not in line
         for line in text.splitlines()
     )
 

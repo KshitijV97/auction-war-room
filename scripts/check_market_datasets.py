@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+from auction.market import population
 from auction.replay_input import load_auction
 from auction.rules import load_rules
 
@@ -44,6 +45,14 @@ def check_year(directory: Path) -> dict[str, bool]:
             for t in teams
         ),
     }
+    scope_problems = population.problems(
+        directory, [s.player_id for s in auction.sales]
+    )
+    checks["P(sold) pool scope is reconciled or explicitly unknown"] = (
+        "shortlist_scope" in meta and not scope_problems
+    )
+    for problem in scope_problems:
+        print("  " + problem)
     if meta["floor_available"]:
         with open(directory / "floor.csv", newline="", encoding="utf-8") as f:
             floor = {r["player_id"] for r in csv.DictReader(f)}

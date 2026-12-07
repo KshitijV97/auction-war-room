@@ -73,7 +73,7 @@ The project commits its data and its reports. The numbers quoted here come from 
 
 The 2026 backtest was run once on a frozen commit. It is not re-run. Some numbers in the repository were produced after that record, by fixes that could not change it. Where that matters, the text says so.
 
-**Read the dates as model versions, not just auction years.** The frozen 2026 run scored the price *model* and had no sale-probability score. Later code serves the price *baseline*, estimates P(sold) on an assumed shortlist, and uses a new FMV curve. Think of the backtest as a photograph of the earlier pipeline: changing the pipeline does not update the photograph. The current components have 2023 and 2024 fold evidence, but the complete current pipeline and the future bid ceiling have no independent 2026 test. The pre-M5 remediation gate in `docs/plans/2026-12-07-pre-m5-remediation-plan.md` lists the checks still required.
+**Read the dates as model versions, not just auction years.** The frozen 2026 run scored the price *model* and had no sale-probability score. Later code serves the price *baseline*, estimates P(sold | shortlisted) on player-by-player reconciled pools, and uses a new FMV curve. Think of the backtest as a photograph of the earlier pipeline: changing the pipeline does not update the photograph. The current components have 2023 and 2024 fold evidence, but the complete current pipeline and the future bid ceiling have no independent 2026 test. The pre-M5 remediation gate in `docs/plans/2026-12-07-pre-m5-remediation-plan.md` lists the checks still required.
 
 ---
 
@@ -1005,13 +1005,26 @@ The sale model answers a question that sounds simple and has two versions: **giv
 
 The first version asked a narrower question: given that a player is brought to the floor, what is the probability that he sells? That version could not be evaluated. No year has a list of the players actually brought to the floor. The official unsold file lists the whole registered pool minus the sold players, not the subset that came up for bidding. Using the registered pool as a stand-in would answer a different, easier question.
 
-The current version changes the conditioning event to the **shortlist**. Every player in the auction pool is treated as shortlisted, which matches published shortlist sizes approximately: 402 against about 405 in 2023, 332 against 333 in 2024, and 575 against about 577 in 2025. The 2026 pool has 369 rows, but its metadata says the shortlist count was not independently checked. Similar totals do not prove the same people are in both lists. The target is therefore *intended* to be
+The current version conditions on the **shortlist**: will a shortlisted player be buyable, or will the room never offer him? The pool sizes (every sold player plus the official unsold feed) were close to the published shortlists, but similar totals do not prove the same people are in both lists. So each year's official auction-list PDF is committed, pinned by its SHA-256, and matched to the feed **player by player**. A match needs the name, nationality, reserve price and date of birth to agree; the few exceptions are decided by hand, each with a written reason.
+
+| Auction | List rows | Feed rows | Matched | Not scored |
+|---|---:|---:|---:|---|
+| 2023 | 405 | 402 | 401 | 4 list players missing from the feed (three share a name with a matched player; the feed keeps one per name), 1 feed player on no list row |
+| 2024 | 333 | 332 | 328 | 3 list players missing (withdrawn), 2 feed players on no list row, 2 contested Shashank Singhs |
+| 2025 | 577 | 575 | 575 | 2 list players missing (same-name duplicates) |
+| 2026 | 369 | 369 | 369 | none |
+
+The target is now
 
 $$
-P(\text{sold} \mid \text{shortlisted}).
+P(\text{sold} \mid \text{shortlisted}),
 $$
 
-That is the question a bidder planning for auction day needs: will this player be buyable, or will the room never offer him? It is not the same as "would he sell if brought up?" A player who would have sold but was never called is counted as unsold here. The distinction is recorded in the code: a year with a floor list conditions on the floor; a year without one conditions on the assumed shortlist; the two kinds of year are never mixed in one fit.
+fitted and scored on matched rows only. Each year's `meta.json` records `shortlist_scope: "reconciled"`, and the dataset checks fail if a year claims the shortlist without its reconciliation file and pinned source. A year without one would fall back to P(sold | feed pool) under its own label. The code keeps the populations apart: a year with a floor list conditions on the floor, a reconciled year on the shortlist, an unreconciled year on the feed pool, and no fit mixes two kinds of year. Every prediction carries a `p_sold_scope` field that says which population its probability is conditional on.
+
+> **The two Shashank Singhs.** The 2024 list has two players with that name, one born in 2003 and one in 1991. By date of birth, the feed's "sold" record belongs to the younger one, but Punjab Kings' purchase was widely reported as the older one. Rather than guess, both rows are excluded from scoring. Leaving out two rows costs almost nothing; attaching a sale to the wrong player would mislabel it.
+
+Either way, this is not "would he sell if brought up?" A player in the pool who would have sold but was never called counts as unsold.
 
 > **A bag-of-tickets analogy.** Imagine 100 names in a published draw, 20 of which are called, and 10 of those sell. The chance of selling *after being called* is 10/20 = 50%; the chance of selling *from the shortlist* is 10/100 = 10%. If the data bag quietly includes 20 people who were never in the draw, the measured shortlist rate becomes 10/120 = 8.3%. A model can beat a baseline on that mislabeled bag and still answer the wrong question. The pre-M5 gate asks for a player-by-player reconciliation, not just matching list sizes.
 
@@ -1032,22 +1045,22 @@ The results:
 
 | Test auction | Trained on | Rows | Log loss (model / baseline) | Brier (model / baseline) |
 |---|---|---:|---:|---:|
-| 2023 | 2024, 2025 | 402 | 0.472 / 0.490 | 0.148 / 0.156 |
-| 2024 | 2023, 2025 | 332 | 0.476 / 0.492 | 0.151 / 0.157 |
-| 2025 (diagnostic) | 2023, 2024 | 575 | 0.558 / 0.603 | 0.186 / 0.203 |
+| 2023 | 2024, 2025 | 401 | 0.468 / 0.487 | 0.147 / 0.155 |
+| 2024 | 2023, 2025 | 328 | 0.475 / 0.490 | 0.150 / 0.156 |
+| 2025 (diagnostic) | 2023, 2024 | 575 | 0.558 / 0.604 | 0.186 / 0.204 |
 
 Without the 2025 mega auction:
 
 | Test auction | Trained on | Rows | Log loss (model / baseline) | Brier (model / baseline) |
 |---|---|---:|---:|---:|
-| 2023 | 2024 | 402 | 0.468 / 0.480 | 0.148 / 0.152 |
-| 2024 | 2023 | 332 | 0.481 / 0.489 | 0.153 / 0.156 |
+| 2023 | 2024 | 401 | 0.464 / 0.476 | 0.146 / 0.151 |
+| 2024 | 2023 | 328 | 0.479 / 0.488 | 0.152 / 0.156 |
 
 The model beats the baseline on log loss in both verdict folds, so it is **usable** and served. The gain is modest but consistent: about 0.01 to 0.02 in log loss, and a similar small improvement in Brier. The larger effect is on the 2025 diagnostic, which is not part of the verdict.
 
-> **What this bought.** A P(sold) output for players in a pool marked as a shortlist, with a verdict on those historical rows. Once pool membership is verified, the number can help a team plan whether to wait for a player rather than only how much he might cost if he sells.
+> **What this bought.** A P(sold | shortlisted) output with a verdict on validated historical rows. It can help a team plan whether to wait for a player rather than only how much he might cost if he sells. For 2027 the official shortlist is the input, so the conditioning event is one a bidder can look up before the auction.
 
-> **What this cost.** The shortlist assumption is doing real work. If the pool contains players who were never shortlisted, the label is noisy and the reported probability is conditional on the wrong population. The question is also coarser than the floor version: a shortlisted player who never comes up is treated as unsold, which is planning-relevant but not a statement about his market. The report records the assumption (`pool_is_shortlist`), and the pre-M5 plan requires it to be checked.
+> **What this cost.** A few rows are left out: 5 in 2023, 7 in 2024 and 2 in 2025, counting list and feed rows. The scores moved by at most 0.004 in log loss after reconciliation, and the verdict did not change. The question is also coarser than the floor version: a shortlisted player who never comes up is treated as unsold, which is planning-relevant but not a statement about his market.
 
 > **The earlier "not evaluable" verdict is still in the 2026 record.** The record was frozen before this model existed. It says P(sold) was not evaluable, and that remains true of the frozen pipeline. The current market model is a post-record improvement judged on the 2023 to 2025 folds; it cannot change the record.
 
@@ -1195,7 +1208,7 @@ The 2026 backtest scored the frozen pipeline once. The headline table is the fir
 
 The price headline says "model" because the pre-registered comparison was the model against its baseline. At the time of the run, the serving code had not yet followed the market report's verdict that the price model was not usable. The serving code was later corrected; the record was not edited. Chapter 33 treats this as a lesson about serving, not as a reason to distrust the record.
 
-The record predates two later fixes: the shortlist-based P(sold) model and the FMV curve. The record's P(sold) section therefore says "not evaluable", which is what the frozen pipeline could support. In the current repository, P(sold) is usable and the FMV curve is served. Neither fact changes the record; both are judged on the 2023 to 2025 folds.
+The record predates two later fixes: the feed-pool P(sold) model and the FMV curve. The record's P(sold) section therefore says "not evaluable", which is what the frozen pipeline could support. In the current repository, P(sold) is usable and the FMV curve is served. Neither fact changes the record; both are judged on the 2023 to 2025 folds.
 
 The detailed results:
 
@@ -1217,7 +1230,7 @@ The model lost on pinball by 0.029. It covered slightly more rows, but with wide
 | Log loss | 2.237 | 2.303 |
 | Top-3 hit rate | 0.455 | 0.286 |
 
-The model won on both. The log loss gain is 0.066; the top-3 gain is 16.9 percentage points. The buyer model is one of the two market models that cleared their verdicts and are served; the other is the shortlist-based P(sold) model, which postdates the record.
+The model won on both. The log loss gain is 0.066; the top-3 gain is 16.9 percentage points. The buyer model is one of the two market models that cleared their verdicts and are served; the other is the feed-pool P(sold) model, which postdates the record.
 
 **Season points.** 219 players.
 
@@ -1269,7 +1282,7 @@ The project's response was not to keep tuning the hurdle until it passed. The pa
 
 ### 29. Why the buyer model won a little
 
-The buyer model was the first market model to clear its verdict, and its win is small. (The shortlist-based P(sold) model later cleared its verdict too; it postdates the 2026 record.) The log loss is 2.237 against 2.303 on 2026, and 2.285 against 2.303 in the 2023 and 2024 folds. The top-3 hit rate is the more visible gain: 45.5% against 28.6% on 2026, 36.2% against 23.7% in 2023, 37.5% against 31.9% in 2024.
+The buyer model was the first market model to clear its verdict, and its win is small. (The feed-pool P(sold) model later cleared its verdict too; it postdates the 2026 record.) The log loss is 2.237 against 2.303 on 2026, and 2.285 against 2.303 in the 2023 and 2024 folds. The top-3 hit rate is the more visible gain: 45.5% against 28.6% on 2026, 36.2% against 23.7% in 2023, 37.5% against 31.9% in 2024.
 
 The features explain why. A team with more purse and more open slots is more likely to win a player, and a team with an overseas slot is more likely to win an overseas player. Those are real constraints, not noise. The conditional logit uses them in a way that respects the choice set: a team that cannot afford the base price is not a candidate, so the probabilities are spread over the teams that could actually bid.
 
@@ -1633,7 +1646,7 @@ $$
 
 **Season points.** The fantasy points a player scores across one IPL season. Used both as the realised outcome of a past season and as the prediction for a future one.
 
-**Shortlist.** The set of players published as available for an auction. The project treats the auction pool as the shortlist for P(sold), so a shortlisted player who never comes up counts as unsold. The assumption is recorded per year in `meta.json` as `pool_is_shortlist`.
+**Shortlist.** The set of players published as available for an auction. P(sold) is P(sold | shortlisted) for a year whose feed pool has been reconciled player by player with a dated official shortlist (`shortlist_scope: "reconciled"`). 2023 to 2026 are all reconciled; an unreconciled year would give P(sold | feed pool).
 
 **Shrinkage.** Pulling a noisy player estimate toward a group prior, with the pull stronger when the player has less evidence.
 

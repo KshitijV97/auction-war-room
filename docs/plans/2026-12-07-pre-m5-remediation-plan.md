@@ -18,6 +18,8 @@ The recorded 2026 test belongs to the `m4-freeze` pipeline: price **model** 0.24
 
 **Exit check.** Every training year has a reconciled population or an explicit `unknown` scope. A dataset check fails when a year marked `pool_is_shortlist` lacks reconciliation. The report, API field and site all use the same conditional label. Recompute verdicts using only validated rows; retain the old frozen record.
 
+**Status (7 Dec 2026): done.** The official auction-list PDFs for 2023 to 2026 are committed in `data/raw/<year>/iplt20_auction_list.pdf`, with their URL, announcement page, retrieval date and SHA-256 recorded in each `meta.json` under `shortlist_source`. `scripts/build_shortlist_reconciliation.py` matches list and feed players on name, nationality, reserve and date of birth; hand decisions carry written reasons. Results: 2023 has 401 matched, 4 missing from the feed and 1 extra in the feed; 2024 has 328 matched, 3 missing, 2 extra and 2 excluded (the two Shashank Singhs); 2025 has 575 matched and 2 missing; 2026 has 369 matched. Every year is `shortlist_scope: "reconciled"`, and P(sold | shortlisted) is fitted and scored on matched rows only. `auction.market.population` fails the dataset checks if a year claims the shortlist without a reconciliation and its pinned source. Predictions carry `p_sold_scope`. The verdict is unchanged (model beats the baseline in both verdict folds; log loss moved by at most 0.004).
+
 ### 2. Pin the serving recipe for 2027
 
 **Risk.** `market.predict.DEFAULT_TRAIN_YEARS` and `valuation.predict.train_years_for(2027)` use 2023–25, although `STRATEGY.md` says the 2027 serving fit will add 2026. The served FMV curve already uses 2026. This produces components trained on different year sets without saying so.
@@ -25,6 +27,8 @@ The recorded 2026 test belongs to the `m4-freeze` pipeline: price **model** 0.24
 **Work.** Define one versioned serving manifest: target auction, cutoff date, input dataset hashes, training years and auction types for each component, predictor class, verdict source, FMV curve, and code commit. Pass the manifest into both prediction calls. Make 2027's choice of including 2026 deliberate, and keep historical fold evaluation separate from the final fit.
 
 **Exit check.** A 2027 dry run reports the exact training years for price, buyer, P(sold), points and FMV. A test fails if the documented recipe and executed years differ. Missing 2027 inputs fail clearly rather than silently falling back.
+
+**Status (7 Dec 2026): done.** `data/serving/2027.json` records the recipe. 2026 is included for price, buyer, P(sold) and points; FMV keeps its fitted mini-auction years, 2023, 2024 and 2026. `python -m auction serving-dry-run 2027` prints each component's years and predictor, and it exits non-zero while `data/2027` is missing. `auction.serving.check` compares the manifest with the served predictors, the verdict's FMV curve and years, the P(sold) population and the pinned input hashes; CI runs it. `market.predict(manifest=)` and `valuation.value_pool(manifest=)` fit each component on its manifest years, and `train_years_for(2027)` now refuses to guess. Re-pin with `python -m auction serving-pin 2027` only after a deliberate data change.
 
 ### 3. Fix the installed-package contract
 

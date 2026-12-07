@@ -34,7 +34,7 @@ every part has been tested against earlier auctions.
 | Legality engine (M1) | done; replays 2026 cleanly | — |
 | Price quantiles (M3) | model does not beat baseline | base-price-band baseline |
 | Buyer (M3) | model beats baseline (2026: top-3 hit 0.455 vs 0.286) | conditional logit |
-| P(sold \| shortlisted) (M3, F5) | model beats baseline in both folds | logistic model |
+| P(sold \| shortlisted) (M3, F5; reconciled pools) | model beats baseline in both folds | logistic model |
 | Season points (M2) | model and F4 hybrid do not beat baseline | baseline |
 | FMV (M2, F2) | power_liquidity curve, chosen by pre-set rule; loose fit (about 2.7x median error), exponent 0.80 | power_liquidity curve |
 | 2026 backtest (M4) | recorded once | — |
@@ -56,4 +56,5 @@ Before M5 implementation, work through the [pre-M5 remediation gate](docs/plans/
   for value, the market quantiles and P(sold) for cost, and the buyer model for
   competition. Decide whether ceilings are for one franchise or all ten.
 - **M6:** source the 2027 shortlist, team purses and retentions
-  (`data/2027/`), refit with 2026 included, and publish the ceiling sheet.
+  (`data/2027/`), refit with 2026 included per `data/serving/2027.json`, and
+  publish the ceiling sheet.
