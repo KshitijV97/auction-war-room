@@ -1,0 +1,834 @@
+{
+  "photos": {
+    "Adam Zampa": {
+      "file": "players/adam-zampa.jpg",
+      "artist": "Storm machine",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Adam_Zampa_2023.jpg"
+    },
+    "Adil Rashid": {
+      "file": "players/adil-rashid.jpg",
+      "artist": "Dave Morton",
+      "licence": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:1_13_Adil_Rashid_(cropped).jpg"
+    },
+    "Aiden Markram": {
+      "file": "players/aiden-markram.png",
+      "artist": "Michael Sherman",
+      "licence": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Aiden_Markram_interview_after_WTC_final_2025_(cropped).png"
+    },
+    "Ajinkya Rahane": {
+      "file": "players/ajinkya-rahane.jpg",
+      "artist": "Bollywood Hungama",
+      "licence": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Ajinkya_Rahane_2016_(cropped).jpg"
+    },
+    "Akash Deep": {
+      "file": "players/akash-deep.jpg",
+      "artist": "JaumeBG",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Akash_Deep.jpg"
+    },
+    "Amit Mishra": {
+      "file": "players/amit-mishra.jpg",
+      "artist": "Harrias",
+      "licence": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Amit_Mishra.jpg"
+    },
+    "Anmolpreet Singh": {
+      "file": "players/anmolpreet-singh.jpg",
+      "artist": "Dee03",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Anmolpreet_Singh_2.jpg"
+    },
+    "Anshul Kamboj": {
+      "file": "players/anshul-kamboj.jpg",
+      "artist": "JaumeBG",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Anshul_Kamboj.jpg"
+    },
+    "Arjun  Tendulkar": {
+      "file": "players/arjun-tendulkar.jpg",
+      "artist": "Unknown author",
+      "licence": "CC0",
+      "page": "https://commons.wikimedia.org/wiki/File:Atendulkarwedding.jpg"
+    },
+    "Ashton Turner": {
+      "file": "players/ashton-turner.jpg",
+      "artist": "NAPARAZZI",
+      "licence": "CC BY-SA 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:ASHTON_TURNER_(15520068750).jpg"
+    },
+    "Ben Duckett": {
+      "file": "players/ben-duckett.jpg",
+      "artist": "Dave Morton",
+      "licence": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:3_31_Another_four_(Ben_Duckett_cropped).jpg"
+    },
+    "Ben Dwarshuis": {
+      "file": "players/ben-dwarshuis.jpg",
+      "artist": "QWisps",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:20261111_Dwarshuis.jpg"
+    },
+    "Ben Stokes": {
+      "file": "players/ben-stokes.jpg",
+      "artist": "Dave Morton",
+      "licence": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:3_14_Captain_Ben_(cropped)_(cropped).jpg"
+    },
+    "Bhuvneshwar Kumar": {
+      "file": "players/bhuvneshwar-kumar.jpg",
+      "artist": "Akshayparmar.gu",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Bhuvneshwar_kumar_With_Rashid_Zirak_(Bhuvneshwar_Kumar_cropped).jpg"
+    },
+    "Brydon Carse": {
+      "file": "players/brydon-carse.jpg",
+      "artist": "Dave Morton",
+      "licence": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:1_24_Brydon_Carse.jpg"
+    },
+    "Cameron Green": {
+      "file": "players/cameron-green.jpg",
+      "artist": "EGilham",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_4-Cameron_Green-1.jpg"
+    },
+    "Chris Woakes": {
+      "file": "players/chris-woakes.jpg",
+      "artist": "Storm machine",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Chris_Woakes_2022.jpg"
+    },
+    "Cooper Connolly": {
+      "file": "players/cooper-connolly.jpg",
+      "artist": "EGilham",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_-Cooper_Connolly-1.jpg"
+    },
+    "Daniel Sams": {
+      "file": "players/daniel-sams.jpg",
+      "artist": "Neb",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Daniel_Sams_Batting.jpg"
+    },
+    "David Wiese": {
+      "file": "players/david-wiese.jpg",
+      "artist": "NAPARAZZI",
+      "licence": "CC BY-SA 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:DAVID_WIESE_(15702924581).jpg"
+    },
+    "David Willey": {
+      "file": "players/david-willey.jpg",
+      "artist": "Dave Morton",
+      "licence": "PDM-owner",
+      "page": "https://commons.wikimedia.org/wiki/File:David_Willey_(51223172836)_(cropped).jpg"
+    },
+    "Deepak Chahar": {
+      "file": "players/deepak-chahar.jpg",
+      "artist": "G. D. GOENKA SCHOOL, AGRA",
+      "licence": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Deepak_Chahar.jpg"
+    },
+    "Devdutt Padikkal": {
+      "file": "players/devdutt-padikkal.jpg",
+      "artist": "JaumeBG",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Devdutt_Padikkal.jpg"
+    },
+    "Fazalhaq Farooqi": {
+      "file": "players/fazalhaq-farooqi.jpg",
+      "artist": "Afghanistan Cricket Board Official",
+      "licence": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Fazalhaq_Farooqi.jpg"
+    },
+    "Gerald Coetzee": {
+      "file": "players/gerald-coetzee.jpg",
+      "artist": "EGilham",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_2_-_Gerald_Coetzee.jpg"
+    },
+    "Glenn Maxwell": {
+      "file": "players/glenn-maxwell.jpg",
+      "artist": "Storm machine",
+      "licence": "CC0",
+      "page": "https://commons.wikimedia.org/wiki/File:Glen_Maxwell_2026_(cropped).jpg"
+    },
+    "Glenn Phillips": {
+      "file": "players/glenn-phillips.jpg",
+      "artist": "JaumeBG",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Glenn_Phillips.jpg"
+    },
+    "Harpreet Bhatia": {
+      "file": "players/harpreet-bhatia.jpg",
+      "artist": "Dee03",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Harpreet_Singh_Bhatia.jpg"
+    },
+    "Harry Brook": {
+      "file": "players/harry-brook.jpg",
+      "artist": "Dave Morton",
+      "licence": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:Harry_Brook_County_cricket_cropped.jpg"
+    },
+    "Ishan Kishan": {
+      "file": "players/ishan-kishan.jpg",
+      "artist": "Tata Ipl 2022",
+      "licence": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Ishan_Kishan.jpg"
+    },
+    "Ishant Sharma": {
+      "file": "players/ishant-sharma.jpg",
+      "artist": "Dee03",
+      "licence": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Ishant_Sharma_4.jpg"
+    },
+    "Jacob Duffy": {
+      "file": "players/jacob-duffy.jpg",
+      "artist": "Dave Morton",
+      "licence": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:1_01_Jacob_Duffy.jpg"
+    },
+    "Jamie Overton": {
+      "file": "players/jamie-overton.jpg",
+      "artist": "Harrias",
+      "licence": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Jamie_Overton.jpg"
+    },
+    "Jason Holder": {
+      "file": "players/jason-holder.jpg",
+      "artist": "CRICKETNEXT",
+      "licence": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Jason_Holder.jpg"
+    },
+    "Jaydev Unadkat": {
+      "file": "players/jaydev-unadkat.jpg",
+      "artist": "Dave Morton",
+      "licence": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:2_09_Jaydev_Unadkat_1.jpg"
+    },
+    "Jhye Richardson": {
+      "file": "players/jhye-richardson.jpg",
+      "artist": "Dave Morton",
+      "licence": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:1_07_Jhye.jpg"
+    },
+    "Joe Root": {
+      "file": "players/joe-root.jpg",
+      "artist": "Dave Morton",
+      "licence": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:2_05_Root_hundred.jpg"
+    },
+    "Jofra Archer": {
+      "file": "players/jofra-archer.jpg",
+      "artist": "BBC News اردو",
+      "licence": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Jofra_Archer_(3).jpg"
+    },
+    "Jos  Buttler": {
+      "file": "players/jos-buttler.jpg",
+      "artist": "Number 10",
+      "licence": "CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Jos_Buttler_in_2023.jpg"
+    },
+    "Josh Hazlewood": {
+      "file": "players/josh-hazlewood.jpg",
+      "artist": "EGilham",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_1_-_Josh_Hazlewood-1_(cropped).jpg"
+    },
+    "Josh Inglis": {
+      "file": "players/josh-inglis.jpg",
+      "artist": "EGilham",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_3-Josh_Inglis_04.jpg"
+    },
+    "KL Rahul": {
+      "file": "players/kl-rahul.jpg",
+      "artist": "Bollywood Hungama",
+      "licence": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:KL_Rahul_at_Femina_Miss_India_2018_Grand_Finale_(cropped).jpg"
+    },
+    "Kagiso Rabada": {
+      "file": "players/kagiso-rabada.jpg",
+      "artist": "EGilham",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_2_-_Kagiso_Rabada.jpg"
+    },
+    "Kane Williamson": {
+      "file": "players/kane-williamson.jpg",
+      "artist": "Mark Lockett",
+      "licence": "CC BY-SA 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kane_Williamson_in_2019.jpg"
+    },
+    "Karn Sharma": {
+      "file": "players/karn-sharma.jpg",
+      "artist": "NAPARAZZI",
+      "licence": "CC BY-SA 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Karn_Sharma_2015.jpg"
+    },
+    "Karun Nair": {
+      "file": "players/karun-nair.jpg",
+      "artist": "User:Vishu@2008",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Karun_nair_With_Rashid_Zirak.jpg"
+    },
+    "Krunal Pandya": {
+      "file": "players/krunal-pandya.jpg",
+      "artist": "Bollywood Hungama",
+      "licence": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Krunal_Pandya_and_Hardik_Pandya_(cropped)_(cropped).jpg"
+    },
+    "Kyle Jamieson": {
+      "file": "players/kyle-jamieson.jpg",
+      "artist": "Photographer - David Hollander",
+      "licence": "CC BY 3.0 nz",
+      "page": "https://commons.wikimedia.org/wiki/File:Kyle_Jamieson_2015_(cropped).jpg"
+    },
+    "Litton Das": {
+      "file": "players/litton-das.jpg",
+      "artist": "Nurunnaby Chowdhury (Hasive)",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Liton_Das_(3)_(cropped).jpg"
+    },
+    "Lockie Ferguson": {
+      "file": "players/lockie-ferguson.jpg",
+      "artist": "CRICKETNEXT",
+      "licence": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Lockie_Ferguson.jpg"
+    },
+    "Luke Wood": {
+      "file": "players/luke-wood.jpg",
+      "artist": "Dave Morton",
+      "licence": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:2_16_Luke_Wood_sequence_(cropped).jpg"
+    },
+    "Lungisani Ngidi": {
+      "file": "players/lungisani-ngidi.jpg",
+      "artist": "Storm machine",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Lungi_Ngidi_2022.jpg"
+    },
+    "Mandeep Singh": {
+      "file": "players/mandeep-singh.jpg",
+      "artist": "Dee03",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Mandeep_Singh_2019.jpg"
+    },
+    "Manish Pandey": {
+      "file": "players/manish-pandey.jpg",
+      "artist": "Kolkata Knight Riders - Official",
+      "licence": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Manish_Pandey_(3).jpg"
+    },
+    "Marco Jansen": {
+      "file": "players/marco-jansen.jpg",
+      "artist": "EGilham",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_2_-_Marco_Jansen.jpg"
+    },
+    "Marcus Stoinis": {
+      "file": "players/marcus-stoinis.jpg",
+      "artist": "www.davidmolloyphotography.com from Sydney, Australia",
+      "licence": "CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:2018.01.21.15.22.25-Stoinis_(39081521620).jpg"
+    },
+    "Matt Henry": {
+      "file": "players/matt-henry.jpg",
+      "artist": "JaumeBG",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Matt_Henry_(second_photo).jpg"
+    },
+    "Mayank Agarwal": {
+      "file": "players/mayank-agarwal.jpg",
+      "artist": "Dave Morton",
+      "licence": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:2_38_Agarwal_mugshot.jpg"
+    },
+    "Mitchell Marsh": {
+      "file": "players/mitchell-marsh.jpg",
+      "artist": "www.davidmolloyphotography.com",
+      "licence": "CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Mitchell_Marsh.jpg"
+    },
+    "Mitchell Starc": {
+      "file": "players/mitchell-starc.jpg",
+      "artist": "EGilham",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_1_-_Mitchel_Starch_-2.jpg"
+    },
+    "Moeen Ali": {
+      "file": "players/moeen-ali.jpg",
+      "artist": "www.davidmolloyphotography.com from Sydney, Australia",
+      "licence": "CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:2018.01.06.17.47.32-Moeen_Ali_(38876905344)_(cropped).jpg"
+    },
+    "Mohammad Nabi": {
+      "file": "players/mohammad-nabi.jpg",
+      "artist": "K Popal",
+      "licence": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Mohammad_Nabi-Australia.jpg"
+    },
+    "Murugan Ashwin": {
+      "file": "players/murugan-ashwin.jpg",
+      "artist": "Dee03",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:M_Ashwin.jpg"
+    },
+    "Mustafizur Rahman": {
+      "file": "players/mustafizur-rahman.jpg",
+      "artist": "Nurunnaby Chowdhury (Hasive)",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Mustafizur_Rahman_(4)_(cropped).jpg"
+    },
+    "Nitish Kumar Reddy": {
+      "file": "players/nitish-kumar-reddy.jpg",
+      "artist": "WikiWanderer261",
+      "licence": "CC0",
+      "page": "https://commons.wikimedia.org/wiki/File:Nitish_Kumar_Reddy_BGT_2024_(cropped)_2.jpg"
+    },
+    "Pat Cummins": {
+      "file": "players/pat-cummins.jpg",
+      "artist": "EGilham",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_1-47_(cropped).jpg"
+    },
+    "Phil Salt": {
+      "file": "players/phil-salt.jpg",
+      "artist": "Dave Morton",
+      "licence": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:2_02_Phil_Salt.jpg"
+    },
+    "Piyush Chawla": {
+      "file": "players/piyush-chawla.jpg",
+      "artist": "Dee03",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Piyush_Chawla_2019.jpg"
+    },
+    "Prasidh Krishna": {
+      "file": "players/prasidh-krishna.jpg",
+      "artist": "JaumeBG",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Prasidh_Krishna.jpg"
+    },
+    "Prithvi Shaw": {
+      "file": "players/prithvi-shaw.png",
+      "artist": "CRICKETNEXT",
+      "licence": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Prithvi_shaw.png"
+    },
+    "Quinton De Kock": {
+      "file": "players/quinton-de-kock.jpg",
+      "artist": "NAPARAZZI",
+      "licence": "CC BY-SA 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:QUINTON_DE_KOCK_(15681398316).jpg"
+    },
+    "Rachin Ravindra": {
+      "file": "players/rachin-ravindra.jpg",
+      "artist": "JaumeBG",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Rachin_Ravindra.jpg"
+    },
+    "Reece Topley": {
+      "file": "players/reece-topley.png",
+      "artist": "Kyle Andrews",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Reece_Topley_(cropped).png"
+    },
+    "Rilee Rossouw": {
+      "file": "players/rilee-rossouw.jpg",
+      "artist": "NAPARAZZI",
+      "licence": "CC BY-SA 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:RILEE_ROSSOUW_(15706681502).jpg"
+    },
+    "Ryan Rickelton": {
+      "file": "players/ryan-rickelton.jpg",
+      "artist": "Dave Morton",
+      "licence": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:2_40_Ryan_Rickleton.jpg"
+    },
+    "Sachin Baby": {
+      "file": "players/sachin-baby.jpg",
+      "artist": "Adityadnair15",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sachin_baby.jpg"
+    },
+    "Sam Curran": {
+      "file": "players/sam-curran.jpg",
+      "artist": "Number 10",
+      "licence": "CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:The_Prime_Minister_welcomes_the_World_Cup_winning_cricketers_(52764650104)_-_Sam_Curran_(cropped).jpg"
+    },
+    "Sameer Rizvi": {
+      "file": "players/sameer-rizvi.jpg",
+      "artist": "Akshayparmar.gu",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sameer_rizvi_With_Rashid_Zirak.jpg"
+    },
+    "Sanvir Singh": {
+      "file": "players/sanvir-singh.jpg",
+      "artist": "Dee03",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sanvir_Singh.jpg"
+    },
+    "Shahrukh Khan": {
+      "file": "players/shahrukh-khan.jpg",
+      "artist": "Dee03",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Shahrukh_Khan.jpg"
+    },
+    "Shai Hope": {
+      "file": "players/shai-hope.jpg",
+      "artist": "CRICKETNEXT",
+      "licence": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Shai_Hope.jpg"
+    },
+    "Shakib Al Hasan": {
+      "file": "players/shakib-al-hasan.jpg",
+      "artist": "Nurunnaby Chowdhury (Hasive)",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Shakib_Al_Hasan_(4)_(cropped).jpg"
+    },
+    "Shreyas Gopal": {
+      "file": "players/shreyas-gopal.png",
+      "artist": "CRICKETNEXT",
+      "licence": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Rajasthan_Royals_player_Shreyas_Gopal_in_a_post-match_presentation_during_2019_Indian_Premier_League.png"
+    },
+    "Shreyas Iyer": {
+      "file": "players/shreyas-iyer.jpg",
+      "artist": "https://www.bollywoodhungama.com",
+      "licence": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Shreyas_Iyer_snapped_at_the_airport_(Cropped).jpg"
+    },
+    "Sikandar Raza": {
+      "file": "players/sikandar-raza.jpg",
+      "artist": "Storm machine",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sikandar_Raza_2022.jpg"
+    },
+    "Sumit Kumar": {
+      "file": "players/sumit-kumar.jpg",
+      "artist": "Wesleyworks05",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sumit_kumar3.jpg"
+    },
+    "Suryansh  Shedge": {
+      "file": "players/suryansh-shedge.jpg",
+      "artist": "Unknown author",
+      "licence": "CC BY 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Suryansh_Shedge.jpg"
+    },
+    "Suyash Sharma": {
+      "file": "players/suyash-sharma.png",
+      "artist": "Kolkata Knight Riders",
+      "licence": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Suyash_Sharma.png"
+    },
+    "T. Natarajan": {
+      "file": "players/t-natarajan.jpg",
+      "artist": "Dee03",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:T_Natarajan.jpg"
+    },
+    "Tom Curran": {
+      "file": "players/tom-curran.jpg",
+      "artist": "Ytfc23",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Tom_Curran_cricketer.jpg"
+    },
+    "Tom Kohler-Cadmore": {
+      "file": "players/tom-kohlercadmore.jpg",
+      "artist": "Dave Morton",
+      "licence": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:1_35_Tom_Kohler-Cadmore.jpg"
+    },
+    "Travis Head": {
+      "file": "players/travis-head.jpg",
+      "artist": "EGilham",
+      "licence": "CC BY 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_3-Travis_Head-1.jpg"
+    },
+    "Trent Boult": {
+      "file": "players/trent-boult.jpg",
+      "artist": "www.davidmolloyphotography.com from Sydney, Australia",
+      "licence": "CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:2018.02.03.22.23.14-AUSvNZL_T20_AUS_innings,_SCG_(39533156665).jpg"
+    },
+    "Tushar Deshpande": {
+      "file": "players/tushar-deshpande.jpg",
+      "artist": "Dee03",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Tushar_Deshpande.jpg"
+    },
+    "Umesh Yadav": {
+      "file": "players/umesh-yadav.jpg",
+      "artist": "Dee03",
+      "licence": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Umesh_Yadav.jpg"
+    },
+    "Umran  Malik": {
+      "file": "players/umran-malik.jpg",
+      "artist": "Gorav Sharma",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Umran_Malik_in_GGM.jpg"
+    },
+    "Venkatesh Iyer": {
+      "file": "players/venkatesh-iyer.png",
+      "artist": "Kolkata Knight Riders",
+      "licence": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Venkatesh_Iyer.png"
+    },
+    "Vijay Shankar": {
+      "file": "players/vijay-shankar.jpg",
+      "artist": "Dee03",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Vijay_Shankar_4.jpg"
+    },
+    "Wanindu Hasaranga": {
+      "file": "players/wanindu-hasaranga.jpg",
+      "artist": "04 ATM 04",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Waniya.jpg"
+    },
+    "Washington Sundar": {
+      "file": "players/washington-sundar.jpg",
+      "artist": "Dee03",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Washington_Sundar.jpg"
+    },
+    "Will Jacks": {
+      "file": "players/will-jacks.jpg",
+      "artist": "Dave Morton",
+      "licence": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:4_20_Will_Jacks.jpg"
+    }
+  },
+  "missed": [
+    "Aaron Hardie",
+    "Abdul P A",
+    "Abdul Samad",
+    "Abhinandan Singh",
+    "Abhinav Manohar",
+    "Abid Mushtaq",
+    "Adam Milne",
+    "Ajay Mandal",
+    "Akash Madhwal",
+    "Akash Singh",
+    "Akash Vashisht",
+    "Akeal Hosein",
+    "Akshat Raghuwanshi",
+    "Allah  Ghazanfar",
+    "Alzarri Joseph",
+    "Aman Khan",
+    "Aman Rao Perala",
+    "Amit Kumar",
+    "Andre Siddarth",
+    "Angkrish Raghuvanshi",
+    "Aniket Verma",
+    "Anrich Nortje",
+    "Anuj Rawat",
+    "Anukul Roy",
+    "Arshdeep Singh",
+    "Arshin Kulkarni",
+    "Aryan Juyal",
+    "Ashok Sharma",
+    "Ashutosh Sharma",
+    "Ashwani Kumar",
+    "Atharva Ankolekar",
+    "Atharva Taide",
+    "Auqib Dar",
+    "Avanish Rao Aravelly",
+    "Avesh Khan",
+    "Avinash Singh",
+    "Azmatullah Omarzai",
+    "Bevan John Jacobs",
+    "Bhagath Varma",
+    "Brijesh Sharma",
+    "Chetan Sakariya",
+    "Daksh Kamra",
+    "Danish Malewar",
+    "Darshan Nalkande",
+    "Daryl Mitchell",
+    "David Miller",
+    "Deepak Hooda",
+    "Devon Conway",
+    "Digvesh Singh",
+    "Dilshan Madushanka",
+    "Donovan Ferreira",
+    "Duan Jansen",
+    "Dushmantha Chameera",
+    "Eshan Malinga",
+    "Faf Du Plessis",
+    "Finn Allen",
+    "Gurjapneet Singh",
+    "Gurnoor Singh Brar",
+    "Gus Atkinson",
+    "Harnoor Pannu",
+    "Harpreet  Brar",
+    "Harshal Patel",
+    "Heinrich Klaasen",
+    "Himanshu Sharma",
+    "Himmat Singh",
+    "Jack Edwards",
+    "Jacob Bethell",
+    "Jake Fraser-Mcgurk",
+    "Jayant Yadav",
+    "Jhathavedh Subramanyan",
+    "Jitesh Sharma",
+    "Jordan Cox",
+    "Joshua Little",
+    "K.M. Asif",
+    "K.S. Bharat",
+    "Kamindu Mendis",
+    "Kamlesh Nagarkoti",
+    "Kanishk Chouhan",
+    "Karim Janat",
+    "Kartik Sharma",
+    "Kartik Tyagi",
+    "Krains Fuletra",
+    "Kuldeep  Sen",
+    "Kuldeep Sen",
+    "Kulwant Khejroliya",
+    "Kumar Kartikeya Singh",
+    "Kumar Kushagra",
+    "Kunal Rathore",
+    "Kwena Maphaka",
+    "Liam Livingstone",
+    "Lizaad Williams",
+    "Luvnith Sisodia",
+    "M. Siddharth",
+    "Madhav Tiwari",
+    "Maheesh Theekshana",
+    "Mahipal Lomror",
+    "Manav Suthar",
+    "Mangesh Yadav",
+    "Manoj Bhandage",
+    "Manvanth Kumar L",
+    "Matheesha Pathirana",
+    "Matthew Breetzke",
+    "Matthew Short",
+    "Mayank Dagar",
+    "Mayank Markande",
+    "Mayank Rawat",
+    "Mitchell Santner",
+    "Mohammad Izhar",
+    "Mohammad Shami",
+    "Mohammad Siraj",
+    "Mohd. Arshad Khan",
+    "Mohit Rathee",
+    "Mohit Sharma",
+    "Mujeeb Rahman",
+    "Mukesh Choudhary",
+    "Mukesh Kumar",
+    "Mukul Choudhary",
+    "Musheer Khan",
+    "N. Jagadeesan",
+    "Naman Dhir",
+    "Naman Tiwari",
+    "Nandre Burger",
+    "Nathan Ellis",
+    "Naveen Ul Haq",
+    "Nehal Wadhera",
+    "Nicholas Pooran",
+    "Nishant Sindhu",
+    "Nitish Rana",
+    "Noor Ahmad",
+    "Nuwan Thushara",
+    "Odean Smith",
+    "Onkar Tarmale",
+    "Pathum Nissanka",
+    "Praful Hinge",
+    "Prashant Solanki",
+    "Prashant Veer",
+    "Pravin Dubey",
+    "Prerak Mankad",
+    "Prince Choudhary",
+    "Prince Yadav",
+    "Prithviraj Yarra",
+    "Priyansh Arya",
+    "Pyla Avinash",
+    "R. Sai Kishore",
+    "Raghav Goyal",
+    "Rahmanullah Gurbaz",
+    "Rahul Chahar",
+    "Rahul Tripathi",
+    "Raj Angad Bawa",
+    "Rajan Kumar",
+    "Rajvardhan Hangargekar",
+    "Ramakrishna Ghosh",
+    "Ramandeep Singh",
+    "Rasikh Dar",
+    "Ravi Bishnoi",
+    "Ravi Singh",
+    "Ravichandaran Ashwin",
+    "Ricky Bhui",
+    "Rishabh Pant",
+    "Robin Minz",
+    "Romario Shepherd",
+    "Rovman Powell",
+    "Sahil Parakh",
+    "Sakib Hussain",
+    "Salil Arora",
+    "Samarth Vyas",
+    "Sarfaraz Khan",
+    "Sarthak Ranjan",
+    "Satvik Deswal",
+    "Saurav Chuahan",
+    "Shahbaz Ahamad",
+    "Shaik Rasheed",
+    "Shamar Joseph",
+    "Shams Mulani",
+    "Shardul Thakur",
+    "Shashank Singh",
+    "Sherfane Rutherford",
+    "Shivalik Sharma",
+    "Shivam Mavi",
+    "Shivam Singh",
+    "Shivang Kumar",
+    "Shrijith Krishnan",
+    "Shubham Dubey",
+    "Simarjeet Singh",
+    "Sonu Yadav",
+    "Spencer Johnson",
+    "Sushant Mishra",
+    "Swapnil Singh",
+    "Swastik Chhikara",
+    "Syed Khaleel Ahmed",
+    "Tanay Thyagarajann",
+    "Tejasvi Singh",
+    "Tim David",
+    "Tim Seifert",
+    "Tom Banton",
+    "Tripurana Vijay",
+    "Tristan Stubbs",
+    "Upendra Singh Yadav",
+    "Urvil Patel",
+    "Vaibhav Arora",
+    "Vaibhav Suryavanshi",
+    "Vansh Bedi",
+    "Venkata Satyanarayana Penmetsa",
+    "Vicky Ostwal",
+    "Vidwath Kaverappa",
+    "Vignesh Puthur",
+    "Vihaan Malhotra",
+    "Vipraj Nigam",
+    "Vishal Nishad",
+    "Vishnu Vinod",
+    "Vishwanath Pratap Singh",
+    "Vivrant Sharma",
+    "Vyshak Vijaykumar",
+    "Xavier Bartlett",
+    "Yash Dayal",
+    "Yash Raj Punja",
+    "Yash Thakur",
+    "Yudhvir Charak",
+    "Yuvraj Chaudhary",
+    "Yuzvendra Chahal",
+    "Zak Foulkes",
+    "Zeeshan Ansari"
+  ]
+}

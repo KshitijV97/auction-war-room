@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Results: Auction War Room</title>
-  <meta name="description" content="Explore every IPL auction buy from 2023 to 2026 by team, batters, bowlers, all-rounders, Indian and overseas players, plus how the models scored.">
+  <meta name="description" content="Explore every IPL auction buy from 2023 to 2026 by team, batters, bowlers, all-rounders, Indian and overseas players, each against the model's price band.">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="results">
   <a class="skip" href="#content">Skip to content</a>
   <header class="masthead">
     <div class="masthead-inner">
@@ -21,42 +21,67 @@
     </div>
   </header>
 
-  <section class="board board--short" aria-labelledby="results-title">
-    <div class="board-inner">
+  <section class="hero" aria-labelledby="results-title">
+    <div class="hero-inner">
       <h1 id="results-title">Who bought whom, and for how much.</h1>
-      <p class="lede">Every player sold at the 2023 to 2026 IPL auctions. Pick a view, then a year. Prices are what the player actually fetched, in ₹ crore.</p>
-      <div class="picker" role="group" aria-label="Choose a view" data-views></div>
-      <div class="picker picker--years" role="group" aria-label="Choose a year" data-years></div>
+      <p>Every player sold at the 2023 to 2026 IPL auctions, set against the price the model expected.</p>
     </div>
   </section>
+
+  <div class="controls" data-controls>
+    <div class="controls-inner">
+      <div class="tabs" role="group" aria-label="Choose a view" data-views></div>
+      <div class="controls-row">
+        <div class="tabs tabs--years" role="group" aria-label="Choose a year" data-years></div>
+      </div>
+    </div>
+  </div>
 
   <main id="content">
     <div class="wide">
       <noscript><p class="finding">These views are built in the browser from <a href="results.json">results.json</a>. Turn on JavaScript to use them.</p></noscript>
-      <p class="meta" data-meta aria-live="polite"></p>
+      <div class="toolbar">
+        <label class="sort" data-sort-wrap>Sort by
+          <select data-sort>
+            <option value="price">Highest price</option>
+            <option value="premium">Biggest jump over base price</option>
+            <option value="miss">Furthest above the model band</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+        <a class="jump" href="#models">Jump to model scores ↓</a>
+      </div>
       <div data-stats class="statstrip"></div>
       <div data-view aria-live="polite"></div>
 
-      <h2 id="models">How well do the models call these prices?</h2>
-      <p class="lead-in">Each model is scored against a plain baseline on an auction it did not train on. It only counts as usable if it wins in both held-out folds.</p>
-      <div class="verdicts" data-verdicts></div>
+      <section id="models" class="models">
+        <h2>How well do the models call these prices?</h2>
+        <p class="lead-in">Each model is scored against a plain baseline on an auction it did not train on. It only counts as usable if it wins in both held-out folds.</p>
+        <div class="verdicts" data-verdicts></div>
 
-      <h3>Market models</h3>
-      <p>One row per held-out auction. The 2025 mega auction is a different kind of event, so it is faded and never counts toward a verdict.</p>
-      <div data-market></div>
+        <h3>Market models</h3>
+        <p>One row per held-out auction. The 2025 mega auction is a different kind of event, so it is faded and never counts toward a verdict.</p>
+        <div class="results-grid" data-market></div>
 
-      <h3>Player valuation</h3>
-      <p>The valuation model predicts season points from ball-by-ball T20 history. Verdict: <strong data-valuation-verdict></strong>.</p>
-      <div data-valuation></div>
+        <h3>Player valuation</h3>
+        <p>The valuation model predicts season points from ball-by-ball T20 history. Verdict: <strong data-valuation-verdict></strong>.</p>
+        <div class="results-grid" data-valuation></div>
 
-      <h3>Rules replay of the 2026 auction</h3>
-      <dl class="stats" data-replay></dl>
+        <h3>Rules replay of the 2026 auction</h3>
+        <dl class="stats" data-replay></dl>
 
-      <div class="finding">
-        <p><strong>How much to trust the gaps.</strong> One auction has only 70 to 180 sold players, so a score can move several points on a handful of players. A verdict says the model beat its baseline in both folds, not by how much. The one-time 2026 test is written up on <a href="./#the-2026-backtest">the project page</a>.</p>
-      </div>
+        <div class="finding">
+          <p><strong>How much to trust the gaps.</strong> One auction has only 70 to 180 sold players, so a score can move several points on a handful of players. A verdict says the model beat its baseline in both folds, not by how much. The one-time 2026 test is written up on <a href="./#the-2026-backtest">the project page</a>.</p>
+        </div>
+      </section>
 
-      <p class="footer footer--wide">Generated from the repository's data and reports by <code>scripts/export_site_results.py</code>. Prices come from iplt20.com. Retained players are not part of the auction and are not listed.</p>
+      <details class="credits" data-credits hidden>
+        <summary>Photo credits</summary>
+        <p>Portraits are from Wikimedia Commons under the licences shown. Players without a free photo show their initials.</p>
+        <ul data-credit-list></ul>
+      </details>
+
+      <p class="footer footer--wide"><span data-meta></span> Generated from the repository's data and reports by <code>scripts/export_site_results.py</code>. Prices come from iplt20.com. Retained players are not part of the auction and are not listed.</p>
     </div>
   </main>
   <script src="results.js"></script>
