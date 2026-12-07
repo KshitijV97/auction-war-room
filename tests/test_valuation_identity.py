@@ -1,0 +1,88 @@
+"""U3: link auction-pool players to Cricsheet ids (R2, KTD11)."""
+
+from auction.valuation.identity import Person, PoolPlayer, match_players
+
+
+def people(**rows):
+    return {pid: Person(name) for pid, name in rows.items()}
+
+
+def test_exact_normalised_name_matches_across_accents():
+    roster = people(c1="Rachín Ravindra")
+    report = match_players(
+        [PoolPlayer("p1", "Rachin Ravindra")],
+        roster,
+        active_ids={"c1"},
+        overrides={},
+    )
+    assert report.matched == {"p1": "c1"}
+
+
+def test_scorecard_initials_match_a_full_name():
+    roster = people(c1="R Ravindra")
+    report = match_players(
+        [PoolPlayer("p1", "Rachin Ravindra")],
+        roster,
+        active_ids={"c1"},
+        overrides={},
+    )
+    assert report.matched == {"p1": "c1"}
+
+
+def test_register_key_is_not_used_for_identity():
+    # key_pulse values are small integers that collide with feed ids and point
+    # at different people (U3 one-off check), so matching must ignore them.
+    roster = people(c1="Some Other Player")
+    report = match_players(
+        [PoolPlayer("77", "A Totally Different Name")],
+        roster,
+        active_ids={"c1"},
+        overrides={},
+    )
+    assert report.matched == {}
+
+
+def test_shared_name_is_not_matched_and_is_listed():
+    roster = people(c1="Alex Smith", c2="Alex Smith")
+    report = match_players(
+        [PoolPlayer("p1", "Alex Smith")],
+        roster,
+        active_ids={"c1", "c2"},
+        overrides={},
+    )
+    assert report.matched == {}
+    assert [u.name for u in report.unmatched] == ["Alex Smith"]
+
+
+def test_override_wins_over_a_name_match():
+    roster = people(c1="Alex Smith", c2="Alex Smith")
+    report = match_players(
+        [PoolPlayer("p1", "Alex Smith")],
+        roster,
+        active_ids={"c1", "c2"},
+        overrides={"p1": "c2"},
+    )
+    assert report.matched == {"p1": "c2"}
+
+
+def test_player_with_no_activity_and_no_name_match_is_unmatched():
+    roster = people(c1="Alex Smith")
+    report = match_players(
+        [PoolPlayer("p1", "Alex Smith")],
+        roster,
+        active_ids=set(),
+        overrides={},
+    )
+    assert report.matched == {}
+    assert report.unmatched[0].player_id == "p1"
+
+
+def test_rate_counts_matched_share():
+    roster = people(c1="A One", c2="B Two")
+    report = match_players(
+        [PoolPlayer("p1", "A One"), PoolPlayer("p2", "Nobody Here")],
+        roster,
+        active_ids={"c1", "c2"},
+        overrides={},
+    )
+    assert report.rate == 0.5
