@@ -1249,7 +1249,7 @@ Among the no-history group, Cameron Green's price was ₹25.20 Cr against an FMV
 
 The price model's loss has one main cause: the point mass at the base price.
 
-About 60% of sold players go at exactly their base price. A linear quantile model draws a straight line through the log ratio. For a cheap player, the line is pulled upward by the expensive players in the training data, so it predicts a positive ratio even though most cheap players sell at base. The model is not wrong about the average; it is wrong about the mode. The pinball loss punishes that: when the truth is zero and the 50th percentile prediction is positive, the model pays for the gap.
+In the 2026 sales file, 50 of 77 sold players went at exactly their base price. That spike is a plausible contributor to the linear model's loss, though these scores alone do not isolate a single cause. A linear quantile model draws a straight line through the log ratio. For a cheap player, the line can predict a positive ratio even when many peers sell at base. Pinball loss punishes that gap when the truth is zero.
 
 The baseline does not have this problem. Its empirical quantiles within a band can put the median at zero. If more than half the players in a band sell at base, the median of that band is exactly zero, and the baseline predicts base price. The point mass is represented directly, without a parametric shape.
 
@@ -1387,7 +1387,7 @@ Rows within an auction are not independent. The project holds out a whole auctio
 The 2026 auction was frozen, tagged, hashed, and scored once. The headline predictor was fixed before the run. This is the only way to avoid choosing a model because it happened to do well on the test. The cost is that a bug found later cannot be fixed in the record.
 
 **7. Look at the shape of the target before choosing a model.**
-About 60% of sold players go at exactly their base price. A linear quantile model cannot represent that spike. The hurdle model could, and it came closer. The shape of the target is as important as the features.
+The 2026 sales file has 50 of 77 sold players at exactly base price. A linear quantile model has difficulty representing that spike. The hurdle model represented it explicitly and came closer in some folds, but did not pass the verdict rule. The shape of the target matters alongside the features.
 
 **8. A correct insight is not automatically a win.**
 The hurdle model had the right idea and still lost the 2023 fold. Extra parameters add noise on small samples, and the baseline's empirical quantiles already captured the spike. A good idea has to survive the evaluation, not just the explanation.
