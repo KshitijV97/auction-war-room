@@ -39,6 +39,19 @@ Public site: <https://kshitijv97.github.io/ipl-auction-war-room/>
 | One-shot 2026 backtest | Recorded | See [`reports/backtest-2026.md`](reports/backtest-2026.md). |
 | Bid-ceiling allocation engine | Not built | Next: an integer program, then simulation. |
 
+## What has been tested
+
+The one-shot 2026 test scored the pipeline frozen at `m4-freeze`. Several components changed after it, so it is not evidence for the pipeline served today. Current choices rest on the 2023 and 2024 mini-auction folds. No part of the current pipeline has an independent 2026 test: 2026 has been seen, so any later check on it is a retrospective.
+
+| Component | Frozen 2026 test (`m4-freeze`, scored once) | Current verdict (2023 and 2024 folds) | Served for 2027 |
+|---|---|---|---|
+| Price band | Model 0.242 pinball against baseline 0.213: the model lost | The model does not beat the baseline in both folds | Baseline band (percentiles within the base-price band), the comparator in the 2026 test, not its headline |
+| Winning team | Model 2.237 log loss against uniform 2.303: the model won | The model beats uniform in both folds (2.285 against 2.303) | Buyer model, as a pre-auction prior |
+| P(sold \| shortlisted) | Not scored: the model did not exist yet | The model beats the band sale rate in both folds (0.468 against 0.487, 0.475 against 0.490) | Sale model |
+| Season points | Baseline 0.545 Spearman (headline) against model 0.583 | The model does not beat the baseline in every season | Baseline |
+| FMV | Flat-rate baseline only | The power-liquidity curve beats the flat rate in both folds (1.055 against 1.181, 1.387 against 1.390) | Power-liquidity curve, added after the test |
+| Bid ceilings (M5) | Not built | Not built | Not built; no test |
+
 ## Documentation index
 
 Start with [How this was built](docs/learning-pathway.md) for the maths and the reasoning, use the diagrams for a visual tour, then follow the requirements for the detail behind each layer.

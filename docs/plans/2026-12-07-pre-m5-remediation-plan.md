@@ -38,6 +38,8 @@ The recorded 2026 test belongs to the `m4-freeze` pipeline: price **model** 0.24
 
 **Exit check.** Build a wheel, install it in a fresh environment outside the repo, and run `load_rules(2027)` plus a small replay. Add that smoke check to CI.
 
+**Status (7 Dec 2026): done.** The wheel now ships the repository's `rules/` as `auction/_rules` (`[tool.hatch.build.targets.wheel.force-include]` in `pyproject.toml`). `auction.rules.RULES_DIR` uses that bundled copy when it exists and the checkout's `rules/` otherwise, so both read the same files; the `rules_dir` argument stays the override for tests and research. The fantasy-points table reads from the same directory. A missing rules directory now fails with its path rather than "unsupported year". `scripts/wheel_smoke.sh` builds the wheel, installs it with the `model` extra in a fresh environment outside the checkout, loads the rules for 2023 to 2027 and the scoring table from the installed package, and replays `data/2026` against the committed replay report; CI runs it. Without the bundled rules the check fails. The other `__file__` lookups (`serving.py`, `market/features.py`, `backtest/record.py`, `valuation/history.py`, `identity.py`, `holdout.py`) point at `data/`: auction datasets, history, verdicts and serving manifests are research inputs read from a checkout and are not bundled. The replay dataset is likewise passed in by the caller.
+
 ### 4. Separate the frozen result from current claims
 
 **Risk.** The public site can be read as saying the current price baseline, shortlist sale model and FMV curve all passed the one-shot 2026 test. They did not. The current price baseline was measured as the comparator, but its selection and the other later components were not frozen as the headline pipeline.
@@ -45,6 +47,8 @@ The recorded 2026 test belongs to the `m4-freeze` pipeline: price **model** 0.24
 **Work.** Show a compact evidence table in README, learning page and site: frozen M4 result, later fold verdict, and untested M5 output. Use “baseline band” wherever the displayed bands come from `PriceBaseline`. Avoid “the model expected” for those bands. Keep the recorded report and JSON immutable.
 
 **Exit check.** A content check or review finds no claim that the current full pipeline had an independent 2026 test. Site `results.json` states the served band method and its training years. The 2026 backtest files retain their hashes.
+
+**Status (7 Dec 2026): done.** The README ("What has been tested"), the learning page (under "Read the dates as model versions") and the site's project page carry one evidence table: for each component, the frozen `m4-freeze` result, the 2023 and 2024 fold verdict, and what is served for 2027, with M5 marked untested. Each says that no part of the current pipeline has an independent 2026 test. `results.json` now carries `band_method` (the served band's method, named "baseline band" when it is `PriceBaseline`) and, per auction, `band_trained_on`; the export test checks both. A review of the README, learning page and site found no claim that the current pipeline passed the 2026 test; the site's results page already calls its band the baseline band. `data/backtest/2026.json` and `reports/backtest-2026.md` are unchanged.
 
 ## P1: uncertainty and decision readiness
 

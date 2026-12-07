@@ -10,6 +10,7 @@ flowchart TB
   TRIG --> C["Job: Lint, rules, replay report, dataset"]
   C --> C1["ruff check and ruff format --check"]
   C --> C2["Every rules/YEAR.json loads with sources<br/>2023 to 2027"]
+  C --> C2b["Installed wheel, outside the checkout:<br/>bundled rules load, 2026 replay matches"]
   C --> C3["Dataset cross-checks<br/>2026, market years, valuation data"]
   C --> C4["Regenerate and diff committed reports:<br/>replay, market, valuation, verdict.json"]
 ```

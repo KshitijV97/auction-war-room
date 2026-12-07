@@ -5,7 +5,20 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-RULES_DIR = Path(__file__).resolve().parents[2] / "rules"
+
+def _default_rules_dir() -> Path:
+    """The rule files: bundled in an installed wheel, else the checkout's rules/.
+
+    The wheel copies the repository's ``rules/`` into ``auction/_rules`` at build
+    time (see ``pyproject.toml``), so both paths hold the same files. Pass
+    ``rules_dir`` to the loaders to read rule files from anywhere else.
+    """
+    here = Path(__file__).resolve()
+    bundled = here.parent / "_rules"
+    return bundled if bundled.is_dir() else here.parents[2] / "rules"
+
+
+RULES_DIR = _default_rules_dir()
 SOURCE_TYPES = {"official", "secondary", "spec", "assumption"}
 _FIELDS = (
     "purse_lakh",
@@ -97,6 +110,8 @@ def load_rules_from_dict(data: dict) -> RuleSet:
 
 
 def load_rules(year: int, rules_dir: Path = RULES_DIR) -> RuleSet:
+    if not rules_dir.is_dir():
+        raise RuleError(f"rules directory not found: {rules_dir}")
     path = rules_dir / f"{year}.json"
     if not path.exists():
         raise RuleError(f"unsupported year: {year}")

@@ -138,33 +138,47 @@ BAND_NAMES = {
     "PriceBaseline": "the base-price-band lookup",
     "PriceModel": "the quantile regression",
 }
+BAND_METHODS = {
+    "the base-price-band lookup": (
+        "Baseline band: the 10th, 50th and 90th percentiles of past prices within "
+        "the player's base-price band."
+    ),
+    "the quantile regression": (
+        "Model band: linear quantile regression of log(price / base price)."
+    ),
+}
 
 
-def price_bands() -> tuple[str, dict[int, dict[str, list[float]]]]:
+def price_bands() -> tuple[
+    str, dict[int, dict[str, list[float]]], dict[int, list[int]]
+]:
     """Out-of-sample price band (q10, q50, q90, in crore) for each sold player.
 
     Uses the price model M5 actually uses. A verdict year is predicted from the other
     verdict years (the report's folds); 2026 is predicted from 2023 to 2025 and never
-    trains anything.
+    trains anything. Also returns the years each auction's bands were fitted on.
     """
     from auction.market.features import load_market_year
     from auction.market.predict import VERDICT_DATA_YEARS, chosen_price
 
     model_cls = chosen_price()
     data = {y: load_market_year(y) for y in (*VERDICT_DATA_YEARS, 2026)}
-    bands = {}
+    bands, trained_on = {}, {}
     for year, market_year in data.items():
-        train = [data[t] for t in VERDICT_DATA_YEARS if t != year]
+        trained_on[year] = [t for t in VERDICT_DATA_YEARS if t != year]
+        train = [data[t] for t in trained_on[year]]
         sold = market_year.sold()
         quantiles = model_cls(train).price_quantiles([e.player for e in sold])
         bands[year] = {
             e.player.player_id: [round(float(v) / 100, 2) for v in q]
             for e, q in zip(sold, quantiles)
         }
-    return BAND_NAMES[model_cls.__name__], bands
+    return BAND_NAMES[model_cls.__name__], bands, trained_on
 
 
-def auctions(bands: dict[int, dict[str, list[float]]]) -> dict:
+def auctions(
+    bands: dict[int, dict[str, list[float]]], trained_on: dict[int, list[int]]
+) -> dict:
     """Every sold player in each auction, for the team and player views (prices in crore)."""
     out = {}
     for year in (2023, 2024, 2025, 2026):
@@ -176,6 +190,7 @@ def auctions(bands: dict[int, dict[str, list[float]]]) -> dict:
             "type": meta.get(
                 "auction_type", "mini"
             ),  # the 2026 meta predates this field
+            "band_trained_on": trained_on[year],
             "players": [
                 {
                     "name": r["player_name"],
@@ -206,7 +221,7 @@ def commit() -> str:
 
 
 def build() -> dict:
-    band_model, bands = price_bands()
+    band_model, bands, trained_on = price_bands()
     verdicts, models = market(
         (REPORTS / "market-model-baseline.md").read_text(encoding="utf-8")
     )
@@ -214,7 +229,12 @@ def build() -> dict:
         "generated": date.today().isoformat(),
         "commit": commit(),
         "band_model": band_model,
-        "auctions": auctions(bands),
+        "band_method": (
+            f"{BAND_METHODS[band_model]} Each auction's bands are fitted without "
+            "that auction (see band_trained_on). The frozen 2026 test pre-dates this "
+            "choice of band; see the evidence table on the project page."
+        ),
+        "auctions": auctions(bands, trained_on),
         "market_verdicts": verdicts,
         "market_models": models,
         "valuation": valuation(),
