@@ -7,6 +7,7 @@ into the gh-pages worktree:
 """
 
 import argparse
+import csv
 import json
 import re
 import subprocess
@@ -123,6 +124,31 @@ def replay(report: str) -> dict:
     return out
 
 
+def auctions() -> dict:
+    """Every sold player in each auction, for the team and player views (prices in crore)."""
+    out = {}
+    for year in (2023, 2024, 2025, 2026):
+        folder = ROOT / "data" / str(year)
+        meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
+        with (folder / "sales.csv").open(encoding="utf-8", newline="") as fh:
+            sold = [r for r in csv.DictReader(fh) if r["status"] == "SOLD"]
+        out[str(year)] = {
+            "type": meta.get("auction_type", "mini"),  # the 2026 meta predates this field
+            "players": [
+                {
+                    "name": r["player_name"],
+                    "team": r["buyer"],
+                    "price": int(r["price_lakh"]) / 100,
+                    "base": int(r["base_price_lakh"]) / 100,
+                    "role": r["role"],
+                    "origin": r["origin"],
+                }
+                for r in sold
+            ],
+        }
+    return out
+
+
 def commit() -> str:
     try:
         return subprocess.run(
@@ -137,6 +163,7 @@ def build() -> dict:
     return {
         "generated": date.today().isoformat(),
         "commit": commit(),
+        "auctions": auctions(),
         "market_verdicts": verdicts,
         "market_models": models,
         "valuation": valuation(),
