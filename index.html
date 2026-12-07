@@ -58,6 +58,9 @@
         <li class="done">
           <strong>Model the market.</strong> Separate models estimate whether a player sells, which price band the bidding reaches, and which team is most likely to win, using each team's purse and squad gaps.
         </li>
+        <li class="done">
+          <strong>Test once on an auction the models never saw.</strong> The frozen market and valuation models are scored a single time on the 2026 auction, and the result is committed as it came out. After that, 2026 can train later models but can never be used to judge one.
+        </li>
         <li>
           <strong>Choose the bid ceiling.</strong> An integer program picks the best squad a team can still afford under every rule. Simulated auctions then test how that ceiling holds up as rivals spend.
         </li>
@@ -76,7 +79,7 @@
       </table>
 
       <h2>Where it stands</h2>
-      <p>Three pieces are built and tested: the rules engine with its replay, a first market model, and a first player valuation model. Replaying all 77 sales from the 2026 Mini Auction reproduces every team's published final purse to the lakh, and every squad ends at 25 players.</p>
+      <p>Four pieces are built and tested: the rules engine with its replay, a first market model, a first player valuation model, and a one-time backtest of both on the 2026 auction. Replaying all 77 sales from the 2026 Mini Auction reproduces every team's published final purse to the lakh, and every squad ends at 25 players.</p>
       <div class="finding">
         <p><strong>The replay caught a wrong rule on its first run.</strong> The published bid ladder said steps rise to ₹25 L above ₹5 Cr. Under that ladder, nine real 2026 prices were impossible, including Cameron Green's ₹25.20 Cr.</p>
         <p>All 77 prices fit a ladder that stays at ₹20 L from ₹2 Cr upward, so the rules were corrected to match. This is the kind of quiet error that would otherwise have skewed every bid ceiling built on top.</p>
@@ -84,7 +87,7 @@
       <p>No official rulebook was reachable, so every rule value records where it came from. The real auction data also has limits: it never pushes a team close to the money it must keep back, so that rule is still untested against reality.</p>
 
       <h3>The first market model</h3>
-      <p>The market model was trained and scored on the 2023, 2024 and 2025 auctions, always holding one auction out and training on the others. The 2026 auction stays locked away for the backtest, and the code refuses to touch it. Each model is scored against a plain baseline, so a fancy model has to earn its place.</p>
+      <p>The market model was trained and scored on the 2023, 2024 and 2025 auctions, always holding one auction out and training on the others. The 2026 auction was locked away for the backtest, and the code refused to touch it until then. Each model is scored against a plain baseline, so a fancy model has to earn its place.</p>
       <table class="rules-table rules-table--outcomes">
         <thead><tr><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
         <tbody>
@@ -110,9 +113,24 @@
       <div class="finding">
         <p><strong>Review caught two quiet errors before merge.</strong> The fallback baseline never carried the no-history flag, which pulled prior-only players into its price rate, and two different players could share one Cricsheet id through the name fallback. Both changed real numbers, and both now have regression tests.</p>
       </div>
-      <p>Next up is the backtest on the 2026 auction.</p>
+      <h3>The 2026 backtest</h3>
+      <p>The code was frozen with a git tag, and the backtest refuses to run unless the checkout is exactly that commit with nothing changed. It then scored the models once on the 2026 auction and wrote the result as a record that can't be rerun. Which predictor counted as the headline for each question was fixed before the run.</p>
+      <table class="rules-table rules-table--outcomes">
+        <thead><tr><th scope="col">Question</th><th scope="col">Result on 2026</th></tr></thead>
+        <tbody>
+          <tr><td>Which team buys?</td><td>The model beat uniform guessing across 77 sales. It ranked the real buyer in its top three 45% of the time, against 29% for the baseline.</td></tr>
+          <tr><td>What price band?</td><td>The model lost to the lookup by base price, as it had in 2023. Its pinball loss was 0.242 against 0.213.</td></tr>
+          <tr><td>How many season points?</td><td>Both did reasonably well at ranking 219 players. The model ranked them slightly better than the baseline, with a rank correlation of 0.58 against 0.55.</td></tr>
+          <tr><td>Will the player sell?</td><td>Still not testable, for the same reason as before.</td></tr>
+        </tbody>
+      </table>
+      <div class="finding">
+        <p><strong>The price loss had one cause.</strong> About 60% of sold players go at exactly their base price. The price model draws a straight line through base price, so for many cheaper players it predicts a price above base when most of them sell at base. A two-part model was then built to fix this. It first estimates the chance a player sells at base, then the price above base. It was scored once on the 2023 and 2024 auctions, under a pass condition set beforehand, and came close but didn't pass. The market's price output is being switched to the base-price lookup, and that change is in review.</p>
+      </div>
+      <p>The samples are small, so differences of a few hundredths can be noise. People also read the 2026 auction data while building the replay, so the test was clean of model fitting but not of human eyes.</p>
+      <p>Next up is the bid ceiling for the 2027 Mini Auction.</p>
 
-      <p class="footer">Built in the open. Figures come from iplt20.com and published media coverage; no figure here is an official IPL statement. Last updated 6 December 2026.</p>
+      <p class="footer">Built in the open. Figures come from iplt20.com and published media coverage; no figure here is an official IPL statement. Last updated 7 December 2026.</p>
     </div>
   </main>
   <script src="board.js"></script>
