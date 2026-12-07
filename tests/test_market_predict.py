@@ -1,0 +1,64 @@
+import pytest
+from market_helpers import player, teams
+
+from auction.market.evaluate import HoldoutError
+from auction.market.predict import predict
+
+PLAYERS = [
+    player(1, 200, "Batter", True),
+    player(2, 100, "Bowler", False),
+    player(3, 30, "All-Rounder", False),
+]
+
+
+def test_all_three_predictions_come_back_per_player():
+    out = predict(PLAYERS, [False] * 3, teams(10, purse=4000))
+    assert [p.player_id for p in out] == ["p1", "p2", "p3"]
+    for p in out:
+        q10, q50, q90 = p.price_lakh
+        assert q10 <= q50 <= q90
+        assert sum(p.buyer.values()) == pytest.approx(1.0)
+
+
+def test_no_p_sold_when_no_year_has_a_floor_list():
+    out = predict(PLAYERS, [True, False, False], teams(10))
+    assert all(p.p_sold is None for p in out)  # no year has a floor list yet
+    assert out[1].price_lakh and out[1].buyer
+
+
+def test_a_2027_shaped_pool_is_accepted_with_no_year_specific_input():
+    pool = [player(i, 50, "Bowler", i % 2 == 0) for i in range(5)]
+    assert len(predict(pool, [False] * 5, teams(10, purse=13000))) == 5
+
+
+def test_2026_as_a_training_year_is_refused():
+    with pytest.raises(HoldoutError, match="R3"):
+        predict(PLAYERS, [False] * 3, teams(10), train_years=(2023, 2026))
+
+
+def test_p_sold_only_for_confirmed_floor_players_when_floor_lists_exist(tmp_path):
+    import json
+    import shutil
+    from pathlib import Path
+
+    root = Path(__file__).parent.parent
+    for y in (2023, 2024):
+        d = tmp_path / str(y)
+        shutil.copytree(root / "data" / str(y), d)
+        meta = json.loads((d / "meta.json").read_text())
+        meta["floor_available"] = True
+        (d / "meta.json").write_text(json.dumps(meta))
+        ids = [
+            line.split(",")[1]
+            for line in (d / "sales.csv").read_text().splitlines()[1:]
+        ]
+        (d / "floor.csv").write_text("player_id\n" + "\n".join(ids[:200]) + "\n")
+    out = predict(
+        PLAYERS,
+        [True, False, False],
+        teams(10),
+        train_years=(2023, 2024),
+        data_dir=tmp_path,
+    )
+    assert 0 < out[0].p_sold < 1
+    assert out[1].p_sold is None and out[2].p_sold is None

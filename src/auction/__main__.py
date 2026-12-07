@@ -8,6 +8,15 @@ from .report import render_report
 from .rules import load_rules
 
 
+def _write(text: str, out: Path | None) -> int:
+    if out:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text, encoding="utf-8")
+    else:
+        sys.stdout.write(text)
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="auction")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -16,7 +25,17 @@ def main(argv=None) -> int:
     )
     rp.add_argument("dataset", type=Path)
     rp.add_argument("--out", type=Path, help="output path (default: stdout)")
+    mr = sub.add_parser(
+        "market-report",
+        help="evaluate the market model on 2023-2025 (needs the model extra)",
+    )
+    mr.add_argument("--out", type=Path, help="output path (default: stdout)")
     args = parser.parse_args(argv)
+
+    if args.command == "market-report":
+        from .market.report import render_report as render_market
+
+        return _write(render_market(), args.out)
 
     try:
         auction = load_auction(args.dataset)
@@ -27,12 +46,7 @@ def main(argv=None) -> int:
     notes = args.dataset / "findings.md"
     findings = notes.read_text(encoding="utf-8") if notes.exists() else ""
     text = render_report(auction, replay(auction, rules), rules, findings)
-    if args.out:
-        args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(text, encoding="utf-8")
-    else:
-        sys.stdout.write(text)
-    return 0
+    return _write(text, args.out)
 
 
 if __name__ == "__main__":

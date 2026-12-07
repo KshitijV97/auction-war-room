@@ -1,0 +1,124 @@
+"""Turn a recorded auction into training rows and prediction inputs.
+
+Inputs carry only facts known before the auction (KTD6). Outcomes live in a
+separate dataclass, so no input row can reach a price, buyer or status.
+"""
+
+import csv
+import json
+import math
+from dataclasses import dataclass
+from pathlib import Path
+
+from auction.replay_input import load_auction
+from auction.rules import load_rules
+
+DATA = Path(__file__).resolve().parents[3] / "data"
+ROLES = ("All-Rounder", "Batter", "Bowler", "Wicketkeeper")
+
+
+@dataclass(frozen=True)
+class PlayerRow:
+    player_id: str
+    base_price: int  # lakh
+    role: str
+    overseas: bool
+    capped: bool | None  # None where the year's capped status is unreliable
+    mega: bool
+
+
+@dataclass(frozen=True)
+class TeamRow:
+    team: str
+    purse: int  # lakh, going into the auction
+    open_slots: int
+    open_overseas_slots: int
+    impact_score: float | None = None  # reserved for M2; unused by M3
+
+
+@dataclass(frozen=True)
+class Outcome:
+    sold: bool
+    price: int | None  # lakh
+    buyer: str | None
+
+
+@dataclass(frozen=True)
+class Example:
+    player: PlayerRow
+    outcome: Outcome
+    on_floor: bool | None  # None where the year has no floor list
+
+
+@dataclass(frozen=True)
+class MarketYear:
+    year: int
+    mega: bool
+    floor_available: bool
+    capped_reliable: bool
+    teams: tuple[TeamRow, ...]
+    examples: tuple[Example, ...]
+
+    def sold(self) -> list[Example]:
+        return [e for e in self.examples if e.outcome.sold]
+
+
+def load_market_year(year: int, data_dir: Path = DATA) -> MarketYear:
+    directory = data_dir / str(year)
+    meta = json.loads((directory / "meta.json").read_text(encoding="utf-8"))
+    auction = load_auction(directory)
+    rules = load_rules(year)
+    mega = meta.get("auction_type") == "mega"
+    floor_available = bool(meta.get("floor_available", False))
+    capped_reliable = bool(meta.get("capped_reliable", False))
+
+    floor_ids: set[str] = set()
+    if floor_available:
+        with open(directory / "floor.csv", newline="", encoding="utf-8") as f:
+            floor_ids = {r["player_id"] for r in csv.DictReader(f)}
+
+    teams = tuple(
+        TeamRow(
+            t.code,
+            t.starting_purse,
+            rules.squad_max - t.retained_count,
+            rules.overseas_cap - t.retained_overseas,
+        )
+        for t in auction.teams.values()
+    )
+    examples = []
+    for s in auction.sales:
+        sold = s.status == "SOLD"
+        player = PlayerRow(
+            s.player_id,
+            s.base_price,
+            s.role,
+            s.origin == "overseas",
+            (s.capped == "capped") if capped_reliable else None,
+            mega,
+        )
+        on_floor = (sold or s.player_id in floor_ids) if floor_available else None
+        examples.append(
+            Example(player, Outcome(sold, s.price, s.buyer if sold else None), on_floor)
+        )
+    return MarketYear(
+        year, mega, floor_available, capped_reliable, teams, tuple(examples)
+    )
+
+
+def capped_usable(years: list[MarketYear]) -> bool:
+    """Capped status is a feature only when every year in play has a reliable value."""
+    return all(y.capped_reliable for y in years)
+
+
+def player_vector(p: PlayerRow, use_capped: bool) -> list[float]:
+    """Numeric inputs shared by the price and P(sold) models."""
+    if use_capped and p.capped is None:
+        raise ValueError(
+            f"player {p.player_id} has no capped status; the model uses it"
+        )
+    row = [math.log(p.base_price), float(p.overseas), float(p.mega)]
+    row += [float(p.role == r) for r in ROLES]
+    if use_capped:
+        row.append(float(p.capped))
+    return row
