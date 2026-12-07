@@ -50,6 +50,9 @@ class Person:
 class PoolPlayer:
     player_id: str
     name: str
+    role: str = "Batter"
+    overseas: bool = False
+    base_price: int | None = None
 
 
 @dataclass(frozen=True)
@@ -155,7 +158,13 @@ def load_overrides(path: Path = OVERRIDES) -> dict[str, str]:
 def load_pool(year: int, data_dir: Path = DATA) -> list[PoolPlayer]:
     with open(data_dir / str(year) / "sales.csv", newline="", encoding="utf-8") as f:
         return [
-            PoolPlayer(row["player_id"], row["player_name"])
+            PoolPlayer(
+                row["player_id"],
+                row["player_name"],
+                row["role"],
+                row["origin"] == "overseas",
+                int(row["base_price_lakh"]) if row["base_price_lakh"] else None,
+            )
             for row in csv.DictReader(f)
         ]
 

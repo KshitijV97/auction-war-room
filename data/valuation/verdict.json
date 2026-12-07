@@ -1,0 +1,43 @@
+{
+  "diagnostic_2025": {
+    "baseline": 1.697,
+    "model": 1.063
+  },
+  "fmv_rate": {
+    "baseline": 0.998,
+    "model": 0.627
+  },
+  "folds": [
+    {
+      "baseline_matches_mae": 4.158,
+      "baseline_spearman": 0.453,
+      "matches_mae": 3.602,
+      "model_spearman": 0.503,
+      "per_match_spearman": 0.366,
+      "players": 228,
+      "prior_share": 0.092,
+      "year": 2023
+    },
+    {
+      "baseline_matches_mae": 4.145,
+      "baseline_spearman": 0.505,
+      "matches_mae": 3.567,
+      "model_spearman": 0.491,
+      "per_match_spearman": 0.176,
+      "players": 220,
+      "prior_share": 0.05,
+      "year": 2024
+    },
+    {
+      "baseline_matches_mae": 3.602,
+      "baseline_spearman": 0.61,
+      "matches_mae": 3.601,
+      "model_spearman": 0.649,
+      "per_match_spearman": 0.376,
+      "players": 226,
+      "prior_share": 0.119,
+      "year": 2025
+    }
+  ],
+  "verdict": "not usable"
+}

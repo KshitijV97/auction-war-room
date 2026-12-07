@@ -30,6 +30,7 @@ class SeasonScore:
     per_match_spearman: float
     matches_mae: float
     baseline_matches_mae: float
+    prior_share: float
 
 
 def spearman(x: list[float], y: list[float]) -> float:
@@ -183,6 +184,9 @@ def run_folds(
                 components["per_match_spearman"],
                 components["matches_mae"],
                 components["baseline_matches_mae"],
+                mean(1.0 if p.no_history else 0.0 for p in model_predictions)
+                if model_predictions
+                else 0.0,
             )
         )
     return scores
