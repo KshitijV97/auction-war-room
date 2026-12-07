@@ -32,3 +32,12 @@ def test_export_lists_every_sold_player():
         "Batter", "Bowler", "All-Rounder", "Wicketkeeper",
     }
     assert {p["origin"] for a in auctions.values() for p in a["players"]} == {"indian", "overseas"}
+
+
+def test_every_sold_player_has_an_ordered_price_band():
+    data = export.build()
+    assert data["band_model"]
+    for auction in data["auctions"].values():
+        for p in auction["players"]:
+            q10, q50, q90 = p["band"]
+            assert p["base"] <= q10 <= q50 <= q90

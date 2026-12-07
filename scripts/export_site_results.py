@@ -124,7 +124,38 @@ def replay(report: str) -> dict:
     return out
 
 
-def auctions() -> dict:
+BAND_NAMES = {
+    "PriceBaseline": "the base-price-band lookup",
+    "PriceModel": "the quantile regression",
+    "HurdlePrice": "the two-part hurdle model",
+}
+
+
+def price_bands() -> tuple[str, dict[int, dict[str, list[float]]]]:
+    """Out-of-sample price band (q10, q50, q90, in crore) for each sold player.
+
+    Uses the price model M5 actually uses. A verdict year is predicted from the other
+    verdict years (the report's folds); 2026 is predicted from 2023 to 2025 and never
+    trains anything.
+    """
+    from auction.market.features import load_market_year
+    from auction.market.predict import VERDICT_DATA_YEARS, chosen_price
+
+    model_cls = chosen_price()
+    data = {y: load_market_year(y) for y in (*VERDICT_DATA_YEARS, 2026)}
+    bands = {}
+    for year, market_year in data.items():
+        train = [data[t] for t in VERDICT_DATA_YEARS if t != year]
+        sold = market_year.sold()
+        quantiles = model_cls(train).price_quantiles([e.player for e in sold])
+        bands[year] = {
+            e.player.player_id: [round(float(v) / 100, 2) for v in q]
+            for e, q in zip(sold, quantiles)
+        }
+    return BAND_NAMES[model_cls.__name__], bands
+
+
+def auctions(bands: dict[int, dict[str, list[float]]]) -> dict:
     """Every sold player in each auction, for the team and player views (prices in crore)."""
     out = {}
     for year in (2023, 2024, 2025, 2026):
@@ -142,6 +173,7 @@ def auctions() -> dict:
                     "base": int(r["base_price_lakh"]) / 100,
                     "role": r["role"],
                     "origin": r["origin"],
+                    "band": bands[year][r["player_id"]],
                 }
                 for r in sold
             ],
@@ -159,11 +191,13 @@ def commit() -> str:
 
 
 def build() -> dict:
+    band_model, bands = price_bands()
     verdicts, models = market((REPORTS / "market-model-baseline.md").read_text(encoding="utf-8"))
     return {
         "generated": date.today().isoformat(),
         "commit": commit(),
-        "auctions": auctions(),
+        "band_model": band_model,
+        "auctions": auctions(bands),
         "market_verdicts": verdicts,
         "market_models": models,
         "valuation": valuation(),
