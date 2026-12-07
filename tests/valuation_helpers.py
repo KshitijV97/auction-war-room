@@ -1,8 +1,9 @@
-"""Hand-built valuation rows for the model and history tests."""
+"""Hand-built valuation rows and seasons for the model and history tests."""
 
 from datetime import date
 
 from auction.valuation.history import MatchRow
+from auction.valuation.model import PlayerInput, PlayerMeta, SeasonData
 
 ZERO_STATS = {
     "runs": 0,
@@ -56,3 +57,31 @@ def spell(cricsheet_id, competition, n, day, points, prefix=""):
         )
         for i in range(n)
     ]
+
+
+def meta(role="Batter", overseas=False, base=None):
+    return PlayerMeta(role, overseas, base)
+
+
+def season(
+    year,
+    players,
+    targets,
+    appearances,
+    history,
+    cutoff=None,
+    year_for_rows=None,
+):
+    cutoff = cutoff or date(year - 1, 12, 19)
+    return SeasonData(
+        year,
+        cutoff,
+        tuple(history),
+        dict(targets),
+        dict(appearances),
+        dict(players),
+    )
+
+
+def player(cricsheet_id, role="Batter", overseas=False, base=None):
+    return PlayerInput(cricsheet_id, role, overseas, base)
