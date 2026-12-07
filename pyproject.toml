@@ -19,6 +19,11 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/auction"]
 
+# Rule files ship inside the package so an installed wheel can load them
+# (auction.rules looks for auction/_rules before the checkout's rules/).
+[tool.hatch.build.targets.wheel.force-include]
+"rules" = "auction/_rules"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]

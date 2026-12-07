@@ -4,7 +4,8 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-RULES_DIR = Path(__file__).resolve().parents[3] / "rules"
+from ..rules import RULES_DIR
+
 TABLE = RULES_DIR / "fantasy_points.json"
 
 # Every key the scoring functions read; a missing one is an error naming it.
