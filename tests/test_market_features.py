@@ -63,3 +63,23 @@ def test_year_flags_and_floor():
     assert mega.mega and not mega.floor_available
     assert all(e.on_floor is None for e in mega.examples)
     assert len(mega.sold()) == 182
+
+
+def test_floor_list_marks_sold_and_listed_unsold_players_on_the_floor(tmp_path):
+    d = tmp_path / "2024"
+    shutil.copytree(ROOT / "data/2024", d)
+    meta = json.loads((d / "meta.json").read_text())
+    meta["floor_available"] = True
+    (d / "meta.json").write_text(json.dumps(meta))
+    unsold = [
+        line.split(",")[1]
+        for line in (d / "sales.csv").read_text().splitlines()[1:]
+        if ",UNSOLD," in line
+    ]
+    listed = unsold[:3]
+    (d / "floor.csv").write_text("player_id\n" + "\n".join(listed) + "\n")
+    year = load_market_year(2024, data_dir=tmp_path)
+    on_floor = {e.player.player_id: e.on_floor for e in year.examples}
+    assert all(e.on_floor for e in year.sold())
+    assert all(on_floor[p] for p in listed)
+    assert not any(on_floor[p] for p in unsold[3:])

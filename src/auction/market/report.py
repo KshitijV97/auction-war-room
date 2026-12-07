@@ -90,16 +90,16 @@ def render_report(data: dict[int, MarketYear] | None = None) -> str:
         sold_all = run_folds(
             YEARS, data, sold.SoldModel, sold.SoldBaseline, sold.score, True
         )
-        sold_two = run_folds(
-            WITHOUT_2025, data, sold.SoldModel, sold.SoldBaseline, sold.score, True
-        )
+        sold_two = None
         if status == "verdict":
+            sold_two = run_folds(
+                WITHOUT_2025, data, sold.SoldModel, sold.SoldBaseline, sold.score, True
+            )
             lines.append(_verdict("P(sold)", sold_all, "log_loss"))
         else:
             lines.append(
                 "- **P(sold)**: diagnostic only, no verdict. Floor lists do not cover both 2023 and 2024."
             )
-            sold_two = None
     lines.append("")
 
     lines += _section(
