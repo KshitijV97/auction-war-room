@@ -3,6 +3,23 @@
     "baseline": 1.681,
     "model": 1.142
   },
+  "fmv_curve": {
+    "a": -4.538054,
+    "b": 0.802942,
+    "form": "power_liquidity"
+  },
+  "fmv_curve_folds": {
+    "2023": {
+      "linear": 1.181,
+      "power": 1.077,
+      "power_liquidity": 1.055
+    },
+    "2024": {
+      "linear": 1.39,
+      "power": 1.439,
+      "power_liquidity": 1.387
+    }
+  },
   "fmv_rate": {
     "baseline": 1.192,
     "model": 0.669

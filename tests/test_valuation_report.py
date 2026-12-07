@@ -53,3 +53,26 @@ def test_verdict_json_carries_the_verdict_folds_and_rates():
     assert [fold["year"] for fold in payload["folds"]] == [2023, 2024, 2025]
     assert payload["fmv_rate"] == {"baseline": 0.998, "model": 0.627}
     assert payload["diagnostic_2025"] == {"baseline": 1.697, "model": 1.063}
+
+
+def test_fmv_curve_section_and_verdict_fields():
+    from dataclasses import replace
+
+    from auction.valuation.evaluate import FmvSelection
+    from auction.valuation.fmv import FmvCurve
+
+    errors = {"linear": 1.2, "power": 1.1, "power_liquidity": 1.0}
+    fmv = FmvSelection(
+        {2023: errors, 2024: errors},
+        errors,
+        "power_liquidity",
+        FmvCurve("power_liquidity", -4.5, 0.8),
+    )
+    report = replace(_report(), fmv=fmv)
+    text = render(report)
+    assert "## FMV curve" in text
+    assert "Chosen: **power_liquidity**" in text
+    assert "does not price stars above the flat rate" in text
+    payload = json.loads(verdict_json(report))
+    assert payload["fmv_curve"] == {"form": "power_liquidity", "a": -4.5, "b": 0.8}
+    assert payload["fmv_curve_folds"]["2024"]["linear"] == 1.2
