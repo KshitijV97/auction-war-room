@@ -4,7 +4,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-from .baseline import BaselineModel
+from .baseline import make_model
 from .evaluate import VERDICT_SEASONS
 from .fmv import FmvCurve, auction_liquidity
 from .history import DATA, history, load_table, sold_player_ids
@@ -22,7 +22,7 @@ from .identity import (
     match_players,
     years_before,
 )
-from .model import PlayerInput, SeasonData, ValuationModel, build_season
+from .model import PlayerInput, SeasonData, build_season
 
 VERDICT = DATA / "valuation" / "verdict.json"
 
@@ -63,7 +63,9 @@ def choose(verdict: dict) -> tuple[str, FmvCurve]:
     The verdict's ``fmv_curve`` (remediation F2) is served when present;
     otherwise the source's single M2 rate, as a linear curve.
     """
-    source = "model" if verdict.get("verdict") == "usable" else "baseline"
+    source = verdict.get("served") or (
+        "model" if verdict.get("verdict") == "usable" else "baseline"
+    )
     if "fmv_curve" in verdict:
         return source, FmvCurve.from_json(verdict["fmv_curve"])
     return source, FmvCurve.linear(float(verdict["fmv_rate"][source]))
@@ -79,7 +81,7 @@ def value_entries(
     curve: FmvCurve,
     liquidity: float | None = None,
 ) -> list[ValueRow]:
-    model = ValuationModel(train) if source == "model" else BaselineModel(train)
+    model = make_model(source, train)
     predictions = model.predict(
         [
             PlayerInput(e.cricsheet_id, e.role, e.overseas, e.base_price)

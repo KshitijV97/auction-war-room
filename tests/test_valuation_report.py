@@ -44,7 +44,7 @@ def test_report_contains_every_unmatched_player():
 def test_report_states_the_verdict_and_the_fallback():
     text = render(_report())
     assert "not usable" in text
-    assert "serves the baseline" in text
+    assert "**Served**: the baseline" in text
 
 
 def test_verdict_json_carries_the_verdict_folds_and_rates():
@@ -76,3 +76,16 @@ def test_fmv_curve_section_and_verdict_fields():
     payload = json.loads(verdict_json(report))
     assert payload["fmv_curve"] == {"form": "power_liquidity", "a": -4.5, "b": 0.8}
     assert payload["fmv_curve_folds"]["2024"]["linear"] == 1.2
+
+
+def test_served_source_follows_model_then_hybrid():
+    from auction.valuation.evaluate import decide_served
+
+    assert decide_served("usable", [(0.1, 0.9)]) == "model"
+    assert decide_served("not usable", [(0.6, 0.5), (0.7, 0.6)]) == "hybrid"
+    assert decide_served("not usable", [(0.6, 0.5), (0.5, 0.6)]) == "baseline"
+
+
+def test_verdict_json_names_the_served_source():
+    payload = json.loads(verdict_json(_report()))
+    assert payload["served"] == "baseline"

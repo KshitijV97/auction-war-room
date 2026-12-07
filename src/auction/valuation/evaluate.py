@@ -14,7 +14,7 @@ from statistics import mean
 from scipy.stats import spearmanr
 
 from ..backtest.record import ScoringPermission
-from .baseline import BaselineModel
+from .baseline import BaselineModel, HybridModel, make_model
 from .history import DATA, IPL, MatchRow, load_table, sold_player_ids
 from .holdout import auction_date, check_fold_years
 from .identity import link_year
@@ -33,6 +33,7 @@ class SeasonScore:
     matches_mae: float
     baseline_matches_mae: float
     prior_share: float
+    hybrid_spearman: float = 0.0
 
 
 def spearman(x: list[float], y: list[float]) -> float:
@@ -41,6 +42,15 @@ def spearman(x: list[float], y: list[float]) -> float:
     rho, _ = spearmanr(x, y)
     value = float(rho)
     return value if math.isfinite(value) else 0.0
+
+
+def decide_served(verdict: str, hybrid_folds: list[tuple[float, float]]) -> str:
+    """F4: the model if usable, else the hybrid if it beats the baseline in every fold."""
+    if verdict == "usable":
+        return "model"
+    if decide_verdict(hybrid_folds) == "usable":
+        return "hybrid"
+    return "baseline"
 
 
 def decide_verdict(folds: list[tuple[float, float]]) -> str:
@@ -118,7 +128,7 @@ def _predict(
 ):
     test, links = _season(target_year, rows, data_dir, permission)
     train = [_season(year, rows, data_dir)[0] for year in years if year != target_year]
-    model = ValuationModel(train) if kind == "model" else BaselineModel(train)
+    model = make_model(kind, train)
     players = [
         PlayerInput(cid, meta.role, meta.overseas, meta.base_price)
         for cid, meta in test.players.items()
@@ -255,6 +265,9 @@ def run_folds(
         baseline_predictions = BaselineModel(train).predict(
             players, test.history, test.cutoff, year
         )
+        hybrid_predictions = HybridModel(train).predict(
+            players, test.history, test.cutoff, year
+        )
         realised = [test.targets[cid] for cid in test.players]
         components = component_scores(
             model_predictions,
@@ -274,6 +287,7 @@ def run_folds(
                 mean(1.0 if p.no_history else 0.0 for p in model_predictions)
                 if model_predictions
                 else 0.0,
+                spearman([p.season_points[1] for p in hybrid_predictions], realised),
             )
         )
     return scores

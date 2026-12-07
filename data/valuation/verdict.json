@@ -28,6 +28,7 @@
     {
       "baseline_matches_mae": 4.158,
       "baseline_spearman": 0.455,
+      "hybrid_spearman": 0.474,
       "matches_mae": 3.585,
       "model_spearman": 0.509,
       "per_match_spearman": 0.371,
@@ -38,6 +39,7 @@
     {
       "baseline_matches_mae": 4.126,
       "baseline_spearman": 0.507,
+      "hybrid_spearman": 0.491,
       "matches_mae": 3.586,
       "model_spearman": 0.498,
       "per_match_spearman": 0.177,
@@ -48,6 +50,7 @@
     {
       "baseline_matches_mae": 3.586,
       "baseline_spearman": 0.613,
+      "hybrid_spearman": 0.592,
       "matches_mae": 3.573,
       "model_spearman": 0.655,
       "per_match_spearman": 0.385,
@@ -56,5 +59,6 @@
       "year": 2025
     }
   ],
+  "served": "baseline",
   "verdict": "not usable"
 }
