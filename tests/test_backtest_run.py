@@ -120,3 +120,75 @@ def test_the_record_hashes_every_named_input(setup):
 def test_standard_output_carries_no_metric_values(setup, capsys):
     run(repo_state=at_tag(), scorer=fake_scorer, **setup)
     assert capsys.readouterr().out == ""
+
+
+def test_a_failed_record_write_removes_the_report_too(setup, monkeypatch):
+    from auction.backtest import run as run_module
+
+    def boom(record, path=None):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(run_module.record_module, "write_record", boom)
+    with pytest.raises(OSError):
+        run(repo_state=at_tag(), scorer=fake_scorer, **setup)
+    assert not setup["report_path"].exists()
+    assert not setup["record_path"].exists()
+
+
+def test_the_cli_prints_only_the_two_paths(monkeypatch, capsys, tmp_path):
+    from pathlib import Path
+
+    from auction import __main__ as cli
+    from auction.backtest import run as run_module
+
+    paths = (Path("a/report.md"), Path("b/2026.json"))
+    monkeypatch.setattr(run_module, "run", lambda: paths)
+    assert cli.main(["backtest"]) == 0
+    assert capsys.readouterr().out.split() == ["a/report.md", "b/2026.json"]
+
+
+def test_the_cli_refusal_exits_non_zero_with_nothing_on_stdout(monkeypatch, capsys):
+    from auction import __main__ as cli
+    from auction.backtest import run as run_module
+
+    def refuse():
+        raise PreflightError("the working tree has uncommitted changes")
+
+    monkeypatch.setattr(run_module, "run", refuse)
+    assert cli.main(["backtest"]) == 1
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "backtest refused" in captured.err
+
+
+def test_git_state_reads_a_real_repo(tmp_path):
+    import subprocess
+
+    from auction.backtest.run import git_state
+
+    def git(*args):
+        subprocess.run(
+            ["git", "-c", "user.name=t", "-c", "user.email=t@t", *args],
+            cwd=tmp_path,
+            check=True,
+            capture_output=True,
+        )
+
+    git("init", "-q")
+    (tmp_path / "f.txt").write_text("1")
+    git("add", ".")
+    git("commit", "-q", "-m", "one")
+    assert git_state("m4-freeze", tmp_path).tag_commit is None
+    git("tag", "-a", "m4-freeze", "-m", "freeze")
+    state = git_state("m4-freeze", tmp_path)
+    assert state.clean and state.head == state.tag_commit
+    (tmp_path / "f.txt").write_text("2")
+    assert not git_state("m4-freeze", tmp_path).clean
+    git("checkout", "-q", "--", "f.txt")
+    (tmp_path / "new.txt").write_text("x")
+    assert not git_state("m4-freeze", tmp_path).clean  # untracked counts as dirty
+    (tmp_path / "new.txt").unlink()
+    (tmp_path / "f.txt").write_text("3")
+    git("commit", "-q", "-am", "two")
+    state = git_state("m4-freeze", tmp_path)
+    assert state.head != state.tag_commit

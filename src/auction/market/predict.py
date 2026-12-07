@@ -3,7 +3,6 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-from ..backtest.record import RECORD
 from .buyer import BuyerModel
 from .evaluate import check_training_years
 from .features import DATA, PlayerRow, TeamRow, load_market_year
@@ -27,7 +26,7 @@ def predict(
     teams: tuple[TeamRow, ...],
     train_years: tuple[int, ...] = DEFAULT_TRAIN_YEARS,
     data_dir: Path = DATA,
-    record_path: Path = RECORD,
+    record_path: Path | None = None,
 ) -> list[Prediction]:
     """Fit from the committed datasets and predict. Refuses 2026 as a training year until it is recorded (R3)."""
     check_training_years(train_years, record_path)

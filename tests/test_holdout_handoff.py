@@ -43,7 +43,11 @@ def test_fitting_checks_admit_2026_once_recorded(recorded):
     holdout.check_price_years([2023, 2026], record_path=recorded)
 
 
-def test_fold_checks_still_refuse_2026_once_recorded(recorded):
+def test_fold_checks_still_refuse_2026_once_recorded(recorded, monkeypatch):
+    from auction.backtest import record
+
+    monkeypatch.setattr(record, "RECORD", recorded)
+    assert record.is_recorded()
     with pytest.raises(market_eval.HoldoutError):
         market_eval.check_fold_years((2023, 2026))
     with pytest.raises(market_eval.HoldoutError):
@@ -98,3 +102,21 @@ def test_market_predict_passes_the_record_path_through(none):
         market_predict.predict(
             pool, [False], teams(4), train_years=(2023, 2026), record_path=none
         )
+
+
+def test_a_permission_reaches_the_2026_targets_and_no_permission_does_not():
+    from auction.backtest.record import issue_permission
+    from auction.valuation.history import season_targets
+
+    with pytest.raises(holdout.HoldoutError):
+        season_targets([], 2026, {}, set())
+    assert season_targets([], 2026, {}, set(), issue_permission()).points == {}
+
+
+def test_the_default_record_path_is_read_at_call_time(recorded, monkeypatch):
+    from auction.backtest import record
+
+    with pytest.raises(holdout.HoldoutError):
+        holdout.check_training_years([2026])
+    monkeypatch.setattr(record, "RECORD", recorded)
+    holdout.check_training_years([2026])

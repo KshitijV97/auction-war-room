@@ -83,3 +83,17 @@ def test_the_committed_record_validates_when_present():
         pytest.skip("no 2026 record committed yet")
     validate_record(json.loads(RECORD.read_text(encoding="utf-8")))
     assert is_recorded(RECORD)
+
+
+def test_a_failed_rename_leaves_no_final_file_and_no_temp_file(tmp_path, monkeypatch):
+    from auction.backtest import record
+
+    path = tmp_path / "2026.json"
+
+    def boom(*args):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(record.os, "replace", boom)
+    with pytest.raises(OSError):
+        write_record(FULL, path)
+    assert list(tmp_path.iterdir()) == []

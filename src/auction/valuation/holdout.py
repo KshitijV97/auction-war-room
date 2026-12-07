@@ -8,7 +8,7 @@ import json
 from datetime import date
 from pathlib import Path
 
-from ..backtest.record import RECORD, ScoringPermission, is_recorded
+from ..backtest.record import ScoringPermission, is_recorded
 
 ROOT = Path(__file__).resolve().parents[3]
 DATES = ROOT / "data" / "valuation" / "auction_dates.json"
@@ -34,21 +34,21 @@ def auction_date(year: int, path: Path = DATES) -> date:
 def check_target_year(
     year: int,
     permission: ScoringPermission | None = None,
-    record_path: Path = RECORD,
+    record_path: Path | None = None,
 ) -> None:
     if year != HELD_OUT_YEAR or permission is not None or is_recorded(record_path):
         return
     raise HoldoutError(f"{year} is held out for M4 and cannot be used as a target (R6)")
 
 
-def check_training_years(years, record_path: Path = RECORD) -> None:
+def check_training_years(years, record_path: Path | None = None) -> None:
     if HELD_OUT_YEAR in set(years) and not is_recorded(record_path):
         raise HoldoutError(
             f"{HELD_OUT_YEAR} is held out for M4 and cannot be used to fit or score (R6)"
         )
 
 
-def check_price_years(years, record_path: Path = RECORD) -> None:
+def check_price_years(years, record_path: Path | None = None) -> None:
     if HELD_OUT_YEAR in set(years) and not is_recorded(record_path):
         raise HoldoutError(
             f"{HELD_OUT_YEAR} auction prices are held out and cannot fit the FMV rate (R6)"

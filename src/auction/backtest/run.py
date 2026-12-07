@@ -13,7 +13,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from . import record as record_module
-from .record import RECORD, ROOT, is_recorded, issue_permission
+from .record import RECORD, ROOT, is_recorded, issue_permission, write_atomic
 from .report import render
 
 FREEZE_TAG = "m4-freeze"
@@ -149,10 +149,7 @@ def run(
     record_module.validate_record(record)
     text = render(record)
 
-    report_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = report_path.with_name(report_path.name + ".tmp")
-    tmp.write_text(text, encoding="utf-8")
-    tmp.replace(report_path)
+    write_atomic(text, report_path)
     try:
         record_module.write_record(record, record_path)
     except BaseException:

@@ -113,7 +113,7 @@ def score_season(
         test, _, by_id = _predict(rows, year, train_years, data_dir, kind, permission)
         realised = {cid: test.targets[cid] for cid in test.players}
         out[kind] = season_metrics(by_id, realised)
-        out["players"] = len(realised)
+    out["players"] = len(realised)
     return out
 
 

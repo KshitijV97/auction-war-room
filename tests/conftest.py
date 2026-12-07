@@ -123,3 +123,11 @@ def make_dataset(tmp_path):
         return tmp_path
 
     return _make
+
+
+@pytest.fixture(autouse=True)
+def no_2026_record(tmp_path, monkeypatch):
+    """Keep the guard tests the same before and after the real record is committed."""
+    from auction.backtest import record
+
+    monkeypatch.setattr(record, "RECORD", tmp_path / "no-record" / "2026.json")

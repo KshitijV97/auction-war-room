@@ -4,7 +4,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from ..backtest.record import RECORD, is_recorded
+from ..backtest.record import is_recorded
 from .features import MarketYear
 
 HELD_OUT_YEAR = 2026
@@ -35,7 +35,9 @@ class FoldResult:
     baseline: dict[str, float]
 
 
-def check_training_years(years: tuple[int, ...], record_path: Path = RECORD) -> None:
+def check_training_years(
+    years: tuple[int, ...], record_path: Path | None = None
+) -> None:
     """Fitting may use 2026 only once the backtest has recorded it."""
     if HELD_OUT_YEAR in years and not is_recorded(record_path):
         raise HoldoutError(
