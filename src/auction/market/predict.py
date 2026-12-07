@@ -13,7 +13,7 @@ from .sold import score as sold_score
 
 DEFAULT_TRAIN_YEARS = (2023, 2024, 2025)
 VERDICT_DATA_YEARS = (2023, 2024, 2025)  # the years the market report's folds use
-PRICE_CANDIDATES = (price_models.HurdlePrice, price_models.PriceModel)
+PRICE_CANDIDATES = (price_models.PriceModel,)
 
 
 @lru_cache
