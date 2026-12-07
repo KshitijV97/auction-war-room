@@ -41,6 +41,10 @@ A per-competition multiplier that puts match points on an IPL scale. Estimated f
 
 The median price paid per predicted season point by sold players with history in earlier auctions. Converts predicted season points into lakh.
 
+### Shortlist
+
+The set of players published as available for an auction. The project treats the auction pool as the shortlist for P(sold), so a shortlisted player who never comes up counts as unsold; the assumption is recorded per year as `pool_is_shortlist`.
+
 ### Liquidity
 
 Lakh available per open squad slot across the league going into an auction:

@@ -8,7 +8,7 @@ Predicts how the auction market behaves, using only facts known before the aucti
 flowchart TB
   DATA["data/2023, 2024, 2025<br/>(features.load_market_year)"] --> MY["MarketYear<br/>PlayerRow, TeamRow, Outcome kept apart"]
   MY --> PRICE["PriceModel<br/>quantile regression on log(price / base)<br/>q10, q50, q90, given the player sells"]
-  MY --> SOLD["SoldModel<br/>logistic regression<br/>P(sold given on the floor)"]
+  MY --> SOLD["SoldModel<br/>logistic regression<br/>P(sold) on the floor, or on the shortlist"]
   MY --> BUY["BuyerModel<br/>conditional logit over eligible teams<br/>purse, open slots, open overseas slots"]
   PRICE --> PRED["predict.predict(players, on_floor, teams)"]
   SOLD --> PRED
@@ -62,6 +62,6 @@ flowchart TB
 |---|---|
 | Which team buys? | Usable, narrowly: beats the uniform baseline. |
 | What price band? | No better than a base-price lookup. |
-| Will the player sell? | Not evaluable: no public source lists who was brought to the floor. |
+| Will the player sell? | Usable, narrowly: P(sold \| shortlisted) beats the base-price-band sale rate in both verdict folds. The 2026 record predates this model and still says not evaluable. |
 
 Details and numbers are in [`reports/market-model-baseline.md`](../../reports/market-model-baseline.md).

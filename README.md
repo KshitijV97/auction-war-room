@@ -6,19 +6,21 @@ Most public price models train on player statistics and stop. This project treat
 
 Public site: <https://kshitijv97.github.io/auction-war-room/>
 
+**New here?** Read [How this was built](docs/learning-pathway.md), the textbook walkthrough of the maths and models, with the scores and the lessons.
+
 ## Status
 
 | Layer | State | Headline |
 |---|---|---|
 | Rules engine and 2026 replay | Built | All 77 sales replay; every team's final purse reproduced. The replay corrected a wrong published bid ladder. |
 | Stage 1 player valuation | Built | The model does not beat the baseline in every held-out season, so the interface serves the baseline. |
-| Market model | Built | Buyer prediction is narrowly usable. Price is no better than a base-price lookup. P(sold) cannot be tested yet. |
+| Market model | Built | Buyer and P(sold) on the shortlist are narrowly usable; the 2026 record predates the P(sold) model. Price is no better than a base-price lookup. |
 | One-shot 2026 backtest | Recorded | See [`reports/backtest-2026.md`](reports/backtest-2026.md). |
 | Bid-ceiling allocation engine | Not built | Next: an integer program, then simulation. |
 
 ## Documentation index
 
-Start with the diagrams for a visual tour, then follow the requirements for the detail behind each layer.
+Start with [How this was built](docs/learning-pathway.md) for the maths and the reasoning, use the diagrams for a visual tour, then follow the requirements for the detail behind each layer.
 
 ### Diagrams
 
@@ -77,7 +79,9 @@ Also useful:
 
 ### Learning pathway
 
-New to the math or machine learning here? The [learning pathway](https://kshitijv97.github.io/auction-war-room/learn.html) takes a software engineer through Python for data, statistics, honest evaluation, boosting and quantiles, discrete choice, optimization, auction theory and cricket data, with free sources for each stage and notes on where this project uses it.
+**Start here if you want the maths, not just the results.** [How this was built](docs/learning-pathway.md) is the project's textbook: the rules, the statistics, the probability, the models, the 2026 scores, and the lessons, written for a reader with no machine-learning or Python background. It is also the main page of the [learning pathway on the site](https://kshitijv97.github.io/auction-war-room/learn.html).
+
+The older course-and-book reading list is kept as the textbook's [Appendix D](docs/learning-pathway.md#appendix-d-reading-list), so you can go from an explanation of a model to a free source for learning it.
 
 ## Try it
 
@@ -108,7 +112,7 @@ uv run --extra model python -m auction valuation-report
 | `data/<year>/` | Replay inputs per auction; `data/valuation/` holds match history and the verdict; `data/backtest/` holds the 2026 record |
 | `data/raw/` | Raw downloads, kept so builds are reproducible |
 | `rules/` | Sourced rule values per year |
-| `scripts/` | Dataset builds and cross-checks |
+| `scripts/` | Dataset builds, cross-checks, and the learning-page renderer |
 | `reports/` | Committed, CI-checked reports |
 | `docs/` | Diagrams, plans and lessons learned |
 | `tests/` | Unit tests and small fixtures |
