@@ -33,11 +33,15 @@ class FoldResult:
     baseline: dict[str, float]
 
 
-def make_folds(years: tuple[int, ...]) -> list[Fold]:
+def check_years(years: tuple[int, ...]) -> None:
     if HELD_OUT_YEAR in years:
         raise HoldoutError(
             f"{HELD_OUT_YEAR} is held out for M4 and cannot be used for fitting or scoring (R3)"
         )
+
+
+def make_folds(years: tuple[int, ...]) -> list[Fold]:
+    check_years(years)
     return [
         Fold(y, tuple(t for t in years if t != y), y in DIAGNOSTIC_YEARS) for y in years
     ]

@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - run: uv python install ${{ matrix.python }}
-      - run: uv run --python ${{ matrix.python }} pytest -q
+      - run: uv run --python ${{ matrix.python }} --extra model pytest -q
 
   checks:
     name: Lint, rules, replay report, dataset
@@ -32,13 +32,19 @@ jobs:
         run: |
           uv run python -c "
           from auction.rules import load_rules
-          for year in (2026, 2027):
+          for year in (2023, 2024, 2025, 2026, 2027):
               load_rules(year)
               print(year, 'loads')
           "
       - name: Dataset cross-checks
         run: uv run python scripts/check_2026_dataset.py
+      - name: Market dataset cross-checks
+        run: uv run python scripts/check_market_datasets.py
       - name: Committed replay report is current
         run: |
           uv run python -m auction replay data/2026 --out "$RUNNER_TEMP/report.md"
           diff reports/2026-mini-auction-replay.md "$RUNNER_TEMP/report.md"
+      - name: Committed market report is current
+        run: |
+          uv run --python 3.12 --extra model python -m auction market-report --out "$RUNNER_TEMP/market.md"
+          diff reports/market-model-baseline.md "$RUNNER_TEMP/market.md"
