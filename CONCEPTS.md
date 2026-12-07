@@ -10,13 +10,7 @@ Every player available in one auction, whether sold or unsold. Distinct from a s
 
 ### Shortlist
 
-The players the auction can call: the pool published before the auction,
-smaller than the full list of registrations. Each year's feed pool (sold plus
-unsold) is reconciled player by player with the official auction list
-(`shortlist_reconciliation.csv`), so P(sold) is P(sold | shortlisted), scored
-on matched rows only (`shortlist_scope: "reconciled"`). A
-year becomes P(sold | shortlisted) only with a committed reconciliation. A pool
-player who is never called counts as unsold.
+The players published as available for one auction: smaller than the full list of registrations, and the population P(sold) is conditional on. A year's sale outcomes count as P(sold | shortlisted) only after its feed pool has been matched player by player to the dated official list; only matched players are scored, and a shortlisted player who is never called counts as unsold. A year that has not been matched gives P(sold | feed pool) instead. Similar totals between the feed and the list never establish membership.
 
 ### Cricsheet id
 
@@ -43,10 +37,6 @@ A per-competition multiplier that puts match points on an IPL scale. Estimated f
 ### FMV rate
 
 The median price paid per predicted season point by sold players with history in earlier auctions. Converts predicted season points into lakh.
-
-### Shortlist
-
-The set of players published as available for an auction. P(sold) is P(sold | shortlisted) for a year reconciled against a dated official shortlist (`shortlist_scope: "reconciled"`); otherwise it is P(sold | feed pool).
 
 ### Liquidity
 
