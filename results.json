@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-07",
-  "commit": "f20ec2c",
+  "commit": "b72082d",
   "band_model": "the base-price-band lookup",
   "band_method": "Baseline band: the 10th, 50th and 90th percentiles of past prices within the player's base-price band. Each auction's bands are fitted without that auction (see band_trained_on). The frozen 2026 test pre-dates this choice of band; see the evidence table on the project page.",
   "auctions": {
