@@ -53,6 +53,9 @@ a:hover { color: var(--leather); }
   flex-wrap: wrap;
 }
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
   font-family: var(--display);
   font-weight: 900;
   font-size: 1.5rem;
@@ -563,3 +566,15 @@ body.results main { padding: 0 1.5rem; }
   font-size: 1.2rem;
   margin: 1.6rem 0 .4rem;
 }
+
+/* Brand mark and IPL 2027 at-a-glance block */
+.wordmark img { width: 2rem; height: 2rem; border-radius: .45rem; flex: none; }
+.glance { margin: 0 0 2.5rem; padding: 1.5rem 1.5rem 1rem; background: #fff; border: 1px solid var(--rule); border-top: 6px solid var(--willow); border-radius: .5rem; }
+.glance h2 { margin-top: 0; }
+.glance .glance-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: .75rem; margin: 1rem 0 1.25rem; padding: 0; list-style: none; }
+.glance .glance-facts li { margin: 0; background: var(--board); color: var(--chalk); border-radius: .4rem; padding: .7rem .85rem; line-height: 1.2; }
+.glance-facts b { display: block; white-space: nowrap; font-size: 1.5rem !important; font-family: var(--display); font-weight: 900; font-size: 1.7rem; color: var(--willow); }
+.glance-facts span { font-size: .9rem; }
+.faq dt { font-weight: 600; margin-top: 1rem; }
+.faq dd { margin: .25rem 0 0; }
+.glance .source { font-size: .85rem; color: var(--muted); }

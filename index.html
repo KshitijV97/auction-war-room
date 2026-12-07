@@ -3,15 +3,145 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Auction War Room: modelling the IPL player auction</title>
-  <meta name="description" content="An open project that models the IPL player auction: which players sell, for how much, and what a franchise should be willing to bid.">
+  <title>IPL 2027 Mini Auction: Team Purses, Open Slots and Who Buys | Auction War Room</title>
+  <meta name="description" content="IPL 2027 Mini Auction on 16 December 2026: every team's remaining purse and open slots, the ₹130 Cr purse rules, and open models of who sells, the price band and which team buys.">
+  <meta name="keywords" content="IPL 2027 auction, IPL mini auction 2026, IPL auction purse, IPL auction 2027 team purse, IPL auction predictions, IPL auction analysis">
+  <meta name="author" content="Kshitij Vengurlekar">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://kshitijv97.github.io/auction-war-room/">
+  <meta name="theme-color" content="#1e3a2b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Auction War Room">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="IPL 2027 Mini Auction, by the numbers">
+  <meta property="og:description" content="IPL 2027 Mini Auction on 16 December 2026: every team's remaining purse and open slots, the ₹130 Cr purse rules, and open models of who sells, the price band and which team buys.">
+  <meta property="og:url" content="https://kshitijv97.github.io/auction-war-room/">
+  <meta property="og:image" content="https://kshitijv97.github.io/auction-war-room/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Auction War Room: IPL 2027 Mini Auction, by the numbers. 16 December 2026, ₹130 Cr purse, 10 teams.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IPL 2027 Mini Auction, by the numbers">
+  <meta name="twitter:description" content="IPL 2027 Mini Auction on 16 December 2026: every team's remaining purse and open slots, the ₹130 Cr purse rules, and open models of who sells, the price band and which team buys.">
+  <meta name="twitter:image" content="https://kshitijv97.github.io/auction-war-room/assets/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://kshitijv97.github.io/auction-war-room/#website",
+      "name": "Auction War Room",
+      "alternateName": "Auction War Room IPL",
+      "url": "https://kshitijv97.github.io/auction-war-room/",
+      "description": "Open data and models for the IPL player auction.",
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://kshitijv97.github.io/auction-war-room/#webpage",
+      "url": "https://kshitijv97.github.io/auction-war-room/",
+      "name": "IPL 2027 Mini Auction: Team Purses, Open Slots and Who Buys | Auction War Room",
+      "description": "IPL 2027 Mini Auction on 16 December 2026: every team's remaining purse and open slots, the ₹130 Cr purse rules, and open models of who sells, the price band and which team buys.",
+      "isPartOf": {
+        "@id": "https://kshitijv97.github.io/auction-war-room/#website"
+      },
+      "dateModified": "2026-12-07",
+      "inLanguage": "en-IN",
+      "primaryImageOfPage": "https://kshitijv97.github.io/auction-war-room/assets/og-image.png"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "auction-war-room",
+      "codeRepository": "https://github.com/KshitijV97/auction-war-room",
+      "programmingLanguage": "Python",
+      "description": "Two-stage valuation and constrained optimisation for the IPL auction.",
+      "url": "https://kshitijv97.github.io/auction-war-room/"
+    },
+    {
+      "@type": "Event",
+      "name": "IPL 2027 Mini Auction",
+      "startDate": "2026-12-16T11:00:00+05:30",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@type": "Place",
+        "name": "ITC Grand Goa",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Arossim",
+          "addressRegion": "Goa",
+          "addressCountry": "IN"
+        }
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Board of Control for Cricket in India",
+        "url": "https://www.bcci.tv/"
+      },
+      "description": "Ten IPL franchises fill 66 open squad slots, 25 of them overseas, with ₹297.95 Cr between them."
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "When is the IPL 2027 mini auction?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wednesday 16 December 2026, from 11:00 IST. Media reports place it at the ITC Grand Goa, with a franchise briefing the day before."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much purse does each IPL team have for 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every franchise has ₹130 Cr for the 2027 season, up from ₹125 Cr in 2026. Retained players are paid first, so the ten teams carry ₹297.95 Cr between them into the auction."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which team has the biggest purse left?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lucknow Super Giants, with ₹47.45 Cr for 7 slots. Kolkata Knight Riders follow with ₹41.65 Cr. Gujarat Titans have the least, ₹8.75 Cr for 3 slots."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many players can be bought?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "66 squad slots are open across the ten teams, 25 of them for overseas players. Each squad must end with 18 to 25 players and no more than 8 from overseas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this site predict auction prices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It shows a likely price band from past auctions with the same base price, estimates whether a player sells and which team is most likely to buy, and says plainly where a model has not beaten a simple baseline. It is an independent fan project, not an IPL or BCCI source."
+      }
+    }
+  ]
+}
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header class="masthead">
     <div class="masthead-inner">
-      <a class="wordmark" href="./">Auction War Room</a>
+      <a class="wordmark" href="./"><img src="favicon.svg" alt="" width="32" height="32">Auction War Room</a>
       <nav aria-label="Site">
         <a href="./" aria-current="page">The project</a>
         <a href="results.html">Results</a>
@@ -24,7 +154,7 @@
   <section class="board" aria-labelledby="board-title">
     <div class="board-inner">
       <h1 id="board-title">Ten teams. One purse each. Every bid is final.</h1>
-      <p class="lede">Auction War Room studies who sells, for roughly how much, and which team buys. A 2027 bid ceiling is the goal; it has not been built or tested yet.</p>
+      <p class="lede">The independent, open-data war room for the IPL 2027 Mini Auction. Auction War Room studies who sells, for roughly how much, and which team buys. A 2027 bid ceiling is the goal; it has not been built or tested yet.</p>
       <a class="cta" href="results.html">Explore the results: every buy by team, batters, bowlers and more</a>
       <div class="board-controls" role="group" aria-label="Choose scoreboard">
         <button type="button" data-board="2027" aria-pressed="true">2027, before the auction</button>
@@ -37,6 +167,29 @@
 
   <main id="content">
     <div class="column">
+      <section class="glance" aria-labelledby="glance-title">
+        <h2 id="glance-title">IPL 2027 Mini Auction at a glance</h2>
+        <ul class="glance-facts">
+          <li><b>16 Dec</b><span>2026, 11:00 IST</span></li>
+          <li><b>₹130 Cr</b><span>season purse per team</span></li>
+          <li><b>₹297.95 Cr</b><span>left across all ten teams</span></li>
+          <li><b>66</b><span>open slots, 25 overseas</span></li>
+        </ul>
+        <dl class="faq">
+        <dt>When is the IPL 2027 mini auction?</dt>
+        <dd>Wednesday 16 December 2026, from 11:00 IST. Media reports place it at the ITC Grand Goa, with a franchise briefing the day before.</dd>
+        <dt>How much purse does each IPL team have for 2027?</dt>
+        <dd>Every franchise has ₹130 Cr for the 2027 season, up from ₹125 Cr in 2026. Retained players are paid first, so the ten teams carry ₹297.95 Cr between them into the auction.</dd>
+        <dt>Which team has the biggest purse left?</dt>
+        <dd>Lucknow Super Giants, with ₹47.45 Cr for 7 slots. Kolkata Knight Riders follow with ₹41.65 Cr. Gujarat Titans have the least, ₹8.75 Cr for 3 slots.</dd>
+        <dt>How many players can be bought?</dt>
+        <dd>66 squad slots are open across the ten teams, 25 of them for overseas players. Each squad must end with 18 to 25 players and no more than 8 from overseas.</dd>
+        <dt>Does this site predict auction prices?</dt>
+        <dd>It shows a likely price band from past auctions with the same base price, estimates whether a player sells and which team is most likely to buy, and says plainly where a model has not beaten a simple baseline. It is an independent fan project, not an IPL or BCCI source.</dd>
+        </dl>
+        <p class="source">Purses and slots after the November 2026 retentions, from published media figures. Check the live auction for final numbers.</p>
+      </section>
+
       <h2>What the project aims to do</h2>
       <p>Every December, ten IPL franchises sit at auction tables and bid for players in an open, ascending auction. Each team has a fixed purse, a squad to fill, and a cap on overseas players. A team that overpays early can't afford its key target later. A team that saves too much ends up with an empty seat on the bench.</p>
       <p>Most public attempts to predict auction prices train a model on player statistics and stop there. Those models explain little, because a player's price depends as much on the room as on the player: how much money rivals have left, which slots they still need, and when in the auction the player comes up.</p>
