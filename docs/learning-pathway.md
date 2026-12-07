@@ -28,7 +28,7 @@ A fifth question sits underneath all of them: are the answers any good? That que
 Money is stored as a whole number of **lakh**. One crore is one hundred lakh, so
 
 $$
-₹1\text{ Cr} = 100\text{ lakh}.
+1\text{ Cr} = 100\text{ lakh}.
 $$
 
 A price of ₹25.20 Cr is 2,520 lakh. A base price of ₹30 L is 30 lakh. The project never stores money as a decimal number of crore, because repeated addition and subtraction of decimal fractions accumulates small errors, and an auction is nothing but repeated addition and subtraction. The replay has to reproduce every team's published final purse to the lakh. Integers make that check exact.
@@ -1449,7 +1449,7 @@ The 2026 test is clean of model fitting, not of human knowledge. People read the
 **Money.**
 
 $$
-₹1\text{ Cr} = 100\text{ lakh}.
+1\text{ Cr} = 100\text{ lakh}.
 $$
 
 **Reserve.**
