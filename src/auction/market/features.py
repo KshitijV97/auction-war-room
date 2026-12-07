@@ -6,6 +6,7 @@ separate dataclass, so no input row can reach a price, buyer or status.
 
 import csv
 import json
+import math
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -108,3 +109,16 @@ def load_market_year(year: int, data_dir: Path = DATA) -> MarketYear:
 def capped_usable(years: list[MarketYear]) -> bool:
     """Capped status is a feature only when every year in play has a reliable value."""
     return all(y.capped_reliable for y in years)
+
+
+def player_vector(p: PlayerRow, use_capped: bool) -> list[float]:
+    """Numeric inputs shared by the price and P(sold) models."""
+    if use_capped and p.capped is None:
+        raise ValueError(
+            f"player {p.player_id} has no capped status; the model uses it"
+        )
+    row = [math.log(p.base_price), float(p.overseas), float(p.mega)]
+    row += [float(p.role == r) for r in ROLES]
+    if use_capped:
+        row.append(float(p.capped))
+    return row
