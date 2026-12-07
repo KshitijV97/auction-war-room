@@ -37,3 +37,7 @@ The substitute valuation served when the verdict is not usable: last IPL season'
 ### Verdict
 
 The decision that the model is usable only when it beats the baseline's rank correlation in every held-out season. Otherwise the verdict is not usable and the interface serves the baseline.
+
+### Backtest record
+
+The single committed result of scoring the frozen pipeline on the 2026 auction. It is written once and never regenerated, and its existence is what lets 2026 be used for fitting while evaluation folds still refuse it.
