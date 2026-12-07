@@ -127,6 +127,8 @@ TEMPLATE = """<!DOCTYPE html>
 __BODY__
     </div>
   </main>
+  <script data-goatcounter="https://kshitijv97.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 """
