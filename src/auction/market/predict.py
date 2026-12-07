@@ -1,15 +1,36 @@
 """One call for M5: price quantiles, P(sold) and buyer probabilities."""
 
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
+from . import price as price_models
 from .buyer import BuyerModel
-from .evaluate import check_training_years
+from .evaluate import beats_baseline, check_training_years, run_folds
 from .features import DATA, PlayerRow, TeamRow, load_market_year
-from .price import PriceModel
 from .sold import SoldModel, evaluability
 
 DEFAULT_TRAIN_YEARS = (2023, 2024, 2025)
+VERDICT_DATA_YEARS = (2023, 2024, 2025)  # the years the market report's folds use
+PRICE_CANDIDATES = (price_models.HurdlePrice, price_models.PriceModel)
+
+
+@lru_cache
+def chosen_price(data_dir: Path = DATA) -> type:
+    """The first candidate that beats the baseline on pinball in both verdict folds.
+
+    Falls back to the baseline when none does, or when the verdict folds are
+    not all on disk.
+    """
+    years = tuple(y for y in VERDICT_DATA_YEARS if (data_dir / str(y)).is_dir())
+    data = {y: load_market_year(y, data_dir) for y in years}
+    for candidate in PRICE_CANDIDATES:
+        results = run_folds(
+            years, data, candidate, price_models.PriceBaseline, price_models.score
+        )
+        if beats_baseline(results, "pinball"):
+            return candidate
+    return price_models.PriceBaseline
 
 
 @dataclass(frozen=True)
@@ -32,7 +53,7 @@ def predict(
     check_training_years(train_years, record_path)
     data = {y: load_market_year(y, data_dir) for y in train_years}
     train = list(data.values())
-    price = PriceModel(train).price_quantiles(players)
+    price = chosen_price(data_dir)(train).price_quantiles(players)
     buyer = BuyerModel(train)
     if evaluability(data, train_years) == "not_evaluable":
         p_sold = [None] * len(players)
