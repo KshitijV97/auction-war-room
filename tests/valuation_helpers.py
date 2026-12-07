@@ -3,7 +3,7 @@
 from datetime import date
 
 from auction.valuation.history import MatchRow
-from auction.valuation.model import PlayerInput, PlayerMeta, SeasonData
+from auction.valuation.model import PlayerInput, PlayerMeta, Prediction, SeasonData
 
 ZERO_STATS = {
     "runs": 0,
@@ -85,3 +85,8 @@ def season(
 
 def player(cricsheet_id, role="Batter", overseas=False, base=None):
     return PlayerInput(cricsheet_id, role, overseas, base)
+
+
+def prediction(cricsheet_id, matches=0.0, rate=0.0, points=0.0, q=None):
+    q = q if q is not None else (points, points, points)
+    return Prediction(cricsheet_id, matches, rate, q, False, "Batter", False)

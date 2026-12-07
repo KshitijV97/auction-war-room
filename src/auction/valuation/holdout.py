@@ -37,3 +37,10 @@ def check_training_years(years) -> None:
         raise HoldoutError(
             f"{HELD_OUT_YEAR} is held out for M4 and cannot be used to fit or score (R6)"
         )
+
+
+def check_price_years(years) -> None:
+    if HELD_OUT_YEAR in set(years):
+        raise HoldoutError(
+            f"{HELD_OUT_YEAR} auction prices are held out and cannot fit the FMV rate (R6)"
+        )
