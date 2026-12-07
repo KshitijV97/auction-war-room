@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results so far: Auction War Room</title>
+  <meta name="description" content="Intermediate results from the Auction War Room project: which models beat their baselines, which don't, and how close the margins are.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="./">Auction War Room</a>
+      <nav aria-label="Site">
+        <a href="./">The project</a>
+        <a href="results.html" aria-current="page">Results</a>
+        <a href="learn.html">Learning pathway</a>
+        <a href="https://github.com/KshitijV97/auction-war-room">Code</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="column">
+      <h1 class="page-title">Results so far</h1>
+      <p>Every model here is scored against a plain baseline on auctions it was not trained on. A model only counts as usable if it wins in both held-out folds. The numbers below come straight from the project's reports, so a loss shows up as plainly as a win.</p>
+      <p class="meta" data-meta aria-live="polite"></p>
+      <noscript><p class="finding">These charts are drawn in the browser from <a href="results.json">results.json</a>. Turn on JavaScript to see them, or read the raw file.</p></noscript>
+
+      <h2>Verdicts</h2>
+      <div class="verdicts" data-verdicts></div>
+
+      <h2>Market models</h2>
+      <p>Each row is one held-out auction: the model trains on the other auctions and is scored on this one. Hollow rings are the baseline, filled dots the model. The 2025 mega auction is a different kind of event, so it is shown faded and never counts toward a verdict.</p>
+      <div data-market></div>
+
+      <h2>Player valuation</h2>
+      <p>The valuation model predicts season points from ball-by-ball T20 history. Verdict: <strong data-valuation-verdict></strong>.</p>
+      <div data-valuation></div>
+
+      <h2>Rules replay</h2>
+      <dl class="stats" data-replay></dl>
+
+      <div class="finding">
+        <p><strong>How much to trust the gaps.</strong> One auction has only 70 to 180 sold players, so a score can move several points on a handful of players. Treat small differences as noise. A verdict says the model beat its baseline in both folds, not by how much. These are backtests on 2023 to 2025; the one-time 2026 test is written up on <a href="./#the-2026-backtest">the project page</a>.</p>
+      </div>
+
+      <p class="footer">Generated from the repository's reports by <code>scripts/export_site_results.py</code>. Source data: iplt20.com, published media coverage and Cricsheet.</p>
+    </div>
+  </main>
+  <script src="results.js"></script>
+</body>
+</html>

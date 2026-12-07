@@ -14,6 +14,7 @@
       <a class="wordmark" href="./">Auction War Room</a>
       <nav aria-label="Site">
         <a href="./" aria-current="page">The project</a>
+        <a href="results.html">Results</a>
         <a href="learn.html">Learning pathway</a>
         <a href="https://github.com/KshitijV97/auction-war-room">Code</a>
       </nav>
@@ -86,6 +87,8 @@
       </div>
       <p>No official rulebook was reachable, so every rule value records where it came from. The real auction data also has limits: it never pushes a team close to the money it must keep back, so that rule is still untested against reality.</p>
 
+      <p><a href="results.html">See the charts behind these numbers on the Results page.</a></p>
+
       <h3>The first market model</h3>
       <p>The market model was trained and scored on the 2023, 2024 and 2025 auctions, always holding one auction out and training on the others. The 2026 auction was locked away for the backtest, and the code refused to touch it until then. Each model is scored against a plain baseline, so a fancy model has to earn its place.</p>
       <table class="rules-table rules-table--outcomes">
@@ -113,7 +116,7 @@
       <div class="finding">
         <p><strong>Review caught two quiet errors before merge.</strong> The fallback baseline never carried the no-history flag, which pulled prior-only players into its price rate, and two different players could share one Cricsheet id through the name fallback. Both changed real numbers, and both now have regression tests.</p>
       </div>
-      <h3>The 2026 backtest</h3>
+      <h3 id="the-2026-backtest">The 2026 backtest</h3>
       <p>The code was frozen with a git tag, and the backtest refuses to run unless the checkout is exactly that commit with nothing changed. It then scored the models once on the 2026 auction and wrote the result as a record that can't be rerun. Which predictor counted as the headline for each question was fixed before the run.</p>
       <table class="rules-table rules-table--outcomes">
         <thead><tr><th scope="col">Question</th><th scope="col">Result on 2026</th></tr></thead>
