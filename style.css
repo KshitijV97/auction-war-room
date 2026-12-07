@@ -489,3 +489,77 @@ body.results main { padding: 0 1.5rem; }
   .pcard, .team { transition: box-shadow .15s; }
   .pcard:hover, .team:hover { box-shadow: 0 4px 14px rgba(20, 42, 31, .12); }
 }
+
+/* Textbook page: How this was built */
+.textbook { max-width: 74ch; }
+.textbook p, .textbook li { max-width: 74ch; }
+.textbook h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 2.45rem;
+  line-height: 1.05;
+  margin: 3.5rem 0 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+  color: var(--board);
+}
+.textbook h2#contents { border-top: 0; margin-top: 1.5rem; padding-top: 0; }
+.textbook h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.55rem;
+  line-height: 1.15;
+  margin: 2.4rem 0 .6rem;
+}
+.textbook blockquote {
+  margin: 1.25rem 0;
+  padding: .85rem 1rem;
+  border-left: 4px solid var(--willow);
+  background: #fbfaf5;
+}
+.textbook blockquote p { margin: 0 0 .5rem; }
+.textbook blockquote p:last-child { margin-bottom: 0; }
+.textbook table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .92rem;
+  margin: 1rem 0 1.25rem;
+}
+.textbook th, .textbook td {
+  text-align: left;
+  padding: .45rem .55rem .45rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.textbook th { font-weight: 600; background: #eef1ea; }
+.textbook code {
+  font-size: .86em;
+  background: #e9ede5;
+  padding: .05rem .25rem;
+  overflow-wrap: anywhere;
+}
+.textbook hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+.textbook details {
+  border: 1px solid var(--rule);
+  background: #fff;
+  padding: .8rem 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.textbook summary {
+  cursor: pointer;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--board);
+}
+.textbook mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+@media (max-width: 40rem) {
+  .textbook table { display: block; overflow-x: auto; }
+}
+.textbook h4 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin: 1.6rem 0 .4rem;
+}

@@ -15,7 +15,7 @@
       <nav aria-label="Site">
         <a href="./" aria-current="page">The project</a>
         <a href="results.html">Results</a>
-        <a href="learn.html">Learning pathway</a>
+        <a href="learn.html">How it was built</a>
         <a href="https://github.com/KshitijV97/auction-war-room">Code</a>
       </nav>
     </div>
@@ -47,6 +47,11 @@
         <li>What is the player actually worth to a team, in expected impact next season?</li>
         <li>Given a team's remaining purse and gaps, what is the highest bid it should make?</li>
       </ul>
+
+      <div class="results-teaser">
+        <p><strong>Want the maths, not just the results?</strong> The textbook walks through every rule, model, score and mistake, assuming no machine-learning or Python background.</p>
+        <a href="learn.html">Read How this was built</a>
+      </div>
 
       <h2>How it works</h2>
       <p>The work is split into two stages that can be built and checked separately, sitting on top of a rules engine that everything else depends on.</p>
@@ -99,8 +104,8 @@
         <thead><tr><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
         <tbody>
           <tr><td>Which team buys?</td><td>Usable, narrowly. It beats picking uniformly among teams that could legally buy, and ranks the real buyer in its top three about 36% of the time in 2023 against 24% for the baseline.</td></tr>
-          <tr><td>What price band?</td><td>Not better than a simple lookup by base price. It does worse in 2023 and ties in 2024.</td></tr>
-          <tr><td>Will the player sell?</td><td>Cannot be tested yet. No public source lists which players were actually brought to the floor, only who sold and the whole registered pool.</td></tr>
+          <tr><td>What price band?</td><td>Not better than a simple lookup by base price. It loses 2023 and only narrowly wins 2024, so it fails the rule that a model must win both test auctions.</td></tr>
+          <tr><td>Will the player sell?</td><td>Usable, narrowly. A player in the published shortlist sells or does not; the model beats a base-price lookup in both test auctions. The 2026 record predates this version, so its P(sold) row stays not evaluable.</td></tr>
         </tbody>
       </table>
       <div class="finding">
@@ -113,8 +118,8 @@
         <thead><tr><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
         <tbody>
           <tr><td>Does it beat a simple baseline?</td><td>Not yet. It scores above the baseline in the 2023 and 2025 seasons but below it in 2024, so the model is not declared usable and the interface returns the baseline's numbers.</td></tr>
-          <tr><td>What is a point worth?</td><td>About ₹1.1 lakh per predicted season point: the median of price over points for sold players in the 2023 and 2024 mini auctions. The 2025 mega auction is a diagnostic only.</td></tr>
-          <tr><td>How many players link to ball-by-ball history?</td><td>66%, 59%, 56% and 42% of the 2023 to 2026 pools. Unmatched players take the role-and-price prior and are flagged.</td></tr>
+          <tr><td>What is a point worth?</td><td>About ₹1.2 lakh per predicted season point in the flat-rate baseline, the median of price over points for sold players in the 2023 and 2024 mini auctions. The served value is now a power curve scaled by the auction's liquidity. The 2025 mega auction is a diagnostic only.</td></tr>
+          <tr><td>How many players link to ball-by-ball history?</td><td>70%, 68%, 63% and 46% of the 2023 to 2026 pools. Unmatched players take the role-and-price prior and are flagged.</td></tr>
         </tbody>
       </table>
       <div class="finding">
@@ -128,11 +133,11 @@
           <tr><td>Which team buys?</td><td>The model beat uniform guessing across 77 sales. It ranked the real buyer in its top three 45% of the time, against 29% for the baseline.</td></tr>
           <tr><td>What price band?</td><td>The model lost to the lookup by base price, as it had in 2023. Its pinball loss was 0.242 against 0.213.</td></tr>
           <tr><td>How many season points?</td><td>Both did reasonably well at ranking 219 players. The model ranked them slightly better than the baseline, with a rank correlation of 0.58 against 0.55.</td></tr>
-          <tr><td>Will the player sell?</td><td>Still not testable, for the same reason as before.</td></tr>
+          <tr><td>Will the player sell?</td><td>The frozen record predates the shortlist model, so it has no P(sold) score. The current model is usable on the 2023 to 2025 auctions; it cannot change the record.</td></tr>
         </tbody>
       </table>
       <div class="finding">
-        <p><strong>The price loss had one cause.</strong> About 60% of sold players go at exactly their base price. The price model draws a straight line through base price, so for many cheaper players it predicts a price above base when most of them sell at base. A two-part model was then built to fix this. It first estimates the chance a player sells at base, then the price above base. It was scored once on the 2023 and 2024 auctions, under a pass condition set beforehand, and came close but didn't pass. The market's price output now uses the base-price lookup, and the code switches to a model only if it beats that lookup in both test seasons.</p>
+        <p><strong>The price loss had one cause.</strong> About 60% of sold players go at exactly their base price. The price model draws a straight line through base price, so for many cheaper players it predicts a price above base when most of them sell at base. A two-part model was then built to fix this. It first estimates the chance a player sells at base, then the price above base. It was scored once on the 2023 and 2024 auctions, under a pass condition set beforehand, and came close but didn't pass. It was later removed from the code. The market's price output uses the base-price lookup, and the code switches to a model only if it beats that lookup in both test seasons.</p>
       </div>
       <p>The samples are small, so differences of a few hundredths can be noise. People also read the 2026 auction data while building the replay, so the test was clean of model fitting but not of human eyes.</p>
       <p>Next up is the bid ceiling for the 2027 Mini Auction.</p>

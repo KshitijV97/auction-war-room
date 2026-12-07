@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-07",
-  "commit": "46e946e",
+  "commit": "78652d4",
   "band_model": "the base-price-band lookup",
   "auctions": {
     "2023": {
@@ -5374,11 +5374,6 @@
       "reason": "not usable beyond its baseline. The model does not beat the baseline on pinball in both the 2023 and 2024 folds."
     },
     {
-      "name": "Price quantiles, hurdle model",
-      "status": "baseline",
-      "reason": "not usable beyond its baseline. The model does not beat the baseline on pinball in both the 2023 and 2024 folds."
-    },
-    {
       "name": "Price quantiles used by M5",
       "status": "note",
       "reason": "the base-price-band baseline."
@@ -5390,8 +5385,8 @@
     },
     {
       "name": "P(sold)",
-      "status": "unknown",
-      "reason": "not evaluable. 0 of 3 years have a floor list and at least two are needed. The registered pool is not used as a stand-in."
+      "status": "usable",
+      "reason": "usable by M5. The model beats its baseline on log_loss in both the 2023 and 2024 folds."
     }
   ],
   "market_models": [
@@ -5430,46 +5425,6 @@
           "baseline": 0.192,
           "coverage": {
             "model": 0.973,
-            "baseline": 0.945
-          }
-        }
-      ]
-    },
-    {
-      "key": "price_hurdle",
-      "title": "Price band, hurdle variant",
-      "metric": "pinball",
-      "folds": [
-        {
-          "year": 2023,
-          "diagnostic": false,
-          "rows": 80,
-          "model": 0.172,
-          "baseline": 0.169,
-          "coverage": {
-            "model": 0.875,
-            "baseline": 0.912
-          }
-        },
-        {
-          "year": 2024,
-          "diagnostic": false,
-          "rows": 72,
-          "model": 0.272,
-          "baseline": 0.272,
-          "coverage": {
-            "model": 0.736,
-            "baseline": 0.764
-          }
-        },
-        {
-          "year": 2025,
-          "diagnostic": true,
-          "rows": 182,
-          "model": 0.195,
-          "baseline": 0.192,
-          "coverage": {
-            "model": 0.951,
             "baseline": 0.945
           }
         }

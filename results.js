@@ -382,7 +382,6 @@ function table(headers, body) {
 function renderMarket(root, models) {
   const info = {
     price: "Pinball loss on the 10th, 50th and 90th percentile price (lower is better)",
-    price_hurdle: "Pinball loss, two-part model (lower is better)",
     buyer: "Log loss over teams that could buy (lower is better; 2.303 is guessing)",
   };
   models.forEach((m) => {
