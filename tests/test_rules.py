@@ -89,3 +89,16 @@ def test_shipped_ladder_reaches_prices_across_five_crore():
     rs = load_rules(2026)
     assert reachable(200, 2520, rs) and reachable(30, 1420, rs)
     assert not reachable(200, 2525, rs)
+
+
+def test_a_missing_rules_directory_is_named(tmp_path):
+    missing = tmp_path / "no_rules"
+    with pytest.raises(RuleError, match="rules directory not found"):
+        load_rules(2027, rules_dir=missing)
+
+
+def test_rules_load_from_an_override_directory(tmp_path):
+    (tmp_path / "2027.json").write_text(
+        (Path(__file__).resolve().parents[1] / "rules" / "2027.json").read_text()
+    )
+    assert load_rules(2027, rules_dir=tmp_path).year == 2027
