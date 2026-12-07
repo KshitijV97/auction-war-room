@@ -1,0 +1,18 @@
+{
+  "year": 2025,
+  "auction_type": "mega",
+  "floor_available": false,
+  "capped_reliable": false,
+  "row_order_is_lot_order": false,
+  "sources": [
+    "sales (sold): iplt20.com /api/bff/auction/2025/sold (official); seq is feed order, not lot order",
+    "sales (unsold): iplt20.com /api/bff/auction/2025/unsold (official); the whole registered pool not sold, not only players brought to the floor; seq is synthetic (1000+)",
+    "teams: iplt20.com /api/bff/auction/2025/teams (official). starting_purse = purseRemaining + the team's auction spend; retained_count = totalPlayers - players bought; retained_overseas = overseas - overseas bought; published_final_purse = purseRemaining"
+  ],
+  "gaps": [
+    "No floor list: the Wikipedia pages list sold players only and the feed's unsold list is the whole registered pool.",
+    "No true lot order available.",
+    "Feed capped status disagrees with the Wikipedia table for some players in both directions, so it is not a reliable auction-date value (see findings.md).",
+    "A feed row with basePrice 0 (2023 Shivam Singh) takes the year's lowest base-price slab."
+  ]
+}
