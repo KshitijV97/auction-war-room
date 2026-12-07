@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
+from ..backtest.record import ScoringPermission
 from .holdout import auction_dates, check_target_year
 from .scoring import load_scoring
 
@@ -152,9 +153,10 @@ def season_targets(
     year: int,
     links: dict[str, str | None],
     sold_ids: set[str],
+    permission: ScoringPermission | None = None,
 ) -> Targets:
     """Realised IPL points for the KTD16 squad: appearances plus benched buys."""
-    check_target_year(year)
+    check_target_year(year, permission)
     points: dict[str, int] = defaultdict(int)
     for row in rows:
         if row.competition == IPL and row.season == str(year):

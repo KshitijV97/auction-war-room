@@ -11,6 +11,7 @@ from sklearn.linear_model import LinearRegression
 
 from auction.market.price import band
 
+from ..backtest.record import ScoringPermission
 from .history import (
     DATA,
     IPL,
@@ -373,11 +374,12 @@ def build_season(
     links: dict[str, str | None],
     sold_ids: set[str],
     data_dir: Path = DATA,
+    permission: ScoringPermission | None = None,
 ) -> SeasonData:
     """Build one target season: cut history, realised targets, scored metadata."""
     cutoff = auction_date(year)
     hist = history(rows, year)
-    targets = season_targets(rows, year, links, sold_ids)
+    targets = season_targets(rows, year, links, sold_ids, permission)
     appearances: Counter[str] = Counter()
     for row in rows:
         if row.competition == IPL and row.season == str(year):

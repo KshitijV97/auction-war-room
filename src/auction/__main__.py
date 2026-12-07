@@ -46,7 +46,23 @@ def main(argv=None) -> int:
         default=Path("data/valuation/verdict.json"),
         help="verdict path (default: data/valuation/verdict.json)",
     )
+    sub.add_parser(
+        "backtest",
+        help="score the frozen pipeline on the 2026 auction, once (needs the model extra)",
+    )
     args = parser.parse_args(argv)
+
+    if args.command == "backtest":
+        from .backtest.run import PreflightError, run
+
+        try:
+            report_path, record_path = run()
+        except PreflightError as exc:
+            print(f"backtest refused: {exc}", file=sys.stderr)
+            return 1
+        print(report_path)
+        print(record_path)
+        return 0
 
     if args.command == "valuation-report":
         from .valuation.report import write

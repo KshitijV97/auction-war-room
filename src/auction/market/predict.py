@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .buyer import BuyerModel
-from .evaluate import check_years
+from .evaluate import check_training_years
 from .features import DATA, PlayerRow, TeamRow, load_market_year
 from .price import PriceModel
 from .sold import SoldModel, evaluability
@@ -26,9 +26,10 @@ def predict(
     teams: tuple[TeamRow, ...],
     train_years: tuple[int, ...] = DEFAULT_TRAIN_YEARS,
     data_dir: Path = DATA,
+    record_path: Path | None = None,
 ) -> list[Prediction]:
-    """Fit from the committed datasets and predict. Refuses 2026 as a training year (R3)."""
-    check_years(train_years)
+    """Fit from the committed datasets and predict. Refuses 2026 as a training year until it is recorded (R3)."""
+    check_training_years(train_years, record_path)
     data = {y: load_market_year(y, data_dir) for y in train_years}
     train = list(data.values())
     price = PriceModel(train).price_quantiles(players)
