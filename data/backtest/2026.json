@@ -1,0 +1,430 @@
+{
+  "frozen_commit": "f2497c42d54357abdf21c60e5c436906865284fa",
+  "frozen_tag": "m4-freeze",
+  "headline": {
+    "buyer": "model",
+    "fmv": "baseline",
+    "price": "model",
+    "season_points": "baseline"
+  },
+  "inputs": {
+    "data/2023/findings.md": "9813d0ebf3efb5d1db3cbf01707d729fc040f245e9f0ce30b96c903f762178cc",
+    "data/2023/meta.json": "9a6bee4872005839760c9c04d5c8523cf6f7327934e3becdd0c99bddb7caf7d9",
+    "data/2023/sales.csv": "00c2e23bd31cd4952f3602b1dcd8faeb801813bd8d3a6912f1647bc2faf4c34c",
+    "data/2023/team_aliases.csv": "16827b273a0e40d8a96eacd5f444245681346a8726974e07706e7318e1037e02",
+    "data/2023/teams.csv": "f79808357061150d80556ea4104a7a7aec1e04d4f6b8db10ce14dedd8991ea51",
+    "data/2024/findings.md": "f0fe81a7330a7583c5c0c6791ab18a1e5e2179cc6cdeca9da0bf8a491b08be89",
+    "data/2024/meta.json": "1ce3e076576942df47ff3a178f02bc77e9e7208fdf478afb98d6bd994ba43a1b",
+    "data/2024/sales.csv": "a8fc07fc62a6259f086ead36700f2953ceee374f909e06867c440c10128b5c47",
+    "data/2024/team_aliases.csv": "16827b273a0e40d8a96eacd5f444245681346a8726974e07706e7318e1037e02",
+    "data/2024/teams.csv": "a8e097775681f90a6e632c43c7cad7214f79441047efc6334bd7339ee307ef32",
+    "data/2025/findings.md": "fa8833be34491527a6474e17795478301e814ddd60a6124fc4e91dcccd600478",
+    "data/2025/meta.json": "824cb5922c27165abce5675274f93bdef9c49346a1137c3abaa4381ec958387d",
+    "data/2025/sales.csv": "cee28381afd0d3fd0d454df721eb3d1b0fc665ec8926de1d6b61a86d7d3445d3",
+    "data/2025/team_aliases.csv": "16827b273a0e40d8a96eacd5f444245681346a8726974e07706e7318e1037e02",
+    "data/2025/teams.csv": "ff0ceae5094f59478f0e484e778dd9ad51c445062fde45605fc520450f19330c",
+    "data/2026/findings.md": "45eeaf1cfdcce98233969745e28da3cbc34d5668ed8b9886064f238d70812743",
+    "data/2026/meta.json": "ce93505671083d00a61cf59778e267953a4ba989f228e648c0ec4e3e7308f5fc",
+    "data/2026/sales.csv": "97c3c5aefad5ff7c5749b5cb15804f13c31a171598e1fccb63f9bb3b7629bf20",
+    "data/2026/team_aliases.csv": "56046223697b0c0850f3bfd5ad07b2b905ed78b1c18019c199cba88f6cacfa37",
+    "data/2026/teams.csv": "5784bcc31256f43fa2cabdbafe455e4bf156c22069a04ff4ba648adc1ad25f11",
+    "data/valuation/auction_dates.json": "d81850a3829f9bc4acb27148184c1fc75518c4652820909b1ac8d3f69a240752",
+    "data/valuation/id_overrides.csv": "5915575b85732a14f7dff3398c1dca1edd2ef2420e388ee92fd725f7ec27ae91",
+    "data/valuation/people.csv": "098f9c7eb957157fde079c2887d7373e2539e4aa03d8f053a7b964886a3f9cd1",
+    "data/valuation/player_matches.csv.gz": "b5c9626391b192a2187dd4360448db8b2aaeda36e3f62ec94c48b4e6cb3c5aa9",
+    "data/valuation/verdict.json": "13f44e1e3bc62ba28722183ce21bc4a575a71b6721adcabfc5739cf5d22fefe4",
+    "rules/2023.json": "5d41dc75e1746ccaba468e30ef0706ed44824d2b0002126daeab4abb8d684fde",
+    "rules/2024.json": "5026f2dd0af01739873aa237ec75bee564b228b3fa3499c69b3b8973bc45505d",
+    "rules/2025.json": "9fb935d72e005f3c4aa483c2c5d4eb57c6da43589b18648acfdeb387ca0d9bfc",
+    "rules/2026.json": "c6473e5246731477a7162e28d5d1e3bee7ef1ae86217edcdeac547110a6e9017",
+    "rules/fantasy_points.json": "865436ddef1899c6fe23fe008fd5bc2b998838aedcb7a271a22bdf59f5bf8892"
+  },
+  "metrics": {
+    "buyer": {
+      "baseline": {
+        "log_loss": 2.3026,
+        "top3_hit": 0.2857
+      },
+      "model": {
+        "log_loss": 2.2366,
+        "top3_hit": 0.4545
+      },
+      "rows": 77
+    },
+    "fmv_delta": {
+      "missing_valuation": [],
+      "no_history": {
+        "inside_interval": 0.8378,
+        "median_abs_delta": 49.0395,
+        "median_delta": -49.0395,
+        "most_overpaid": [
+          {
+            "delta": 2047.8693,
+            "fmv": 472.1307,
+            "inside": false,
+            "name": "Cameron Green",
+            "player_id": "148",
+            "price": 2520.0
+          },
+          {
+            "delta": 1400.7143,
+            "fmv": 19.2857,
+            "inside": false,
+            "name": "Prashant Veer",
+            "player_id": "111",
+            "price": 1420.0
+          },
+          {
+            "delta": 1287.3624,
+            "fmv": 132.6376,
+            "inside": false,
+            "name": "Kartik Sharma",
+            "player_id": "109",
+            "price": 1420.0
+          },
+          {
+            "delta": 820.7143,
+            "fmv": 19.2857,
+            "inside": false,
+            "name": "Auqib Dar",
+            "player_id": "58016",
+            "price": 840.0
+          },
+          {
+            "delta": 272.1957,
+            "fmv": 27.8043,
+            "inside": false,
+            "name": "Tejasvi Singh",
+            "player_id": "58019",
+            "price": 300.0
+          },
+          {
+            "delta": 122.1957,
+            "fmv": 27.8043,
+            "inside": false,
+            "name": "Salil Arora",
+            "player_id": "3",
+            "price": 150.0
+          },
+          {
+            "delta": 87.3624,
+            "fmv": 132.6376,
+            "inside": true,
+            "name": "Akshat Raghuwanshi",
+            "player_id": "263",
+            "price": 220.0
+          },
+          {
+            "delta": 85.0243,
+            "fmv": 114.9757,
+            "inside": true,
+            "name": "Wanindu Hasaranga",
+            "player_id": "253",
+            "price": 200.0
+          },
+          {
+            "delta": 67.1957,
+            "fmv": 27.8043,
+            "inside": true,
+            "name": "Ravi Singh",
+            "player_id": "80",
+            "price": 95.0
+          },
+          {
+            "delta": 20.7143,
+            "fmv": 19.2857,
+            "inside": true,
+            "name": "Aman Khan",
+            "player_id": "100",
+            "price": 40.0
+          }
+        ],
+        "most_underpaid": [
+          {
+            "delta": -272.1307,
+            "fmv": 472.1307,
+            "inside": true,
+            "name": "Finn Allen",
+            "player_id": "142",
+            "price": 200.0
+          },
+          {
+            "delta": -102.6376,
+            "fmv": 132.6376,
+            "inside": true,
+            "name": "Danish Malewar",
+            "player_id": "129",
+            "price": 30.0
+          },
+          {
+            "delta": -102.6376,
+            "fmv": 132.6376,
+            "inside": true,
+            "name": "Sarthak Ranjan",
+            "player_id": "160",
+            "price": 30.0
+          },
+          {
+            "delta": -102.6376,
+            "fmv": 132.6376,
+            "inside": true,
+            "name": "Vihaan Malhotra",
+            "player_id": "209",
+            "price": 30.0
+          },
+          {
+            "delta": -102.6376,
+            "fmv": 132.6376,
+            "inside": true,
+            "name": "Sahil Parakh",
+            "player_id": "42",
+            "price": 30.0
+          },
+          {
+            "delta": -102.6376,
+            "fmv": 132.6376,
+            "inside": true,
+            "name": "Aman Rao Perala",
+            "player_id": "58022",
+            "price": 30.0
+          },
+          {
+            "delta": -49.0395,
+            "fmv": 79.0395,
+            "inside": true,
+            "name": "Krains Fuletra",
+            "player_id": "10",
+            "price": 30.0
+          },
+          {
+            "delta": -49.0395,
+            "fmv": 79.0395,
+            "inside": true,
+            "name": "Praful Hinge",
+            "player_id": "12",
+            "price": 30.0
+          },
+          {
+            "delta": -49.0395,
+            "fmv": 79.0395,
+            "inside": true,
+            "name": "Amit Kumar",
+            "player_id": "15",
+            "price": 30.0
+          },
+          {
+            "delta": -49.0395,
+            "fmv": 79.0395,
+            "inside": true,
+            "name": "Shivang Kumar",
+            "player_id": "16",
+            "price": 30.0
+          }
+        ],
+        "rows": 37
+      },
+      "with_history": {
+        "inside_interval": 0.825,
+        "median_abs_delta": 92.214,
+        "median_delta": 23.2244,
+        "most_overpaid": [
+          {
+            "delta": 1428.9757,
+            "fmv": 371.0243,
+            "inside": false,
+            "name": "Matheesha Pathirana",
+            "player_id": "154",
+            "price": 1800.0
+          },
+          {
+            "delta": 1056.2614,
+            "fmv": 243.7386,
+            "inside": false,
+            "name": "Liam Livingstone",
+            "player_id": "17",
+            "price": 1300.0
+          },
+          {
+            "delta": 817.0882,
+            "fmv": 102.9118,
+            "inside": false,
+            "name": "Mustafizur Rahman",
+            "player_id": "150",
+            "price": 920.0
+          },
+          {
+            "delta": 516.3891,
+            "fmv": 3.6109,
+            "inside": false,
+            "name": "Rahul Chahar",
+            "player_id": "85",
+            "price": 520.0
+          },
+          {
+            "delta": 480.8374,
+            "fmv": 219.1626,
+            "inside": true,
+            "name": "Jason Holder",
+            "player_id": "228",
+            "price": 700.0
+          },
+          {
+            "delta": 453.5532,
+            "fmv": 246.4468,
+            "inside": true,
+            "name": "Venkatesh Iyer",
+            "player_id": "207",
+            "price": 700.0
+          },
+          {
+            "delta": 453.1976,
+            "fmv": 66.8024,
+            "inside": false,
+            "name": "Mangesh Yadav",
+            "player_id": "221",
+            "price": 520.0
+          },
+          {
+            "delta": 441.9575,
+            "fmv": 278.0425,
+            "inside": true,
+            "name": "Ravi Bishnoi",
+            "player_id": "57",
+            "price": 720.0
+          },
+          {
+            "delta": 386.9666,
+            "fmv": 473.0334,
+            "inside": true,
+            "name": "Josh Inglis",
+            "player_id": "254",
+            "price": 860.0
+          },
+          {
+            "delta": 242.0628,
+            "fmv": 197.9372,
+            "inside": true,
+            "name": "Ben Dwarshuis",
+            "player_id": "180",
+            "price": 440.0
+          }
+        ],
+        "most_underpaid": [
+          {
+            "delta": -144.0614,
+            "fmv": 219.0614,
+            "inside": true,
+            "name": "Jordan Cox",
+            "player_id": "199",
+            "price": 75.0
+          },
+          {
+            "delta": -139.7143,
+            "fmv": 169.7143,
+            "inside": true,
+            "name": "Vignesh Puthur",
+            "player_id": "75",
+            "price": 30.0
+          },
+          {
+            "delta": -126.5866,
+            "fmv": 226.5866,
+            "inside": true,
+            "name": "Quinton De Kock",
+            "player_id": "121",
+            "price": 100.0
+          },
+          {
+            "delta": -96.7719,
+            "fmv": 246.7719,
+            "inside": true,
+            "name": "Tim Seifert",
+            "player_id": "164",
+            "price": 150.0
+          },
+          {
+            "delta": -82.8576,
+            "fmv": 157.8576,
+            "inside": true,
+            "name": "Prithvi Shaw",
+            "player_id": "49",
+            "price": 75.0
+          },
+          {
+            "delta": -74.5437,
+            "fmv": 174.5437,
+            "inside": true,
+            "name": "Naman Tiwari",
+            "player_id": "272",
+            "price": 100.0
+          },
+          {
+            "delta": -69.2537,
+            "fmv": 144.2537,
+            "inside": true,
+            "name": "Luke Wood",
+            "player_id": "247",
+            "price": 75.0
+          },
+          {
+            "delta": -66.307,
+            "fmv": 266.307,
+            "inside": true,
+            "name": "Rachin Ravindra",
+            "player_id": "161",
+            "price": 200.0
+          },
+          {
+            "delta": -57.117,
+            "fmv": 87.117,
+            "inside": true,
+            "name": "Atharva Ankolekar",
+            "player_id": "114",
+            "price": 30.0
+          },
+          {
+            "delta": -55.3133,
+            "fmv": 130.3133,
+            "inside": true,
+            "name": "Kuldeep Sen",
+            "player_id": "76",
+            "price": 75.0
+          }
+        ],
+        "rows": 40
+      }
+    },
+    "p_sold": {
+      "reason": "no training year has a floor list",
+      "status": "not_evaluable",
+      "training_evaluability": "not_evaluable"
+    },
+    "price": {
+      "baseline": {
+        "above_90": 0.0779,
+        "below_10": 0.0,
+        "coverage_80": 0.9221,
+        "pinball": 0.2133
+      },
+      "model": {
+        "above_90": 0.0649,
+        "below_10": 0.0,
+        "coverage_80": 0.9351,
+        "pinball": 0.2421
+      },
+      "rows": 77
+    },
+    "season_points": {
+      "baseline": {
+        "coverage_80": 0.8219,
+        "spearman": 0.5455
+      },
+      "model": {
+        "coverage_80": 0.7854,
+        "spearman": 0.5827
+      },
+      "players": 219
+    }
+  },
+  "run_at": "2026-12-07T06:21:47Z"
+}
