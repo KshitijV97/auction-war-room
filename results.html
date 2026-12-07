@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Results: Auction War Room</title>
-  <meta name="description" content="Explore every IPL auction buy from 2023 to 2026 by team, batters, bowlers, all-rounders, Indian and overseas players, each against the model's price band.">
+  <meta name="description" content="Explore IPL auction buys from 2023 to 2026 against the served base-price lookup band, with model scores shown separately.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="results">
@@ -24,7 +24,7 @@
   <section class="hero" aria-labelledby="results-title">
     <div class="hero-inner">
       <h1 id="results-title">Who bought whom, and for how much.</h1>
-      <p>Every player sold at the 2023 to 2026 IPL auctions, set against the price the model expected.</p>
+      <p>Every player sold at the 2023 to 2026 IPL auctions, set against the served baseline price band.</p>
     </div>
   </section>
 
@@ -45,7 +45,7 @@
           <select data-sort>
             <option value="price">Highest price</option>
             <option value="premium">Biggest jump over base price</option>
-            <option value="miss">Furthest above the model band</option>
+            <option value="miss">Furthest above the baseline band</option>
             <option value="name">Name</option>
           </select>
         </label>
@@ -55,8 +55,8 @@
       <div data-view aria-live="polite"></div>
 
       <section id="models" class="models">
-        <h2>How well do the models call these prices?</h2>
-        <p class="lead-in">Each model is scored against a plain baseline on an auction it did not train on. It only counts as usable if it wins in both held-out folds.</p>
+        <h2>How well do the models perform?</h2>
+        <p class="lead-in">The player cards above show the served base-price lookup, which beat the linear price model under the project's two-fold rule. A shaded band covers past prices between the 10th and 90th percentiles for a player's base-price group; it is conditional on selling and is not a bid recommendation. The model scores below are separate comparisons on held-out auctions.</p>
         <div class="verdicts" data-verdicts></div>
 
         <h3>Market models</h3>
@@ -71,7 +71,7 @@
         <dl class="stats" data-replay></dl>
 
         <div class="finding">
-          <p><strong>How much to trust the gaps.</strong> One auction has only 70 to 180 sold players, so a score can move several points on a handful of players. A verdict says the model beat its baseline in both folds, not by how much. The one-time 2026 test is written up on <a href="./#the-2026-backtest">the project page</a>.</p>
+          <p><strong>How much to trust the gaps.</strong> One auction has only 70 to 180 sold players, so a handful of players can move a score. The 2026 record tested an earlier pipeline: its price headline was the linear model, and it did not score the later shortlist sale model. Read the frozen results on <a href="./#the-2026-backtest">the project page</a>.</p>
         </div>
       </section>
 

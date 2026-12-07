@@ -88,7 +88,7 @@ function multiple(p) {
   return p.price === p.base ? "at base price" : `${(p.price / p.base).toFixed(1)}× base price`;
 }
 
-// A local-scale track: shaded model band (10th to 90th percentile), median tick, actual price dot.
+// A local-scale track: shaded served baseline band, median tick, actual price dot.
 function bandTrack(p) {
   const [lo, mid, hi] = p.band;
   const from = Math.min(lo, p.price), to = Math.max(hi, p.price);
@@ -96,7 +96,7 @@ function bandTrack(p) {
   const x = (v) => ((v - from + pad) / (to - from + 2 * pad)) * 100;
   const [kind, word] = bandStatus(p);
   const track = el("div", { class: "track", role: "img",
-    "aria-label": `Model band ${cr(lo)} to ${cr(hi)}, median ${cr(mid)}. Actual ${cr(p.price)}. ${word}.` });
+    "aria-label": `Baseline band ${cr(lo)} to ${cr(hi)}, median ${cr(mid)}. Actual ${cr(p.price)}. ${word}.` });
   const band = el("span", { class: "track-band" });
   band.style.left = `${x(lo)}%`;
   band.style.width = `${Math.max(1, x(hi) - x(lo))}%`;
@@ -138,7 +138,7 @@ function playerCard(p, showYear) {
 
   const foot = el("div", { class: "pcard-foot" });
   foot.append(statusPill(p),
-    el("span", { class: "range" }, `Model band ${cr(p.band[0])} to ${cr(p.band[2])}`));
+    el("span", { class: "range" }, `Baseline band ${cr(p.band[0])} to ${cr(p.band[2])}`));
 
   card.append(top, bandTrack(p), foot);
   return card;
@@ -229,16 +229,16 @@ function renderStats(list) {
     stat("Total spent", cr(total)),
     stat("Average price", cr(total / list.length)),
     stat("Sold at base price", pct(atBase)),
-    stat("Inside the model band", pct(inBand), "target is 80%"),
+    stat("Inside the baseline band", pct(inBand), "80% is the nominal target"),
     stat("Biggest buy", cr(top.price), `${top.name}, ${top.team}`),
   );
 }
 
 function bandNote() {
   const note = el("details", { class: "bandnote" });
-  note.append(el("summary", {}, "How to read the model band"));
+  note.append(el("summary", {}, "How to read the baseline band"));
   note.append(el("p", {},
-    `The band is the range the model expects a player to sell for, from the 10th to the 90th percentile, using ${DATA.band_model}. It is built only from the other auctions, never the one shown. The shaded strip is the band, the tick is the median, and the dot is the real price: green inside the band, orange above it, hollow below it.`));
+    `The served band comes from ${DATA.band_model}. It spans the 10th to the 90th percentile of past sold-price ratios for a player's base-price group. Each year shown is fitted without that year's sales. The shaded strip is the band, the tick is its median, and the dot is the real price: green inside, orange above, hollow below. This is a historical price comparison conditional on sale, not a player valuation or a bid ceiling.`));
   return note;
 }
 

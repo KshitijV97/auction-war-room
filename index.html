@@ -24,7 +24,7 @@
   <section class="board" aria-labelledby="board-title">
     <div class="board-inner">
       <h1 id="board-title">Ten teams. One purse each. Every bid is final.</h1>
-      <p class="lede">Auction War Room models the IPL player auction: who gets sold, for how much, and how high a franchise should go before it walks away. The 2027 Mini Auction on 16 December 2026 is the live test.</p>
+      <p class="lede">Auction War Room studies who sells, for roughly how much, and which team buys. A 2027 bid ceiling is the goal; it has not been built or tested yet.</p>
       <a class="cta" href="results.html">Explore the results: every buy by team, batters, bowlers and more</a>
       <div class="board-controls" role="group" aria-label="Choose scoreboard">
         <button type="button" data-board="2027" aria-pressed="true">2027, before the auction</button>
@@ -66,7 +66,7 @@
           <strong>Model the market.</strong> Separate models estimate whether a player sells, which price band the bidding reaches, and which team is most likely to win, using each team's purse and squad gaps.
         </li>
         <li class="done">
-          <strong>Test once on an auction the models never saw.</strong> The frozen market and valuation models are scored a single time on the 2026 auction, and the result is committed as it came out. After that, 2026 can train later models but can never be used to judge one.
+          <strong>Record one frozen test.</strong> An earlier pipeline was scored once on the 2026 auction, and its result is preserved. Later changes use earlier auction folds for evaluation. The current full pipeline has no independent 2026 test.
         </li>
         <li>
           <strong>Choose the bid ceiling.</strong> An integer program picks the best squad a team can still afford under every rule. Simulated auctions then test how that ceiling holds up as rivals spend.
@@ -86,10 +86,10 @@
       </table>
 
       <h2>Where it stands</h2>
-      <p>Four pieces are built and tested: the rules engine with its replay, a first market model, a first player valuation model, and a one-time backtest of both on the 2026 auction. Replaying all 77 sales from the 2026 Mini Auction reproduces every team's published final purse to the lakh, and every squad ends at 25 players.</p>
+      <p>The rules replay, first market and valuation models, and one-time backtest are built. Replaying all 77 sales from the 2026 Mini Auction reproduces every team's published final purse to the lakh, and every squad ends at 25 players. The dataset lacks true lot order, so order-dependent checks are estimates.</p>
       <div class="finding">
         <p><strong>The replay caught a wrong rule on its first run.</strong> The published bid ladder said steps rise to ₹25 L above ₹5 Cr. Under that ladder, nine real 2026 prices were impossible, including Cameron Green's ₹25.20 Cr.</p>
-        <p>All 77 prices fit a ladder that stays at ₹20 L from ₹2 Cr upward, so the rules were corrected to match. This is the kind of quiet error that would otherwise have skewed every bid ceiling built on top.</p>
+        <p>All 77 prices fit a ladder that stays at ₹20 L from ₹2 Cr upward. The project uses that inferred ladder and marks it as an assumption because an official rulebook was not found.</p>
       </div>
       <p>No official rulebook was reachable, so every rule value records where it came from. The real auction data also has limits: it never pushes a team close to the money it must keep back, so that rule is still untested against reality.</p>
 
@@ -105,7 +105,7 @@
         <tbody>
           <tr><td>Which team buys?</td><td>Usable, narrowly. It beats picking uniformly among teams that could legally buy, and ranks the real buyer in its top three about 36% of the time in 2023 against 24% for the baseline.</td></tr>
           <tr><td>What price band?</td><td>Not better than a simple lookup by base price. It loses 2023 and only narrowly wins 2024, so it fails the rule that a model must win both test auctions.</td></tr>
-          <tr><td>Will the player sell?</td><td>Usable, narrowly. A player in the published shortlist sells or does not; the model beats a base-price lookup in both test auctions. The 2026 record predates this version, so its P(sold) row stays not evaluable.</td></tr>
+          <tr><td>Will the player sell?</td><td>The model narrowly beats a base-price lookup in both verdict folds, conditional on the feed pool being the shortlist. That membership still needs player-by-player verification. The frozen 2026 run did not score this later model.</td></tr>
         </tbody>
       </table>
       <div class="finding">
@@ -126,7 +126,7 @@
         <p><strong>Review caught two quiet errors before merge.</strong> The fallback baseline never carried the no-history flag, which pulled prior-only players into its price rate, and two different players could share one Cricsheet id through the name fallback. Both changed real numbers, and both now have regression tests.</p>
       </div>
       <h3 id="the-2026-backtest">The 2026 backtest</h3>
-      <p>The code was frozen with a git tag, and the backtest refuses to run unless the checkout is exactly that commit with nothing changed. It then scored the models once on the 2026 auction and wrote the result as a record that can't be rerun. Which predictor counted as the headline for each question was fixed before the run.</p>
+      <p>The code was frozen with a git tag, and the backtest refuses to run unless the checkout is exactly that commit with nothing changed. It scored the earlier pipeline once on the 2026 auction. The price model was its headline, while today's price output uses the baseline. The later shortlist model and FMV curve were not part of that frozen test.</p>
       <table class="rules-table rules-table--outcomes">
         <thead><tr><th scope="col">Question</th><th scope="col">Result on 2026</th></tr></thead>
         <tbody>
@@ -140,7 +140,10 @@
         <p><strong>The price loss had one cause.</strong> About 60% of sold players go at exactly their base price. The price model draws a straight line through base price, so for many cheaper players it predicts a price above base when most of them sell at base. A two-part model was then built to fix this. It first estimates the chance a player sells at base, then the price above base. It was scored once on the 2023 and 2024 auctions, under a pass condition set beforehand, and came close but didn't pass. It was later removed from the code. The market's price output uses the base-price lookup, and the code switches to a model only if it beats that lookup in both test seasons.</p>
       </div>
       <p>The samples are small, so differences of a few hundredths can be noise. People also read the 2026 auction data while building the replay, so the test was clean of model fitting but not of human eyes.</p>
-      <p>Next up is the bid ceiling for the 2027 Mini Auction.</p>
+      <div class="finding">
+        <p><strong>Before a bid ceiling:</strong> the project must confirm who was actually shortlisted, pin which auction years each served component learns from, and label players valued from a no-history prior. The 2026 pool links only 46% of players to ball-by-ball history.</p>
+        <p>Think of the market band as a shelf of past prices for similar base-price tags, and the valuation as a rough scouting estimate. Neither tells a team what it should bid until the remaining purse, squad needs and uncertainty are combined. <a href="learn.html">The learning guide</a> explains the pieces with worked examples.</p>
+      </div>
 
       <p class="footer">Built in the open. Figures come from iplt20.com and published media coverage; no figure here is an official IPL statement. Last updated 7 December 2026.</p>
     </div>
