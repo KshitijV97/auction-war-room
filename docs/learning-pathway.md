@@ -75,6 +75,15 @@ The 2026 backtest was run once on a frozen commit. It is not re-run. Some number
 
 **Read the dates as model versions, not just auction years.** The frozen 2026 run scored the price *model* and had no sale-probability score. Later code serves the price *baseline*, estimates P(sold | shortlisted) on player-by-player reconciled pools, and uses a new FMV curve. Think of the backtest as a photograph of the earlier pipeline: changing the pipeline does not update the photograph. The current components have 2023 and 2024 fold evidence, but the complete current pipeline and the future bid ceiling have no independent 2026 test. The pre-M5 remediation gate in `docs/plans/2026-12-07-pre-m5-remediation-plan.md` lists the checks still required.
 
+| Component | Frozen 2026 test (`m4-freeze`, scored once) | Current verdict (2023 and 2024 folds) | Served for 2027 |
+|---|---|---|---|
+| Price band | Model 0.242 pinball against baseline 0.213: the model lost | The model does not beat the baseline in both folds | Baseline band (percentiles within the base-price band), the comparator in the 2026 test, not its headline |
+| Winning team | Model 2.237 log loss against uniform 2.303: the model won | The model beats uniform in both folds (2.285 against 2.303) | Buyer model, as a pre-auction prior |
+| P(sold \| shortlisted) | Not scored: the model did not exist yet | The model beats the band sale rate in both folds (0.468 against 0.487, 0.475 against 0.490) | Sale model |
+| Season points | Baseline 0.545 Spearman (headline) against model 0.583 | The model does not beat the baseline in every season | Baseline |
+| FMV | Flat-rate baseline only | The power-liquidity curve beats the flat rate in both folds (1.055 against 1.181, 1.387 against 1.390) | Power-liquidity curve, added after the test |
+| Bid ceilings (M5) | Not built | Not built | Not built; no test |
+
 ---
 
 ## Contents

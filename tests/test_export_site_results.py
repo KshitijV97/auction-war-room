@@ -48,7 +48,10 @@ def test_export_lists_every_sold_player():
 def test_every_sold_player_has_an_ordered_price_band():
     data = export.build()
     assert data["band_model"]
-    for auction in data["auctions"].values():
+    assert data["band_method"].startswith(("Baseline band", "Model band"))
+    for year, auction in data["auctions"].items():
+        assert auction["band_trained_on"]
+        assert int(year) not in auction["band_trained_on"]
         for p in auction["players"]:
             q10, q50, q90 = p["band"]
             assert p["base"] <= q10 <= q50 <= q90
