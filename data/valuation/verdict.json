@@ -1,41 +1,41 @@
 {
   "diagnostic_2025": {
-    "baseline": 1.714,
-    "model": 1.07
+    "baseline": 1.681,
+    "model": 1.142
   },
   "fmv_rate": {
-    "baseline": 1.102,
-    "model": 0.588
+    "baseline": 1.192,
+    "model": 0.669
   },
   "folds": [
     {
       "baseline_matches_mae": 4.158,
-      "baseline_spearman": 0.454,
-      "matches_mae": 3.595,
-      "model_spearman": 0.502,
-      "per_match_spearman": 0.366,
+      "baseline_spearman": 0.455,
+      "matches_mae": 3.585,
+      "model_spearman": 0.509,
+      "per_match_spearman": 0.371,
       "players": 228,
       "prior_share": 0.092,
       "year": 2023
     },
     {
-      "baseline_matches_mae": 4.145,
-      "baseline_spearman": 0.505,
-      "matches_mae": 3.57,
-      "model_spearman": 0.492,
+      "baseline_matches_mae": 4.126,
+      "baseline_spearman": 0.507,
+      "matches_mae": 3.586,
+      "model_spearman": 0.498,
       "per_match_spearman": 0.177,
-      "players": 220,
-      "prior_share": 0.05,
+      "players": 223,
+      "prior_share": 0.049,
       "year": 2024
     },
     {
-      "baseline_matches_mae": 3.602,
-      "baseline_spearman": 0.61,
-      "matches_mae": 3.59,
-      "model_spearman": 0.652,
-      "per_match_spearman": 0.376,
-      "players": 226,
-      "prior_share": 0.119,
+      "baseline_matches_mae": 3.586,
+      "baseline_spearman": 0.613,
+      "matches_mae": 3.573,
+      "model_spearman": 0.655,
+      "per_match_spearman": 0.385,
+      "players": 227,
+      "prior_share": 0.123,
       "year": 2025
     }
   ],

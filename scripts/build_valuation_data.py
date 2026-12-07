@@ -25,6 +25,7 @@ OUT = ROOT / "data" / "valuation"
 HISTORY_START = date(2020, 1, 1)
 MAX_COMPRESSED_MB = 25
 DOWNLOAD_DATE = "2026-12-06"
+NAMES_DOWNLOAD_DATE = "2026-12-07"
 
 # R1 competition codes and their download names (R21 cuts leagues by removing codes here).
 COMPETITIONS = (
@@ -55,6 +56,7 @@ COMPETITION_NAMES = {
 }
 URL = "https://cricsheet.org/downloads/{code}_male_json.zip"
 PEOPLE_URL = "https://cricsheet.org/register/people.csv"
+NAMES_URL = "https://cricsheet.org/register/names.csv"
 ATTRIBUTION = (
     "Cricsheet (https://cricsheet.org/), licensed under ODC-By 1.0 "
     "(https://opendatacommons.org/licenses/odbl/)."
@@ -341,6 +343,39 @@ def people_subset(table: Path, people: Path, out: Path) -> int:
     return len(rows)
 
 
+def names_subset(people: Path, names: Path, out: Path) -> int:
+    """Keep the alternate names of people in the committed people subset."""
+    with open(people, newline="", encoding="utf-8") as f:
+        ids = {r["identifier"] for r in csv.DictReader(f)}
+    with open(names, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        fieldnames = reader.fieldnames
+        rows = [r for r in reader if r["identifier"] in ids]
+    with open(out, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    return len(rows)
+
+
+def add_names(raw: Path = RAW, out: Path = OUT) -> int:
+    """Write the names subset and record its source in sources.json."""
+    kept = names_subset(out / "people.csv", raw / "names.csv", out / "names.csv")
+    path = out / "sources.json"
+    sources = json.loads(path.read_text(encoding="utf-8"))
+    sources["names"] = {
+        "url": NAMES_URL,
+        "sha256": sha256(raw / "names.csv"),
+        "downloaded": NAMES_DOWNLOAD_DATE,
+        "rows": kept,
+    }
+    path.write_text(
+        json.dumps(sources, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    print(f"names subset: {kept} rows")
+    return kept
+
+
 def build(raw: Path = RAW, out: Path = OUT) -> dict[str, int]:
     rows_by_code: dict[str, list[PlayerMatch]] = {}
     matches_by_code: dict[str, int] = {}
@@ -409,6 +444,7 @@ def build(raw: Path = RAW, out: Path = OUT) -> dict[str, int]:
         json.dumps(sources, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     print(f"people subset: {kept} rows")
+    add_names(raw, out)
     return {"rows": len(rows), "bytes": size}
 
 
@@ -416,8 +452,16 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--raw", type=Path, default=RAW)
     parser.add_argument("--out", type=Path, default=OUT)
+    parser.add_argument(
+        "--names-only",
+        action="store_true",
+        help="refresh only the alternate-names subset from raw/names.csv",
+    )
     args = parser.parse_args(argv)
-    build(args.raw, args.out)
+    if args.names_only:
+        add_names(args.raw, args.out)
+    else:
+        build(args.raw, args.out)
     return 0
 
 
