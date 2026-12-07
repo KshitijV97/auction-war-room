@@ -4,9 +4,9 @@ The target is log(price / base price) (KTD3); predictions convert back to lakh.
 """
 
 import numpy as np
-from sklearn.linear_model import QuantileRegressor
+from sklearn.linear_model import LogisticRegression, QuantileRegressor
 
-from .features import MarketYear, PlayerRow, capped_usable, player_vector
+from .features import ROLES, MarketYear, PlayerRow, capped_usable, player_vector
 
 TAUS = (0.1, 0.5, 0.9)
 MIN_ROWS = 30
@@ -74,6 +74,62 @@ class PriceBaseline:
 
     def log_ratios(self, players: list[PlayerRow]) -> np.ndarray:
         return _finish(np.array([self.by_band[band(p.base_price)] for p in players]))
+
+    def price_quantiles(self, players: list[PlayerRow]) -> np.ndarray:
+        base = np.array([p.base_price for p in players])[:, None]
+        return base * np.exp(self.log_ratios(players))
+
+
+def _hurdle_vector(p: PlayerRow) -> list[float]:
+    """Band indicators in place of log base price, so no straight line in base."""
+    b = band(p.base_price)
+    row = [float(b == k) for k in range(1, len(BAND_EDGES) + 1)]
+    row += [float(p.overseas), float(p.mega)]
+    return row + [float(p.role == r) for r in ROLES]
+
+
+class HurdlePrice:
+    """Two parts: the chance a player sells at base, then the multiple above it.
+
+    Most sold players go at exactly base price, so the target has a point mass
+    at zero. Quantile ``t`` is zero when P(at base) >= t; otherwise it is the
+    ``(t - p) / (1 - p)`` quantile of the above-base ratios in the player's band.
+    """
+
+    def __init__(self, train: list[MarketYear]):
+        players, y = _training_rows(train)
+        at_base = y <= 0.0
+        self.share = float(at_base.mean())
+        self.fit = None
+        if 0 < at_base.sum() < len(at_base):
+            x = np.array([_hurdle_vector(p) for p in players])
+            self.fit = LogisticRegression(max_iter=1000).fit(x, at_base)
+        bands = np.array([band(p.base_price) for p in players])
+        above = y[~at_base]
+        self.above = {
+            b: (
+                y[~at_base & (bands == b)]
+                if (~at_base & (bands == b)).sum() >= MIN_BAND_ROWS
+                else above
+            )
+            for b in range(len(BAND_EDGES) + 1)
+        }
+
+    def p_at_base(self, players: list[PlayerRow]) -> np.ndarray:
+        if self.fit is None:
+            return np.full(len(players), self.share)
+        x = np.array([_hurdle_vector(p) for p in players])
+        return self.fit.predict_proba(x)[:, list(self.fit.classes_).index(True)]
+
+    def log_ratios(self, players: list[PlayerRow]) -> np.ndarray:
+        p0 = self.p_at_base(players)
+        out = np.zeros((len(players), len(TAUS)))
+        for i, player in enumerate(players):
+            above = self.above[band(player.base_price)]
+            for j, tau in enumerate(TAUS):
+                if p0[i] < tau and len(above):
+                    out[i, j] = np.quantile(above, (tau - p0[i]) / (1 - p0[i]))
+        return _finish(out)
 
     def price_quantiles(self, players: list[PlayerRow]) -> np.ndarray:
         base = np.array([p.base_price for p in players])[:, None]

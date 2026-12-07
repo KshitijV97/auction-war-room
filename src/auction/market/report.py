@@ -53,6 +53,12 @@ def render_report(data: dict[int, MarketYear] | None = None) -> str:
     price_two = run_folds(
         WITHOUT_2025, data, price.PriceModel, price.PriceBaseline, price.score
     )
+    hurdle_all = run_folds(
+        YEARS, data, price.HurdlePrice, price.PriceBaseline, price.score
+    )
+    hurdle_two = run_folds(
+        WITHOUT_2025, data, price.HurdlePrice, price.PriceBaseline, price.score
+    )
     buyer_all = run_folds(
         YEARS, data, buyer.BuyerModel, buyer.UniformBuyer, buyer.score
     )
@@ -79,6 +85,14 @@ def render_report(data: dict[int, MarketYear] | None = None) -> str:
         )
     lines += ["", "## Verdicts", ""]
     lines.append(_verdict("Price quantiles", price_all, "pinball"))
+    lines.append(_verdict("Price quantiles, hurdle model", hurdle_all, "pinball"))
+    if beats_baseline(hurdle_all, "pinball"):
+        chosen = "the hurdle model"
+    elif beats_baseline(price_all, "pinball"):
+        chosen = "the linear quantile model"
+    else:
+        chosen = "the base-price-band baseline"
+    lines.append(f"- **Price quantiles used by M5**: {chosen}.")
     lines.append(_verdict("Buyer", buyer_all, "log_loss"))
     if status == "not_evaluable":
         floor_years = sum(data[y].floor_available for y in YEARS)
@@ -107,6 +121,13 @@ def render_report(data: dict[int, MarketYear] | None = None) -> str:
         "Scored on sold players. Target is log(price / base price); pinball loss is averaged over the 0.1, 0.5 and 0.9 quantiles in those units. coverage_80 is the share of sold players whose log ratio falls inside the 0.1 to 0.9 band (target 0.8). Baseline: empirical quantiles within base-price bands.",
         price_all,
         price_two,
+        ["pinball", "coverage_80"],
+    )
+    lines += _section(
+        "Price quantiles, hurdle model",
+        "Same target, folds and baseline as above. The model has two parts: a logistic fit of the chance a player sells at exactly base price, from base-price band, overseas, mega and role; then the above-base ratios within the player's band. Quantile t is base price when that chance is at least t, otherwise the (t - p) / (1 - p) quantile of the above-base ratios.",
+        hurdle_all,
+        hurdle_two,
         ["pinball", "coverage_80"],
     )
     lines += _section(

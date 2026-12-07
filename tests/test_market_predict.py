@@ -62,3 +62,32 @@ def test_p_sold_only_for_confirmed_floor_players_when_floor_lists_exist(tmp_path
     )
     assert 0 < out[0].p_sold < 1
     assert out[1].p_sold is None and out[2].p_sold is None
+
+
+def test_price_follows_the_verdict(monkeypatch, tmp_path):
+    from auction.market import predict as module
+    from auction.market import price
+
+    calls = []
+
+    def fake_beats(results, metric):
+        calls.append(metric)
+        return False
+
+    monkeypatch.setattr(module, "beats_baseline", fake_beats)
+    module.chosen_price.cache_clear()
+    try:
+        assert module.chosen_price() is price.PriceBaseline
+        assert calls == ["pinball", "pinball"]
+        monkeypatch.setattr(module, "beats_baseline", lambda r, m: True)
+        module.chosen_price.cache_clear()
+        assert module.chosen_price() is price.HurdlePrice
+    finally:
+        module.chosen_price.cache_clear()
+
+
+def test_missing_verdict_years_fall_back_to_the_baseline(tmp_path):
+    from auction.market import predict as module
+    from auction.market import price
+
+    assert module.chosen_price(tmp_path) is price.PriceBaseline
