@@ -50,6 +50,8 @@ every part has been tested against earlier auctions.
 
 ## Next
 
+Before M5 implementation, work through the [pre-M5 remediation gate](docs/plans/2026-12-07-pre-m5-remediation-plan.md). Its P0 checks cover the sale-probability population, the 2027 serving recipe, installed-package rules, and claims about the frozen backtest.
+
 - **M5:** ILP ceilings under the section 4 constraints, using season points
   for value, the market quantiles and P(sold) for cost, and the buyer model for
   competition. Decide whether ceilings are for one franchise or all ten.

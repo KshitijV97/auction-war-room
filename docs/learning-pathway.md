@@ -73,6 +73,8 @@ The project commits its data and its reports. The numbers quoted here come from 
 
 The 2026 backtest was run once on a frozen commit. It is not re-run. Some numbers in the repository were produced after that record, by fixes that could not change it. Where that matters, the text says so.
 
+**Read the dates as model versions, not just auction years.** The frozen 2026 run scored the price *model* and had no sale-probability score. Later code serves the price *baseline*, estimates P(sold) on an assumed shortlist, and uses a new FMV curve. Think of the backtest as a photograph of the earlier pipeline: changing the pipeline does not update the photograph. The current components have 2023 and 2024 fold evidence, but the complete current pipeline and the future bid ceiling have no independent 2026 test. The pre-M5 remediation gate in `docs/plans/2026-12-07-pre-m5-remediation-plan.md` lists the checks still required.
+
 ---
 
 ## Contents
@@ -109,7 +111,7 @@ The project therefore separates the problem into layers:
 
 The separation matters because the layers fail in different ways. A valuation model can be wrong about a player and still be useful for ranking. A market model can be right about the average price and useless for a particular player. A rules engine cannot be "roughly right": a purchase is legal or it is not.
 
-The 2026 auction is the project's test case. It has 77 sold players, 292 unsold rows, ten teams, a ₹125 Cr purse, and a published final purse for every team. The replay runs all 369 rows through the rules and checks the final state. That is a rare thing in sports modelling: a deterministic ground truth.
+The 2026 auction is the project's replay case. It has 77 sold players, 292 unsold rows, ten teams, a ₹125 Cr purse, and a published final purse for every team. The replay runs all 369 rows through the rules and checks the final state. The reconciled purse totals are firm checks. The order-sensitive margins are estimates because the true lot order is not in the dataset.
 
 > **What this changed.** The project stopped trying to predict price from player statistics alone. Price became a market output, with its own model, its own baseline, and its own evaluation. The player's value became a separate quantity, measured in expected season points.
 
@@ -822,7 +824,7 @@ Because a sold price is at or above the base price, $y \ge 0$. A player who sell
 
 The log does two things. First, it makes the target scale-free. A move from ₹2 Cr to ₹4 Cr is the same ratio as a move from ₹10 Cr to ₹20 Cr, even though the absolute difference is four times larger. An auction with a bigger purse should not require a completely different model. Second, it turns multiplicative noise into additive noise: if the market's error is "he went for about 1.5 times what we expected", the log error is a constant offset.
 
-But the most important feature of the target is not the log. It is the spike at zero. In the 2023 to 2025 auctions, a large share of sold players went at exactly their base price. The 2026 backtest put the figure at about 60%. That means the distribution of $y$ has a **point mass** at 0: not a smooth bump around 0, but a pile of observations exactly at 0, plus a long right tail for the players who attracted competition.
+But the most important feature of the target is not the log. It is the spike at zero. In the 2023 to 2025 auctions, a large share of sold players went at exactly their base price. In the committed 2026 sales file, 50 of 77 sold players (about 65%) went at base price. That means the distribution of $y$ has a **point mass** at 0: not a smooth bump around 0, but a pile of observations exactly at 0, plus a long right tail for the players who attracted competition.
 
 A point mass is awkward for many models. A straight line through the data will predict a positive ratio for many players who actually sell at base, because the line has to compromise between the zero pile and the positive tail. A model that assumes a smooth bell-shaped error will also struggle: the truth is not a bell around a positive mean; it is a spike plus a tail.
 
@@ -908,6 +910,8 @@ The price baseline is almost embarrassingly simple. It sorts sold players into f
 | 3 | above ₹150 L |
 
 Within each band, it computes the empirical 10th, 50th, and 90th percentiles of $y = \ln(\text{price}/\text{base})$. If a band has fewer than 5 sold rows, it uses the overall quantiles instead. To predict, it looks up the player's band and multiplies the base price by $e^{q}$.
+
+Think of the band as a shelf of comparable *asking prices*, not a scout's verdict on the player. The lookup says how past bidding spread around a listed base price. It does not know the player's fitness, role scarcity, or the purse left at the moment his name is called. On the Results page these are the **served baseline bands**, even though the page also shows the linear model's evaluation scores.
 
 > **Worked example.** Suppose the ₹76–150 L band has enough rows, and its empirical quantiles of $y$ are 0.0, 0.2, and 0.9. A player with a base price of 100 lakh gets price quantiles $100e^0 = 100$, $100e^{0.2} = 122.1$, and $100e^{0.9} = 245.9$ lakh. A player in the top band might have quantiles 0.1, 0.5, and 1.2, so a base of 200 lakh gives 221, 330, and 664 lakh.
 
@@ -1001,13 +1005,15 @@ The sale model answers a question that sounds simple and has two versions: **giv
 
 The first version asked a narrower question: given that a player is brought to the floor, what is the probability that he sells? That version could not be evaluated. No year has a list of the players actually brought to the floor. The official unsold file lists the whole registered pool minus the sold players, not the subset that came up for bidding. Using the registered pool as a stand-in would answer a different, easier question.
 
-The current version changes the conditioning event to the **shortlist**. Every player in the auction pool is treated as shortlisted, which matches the published shortlist sizes closely: 402 against about 405 in 2023, 332 against 333 in 2024, and 575 against about 577 in 2025. A shortlisted player who is never brought up counts as unsold. The target is therefore
+The current version changes the conditioning event to the **shortlist**. Every player in the auction pool is treated as shortlisted, which matches published shortlist sizes approximately: 402 against about 405 in 2023, 332 against 333 in 2024, and 575 against about 577 in 2025. The 2026 pool has 369 rows, but its metadata says the shortlist count was not independently checked. Similar totals do not prove the same people are in both lists. The target is therefore *intended* to be
 
 $$
 P(\text{sold} \mid \text{shortlisted}).
 $$
 
-That is the question a bidder planning for auction day needs: will this player be buyable, or will the room never offer him? It is not the same as "would he sell if brought up?" A player who would have sold but was never called is counted as unsold here. The distinction is recorded in the code: a year with a floor list conditions on the floor; a year without one conditions on the shortlist; the two kinds of year are never mixed in one fit.
+That is the question a bidder planning for auction day needs: will this player be buyable, or will the room never offer him? It is not the same as "would he sell if brought up?" A player who would have sold but was never called is counted as unsold here. The distinction is recorded in the code: a year with a floor list conditions on the floor; a year without one conditions on the assumed shortlist; the two kinds of year are never mixed in one fit.
+
+> **A bag-of-tickets analogy.** Imagine 100 names in a published draw, 20 of which are called, and 10 of those sell. The chance of selling *after being called* is 10/20 = 50%; the chance of selling *from the shortlist* is 10/100 = 10%. If the data bag quietly includes 20 people who were never in the draw, the measured shortlist rate becomes 10/120 = 8.3%. A model can beat a baseline on that mislabeled bag and still answer the wrong question. The pre-M5 gate asks for a player-by-player reconciliation, not just matching list sizes.
 
 The model is a logistic regression on the pool rows. The features are the same market-visible facts used elsewhere: log base price, overseas, mega, role, and capped status when reliable. The fit is by maximum likelihood.
 
@@ -1039,9 +1045,9 @@ Without the 2025 mega auction:
 
 The model beats the baseline on log loss in both verdict folds, so it is **usable** and served. The gain is modest but consistent: about 0.01 to 0.02 in log loss, and a similar small improvement in Brier. The larger effect is on the 2025 diagnostic, which is not part of the verdict.
 
-> **What this bought.** A P(sold) output for every shortlisted player, with a verdict behind it. The market model can now tell a team how likely a player is to be buyable, not just how much he might cost if he is.
+> **What this bought.** A P(sold) output for players in a pool marked as a shortlist, with a verdict on those historical rows. Once pool membership is verified, the number can help a team plan whether to wait for a player rather than only how much he might cost if he sells.
 
-> **What this cost.** The shortlist assumption is doing real work. If the pool contains players who were never shortlisted, the label is noisy. The question is also coarser than the floor version: a shortlisted player who never comes up is treated as unsold, which is the planning-relevant definition but not a statement about his market. The report records the assumption (`pool_is_shortlist`) rather than hiding it.
+> **What this cost.** The shortlist assumption is doing real work. If the pool contains players who were never shortlisted, the label is noisy and the reported probability is conditional on the wrong population. The question is also coarser than the floor version: a shortlisted player who never comes up is treated as unsold, which is planning-relevant but not a statement about his market. The report records the assumption (`pool_is_shortlist`), and the pre-M5 plan requires it to be checked.
 
 > **The earlier "not evaluable" verdict is still in the 2026 record.** The record was frozen before this model existed. It says P(sold) was not evaluable, and that remains true of the frozen pipeline. The current market model is a post-record improvement judged on the 2023 to 2025 folds; it cannot change the record.
 
