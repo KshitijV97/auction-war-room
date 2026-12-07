@@ -68,7 +68,9 @@ def slug(name: str) -> str:
 def names() -> list[str]:
     seen = {}
     for year in YEARS:
-        with (ROOT / "data" / str(year) / "sales.csv").open(encoding="utf-8", newline="") as fh:
+        with (ROOT / "data" / str(year) / "sales.csv").open(
+            encoding="utf-8", newline=""
+        ) as fh:
             for row in csv.DictReader(fh):
                 if row["status"] == "SOLD":
                     seen[row["player_name"]] = None
@@ -95,11 +97,19 @@ def lookup(names: list[str]) -> dict[str, str]:
         for i in range(0, len(pending), 50):
             chunk = pending[i : i + 50]
             data = api(
-                WIKI, action="query", titles="|".join(titles[n] for n in chunk), redirects=1,
-                prop="pageimages|description", piprop="name",
+                WIKI,
+                action="query",
+                titles="|".join(titles[n] for n in chunk),
+                redirects=1,
+                prop="pageimages|description",
+                piprop="name",
             ).get("query", {})
             # Map each asked-for title to the page it finally resolved to.
-            hop = {t["from"]: t["to"] for key in ("normalized", "redirects") for t in data.get(key, [])}
+            hop = {
+                t["from"]: t["to"]
+                for key in ("normalized", "redirects")
+                for t in data.get(key, [])
+            }
             by_title = {pg["title"]: pg for pg in data.get("pages", {}).values()}
             for n in chunk:
                 title = titles[n]
@@ -123,8 +133,12 @@ def commons_info(files: list[str]) -> dict[str, dict]:
     for i in range(0, len(files), 40):
         chunk = files[i : i + 40]
         data = api(
-            COMMONS, action="query", titles="|".join(f"File:{f}" for f in chunk),
-            prop="imageinfo", iiprop="url|extmetadata|mime", iiurlwidth=240,
+            COMMONS,
+            action="query",
+            titles="|".join(f"File:{f}" for f in chunk),
+            prop="imageinfo",
+            iiprop="url|extmetadata|mime",
+            iiurlwidth=240,
         )
         for page in data.get("query", {}).get("pages", {}).values():
             info = (page.get("imageinfo") or [None])[0]
@@ -134,7 +148,9 @@ def commons_info(files: list[str]) -> dict[str, dict]:
             licence = meta.get("LicenseShortName", {}).get("value", "")
             if not OK_LICENCE.match(licence):
                 continue
-            artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")).strip()
+            artist = re.sub(
+                r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")
+            ).strip()
             half = len(artist) // 2
             if artist and len(artist) % 2 == 0 and artist[:half] == artist[half:]:
                 artist = artist[:half]  # some credit fields repeat their text
@@ -168,7 +184,11 @@ def main(argv: list[str] | None = None) -> int:
         else {"photos": {}, "missed": []}
     )
 
-    todo = [n for n in names() if n not in manifest["photos"] and n not in manifest["missed"]]
+    todo = [
+        n
+        for n in names()
+        if n not in manifest["photos"] and n not in manifest["missed"]
+    ]
     print(f"{len(todo)} players to look up", file=sys.stderr)
     wanted = lookup(todo)
     manifest["missed"] += [n for n in todo if n not in wanted]
@@ -184,7 +204,7 @@ def main(argv: list[str] | None = None) -> int:
         time.sleep(DOWNLOAD_PAUSE)
         try:
             target.write_bytes(get(found["thumb"]))
-        except Exception as exc:  # leave it for the next run
+        except OSError as exc:  # network or HTTP error: leave it for the next run
             print(f"  could not download {name}: {exc}", file=sys.stderr)
             continue
         manifest["photos"][name] = {
@@ -196,7 +216,10 @@ def main(argv: list[str] | None = None) -> int:
         save()
 
     save()
-    print(f"{len(manifest['photos'])} photos, {len(manifest['missed'])} without", file=sys.stderr)
+    print(
+        f"{len(manifest['photos'])} photos, {len(manifest['missed'])} without",
+        file=sys.stderr,
+    )
     return 0
 
 
