@@ -11,6 +11,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from auction.market.population import carry_reconciliation
+
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw" / "2026"
 OUT = ROOT / "data" / "2026"
@@ -171,7 +173,8 @@ def main():
     meta = {
         "year": 2026,
         "row_order_is_lot_order": False,
-        "pool_is_shortlist": True,
+        "pool_is_shortlist": False,
+        "shortlist_scope": "unknown",
         "sources": [
             "sales (sold): iplt20.com /api/bff/auction/2026/sold (official); seq = serial number from Wikipedia 'List of 2026 Indian Premier League personnel changes' sold tables (auction-list order, not true lot order: accelerated rounds and re-entries are not captured)",
             "sales (unsold): iplt20.com /api/bff/auction/2026/unsold (official); lists all 292 registered players not sold, not only those brought to the floor; seq is synthetic (1000+)",
@@ -181,10 +184,15 @@ def main():
         "gaps": [
             "No true lot order available; order-dependent results are estimates.",
             "Unsold file has 292 players, not the 79 the plan expected; the extra are registered players never sold.",
-            "The pool (sold plus the unsold feed, 369 players) is read as the auction shortlist, as for 2023 to 2025; its size was not cross-checked against a published count.",
+            "The pool (sold plus the unsold feed, 369 players) has not been reconciled with a published shortlist, and its size was not cross-checked against a published count. shortlist_scope is unknown, so P(sold) is P(sold | feed pool), not P(sold | shortlisted).",
         ],
     }
-    (OUT / "meta.json").write_text(
+    meta_path = OUT / "meta.json"
+    previous = (
+        json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+    )
+    meta = carry_reconciliation(meta, previous)  # see build_shortlist_reconciliation.py
+    meta_path.write_text(
         json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     print(

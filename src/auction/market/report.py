@@ -1,6 +1,6 @@
 """Render the market model evaluation as Markdown (reproducible: fixed rounding, fixed solvers)."""
 
-from . import buyer, price, sold
+from . import buyer, population, price, sold
 from .evaluate import FoldResult, beats_baseline, run_folds
 from .features import MarketYear, load_market_year
 
@@ -68,14 +68,14 @@ def render_report(data: dict[int, MarketYear] | None = None) -> str:
         "",
         "## Data",
         "",
-        "| Year | Type | Sold rows | Pool rows | Floor list | Pool is shortlist | Capped status reliable |",
+        "| Year | Type | Sold rows | Pool rows | Floor list | P(sold) population | Capped status reliable |",
         "|---|---|---|---|---|---|---|",
     ]
     for y in YEARS:
         d = data[y]
         lines.append(
             f"| {y} | {'mega' if d.mega else 'mini'} | {len(d.sold())} | {len(d.examples)} | "
-            f"{'yes' if d.floor_available else 'no'} | {'yes' if d.shortlist else 'no'} | "
+            f"{'yes' if d.floor_available else 'no'} | {population.label(d.p_sold_scope, table=True)} | "
             f"{'yes' if d.capped_reliable else 'no'} |"
         )
     lines += ["", "## Verdicts", ""]
@@ -89,7 +89,7 @@ def render_report(data: dict[int, MarketYear] | None = None) -> str:
     if status == "not_evaluable":
         scoped = sum(data[y].p_sold_scope is not None for y in YEARS)
         lines.append(
-            f"- **P(sold)**: not evaluable. {scoped} of {len(YEARS)} years have a floor list or a shortlist pool and at least two are needed."
+            f"- **P(sold)**: not evaluable. {scoped} of {len(YEARS)} years have a P(sold) population and at least two are needed."
         )
         sold_all = sold_two = None
     else:
@@ -101,7 +101,11 @@ def render_report(data: dict[int, MarketYear] | None = None) -> str:
             sold_two = run_folds(
                 WITHOUT_2025, data, sold.SoldModel, sold.SoldBaseline, sold.score, True
             )
-            lines.append(_verdict("P(sold)", sold_all, "log_loss"))
+            lines.append(
+                _verdict(
+                    population.label(sold.scope(data, YEARS)), sold_all, "log_loss"
+                )
+            )
         else:
             lines.append(
                 "- **P(sold)**: diagnostic only, no verdict. The scorable years do not cover both 2023 and 2024."
@@ -124,13 +128,10 @@ def render_report(data: dict[int, MarketYear] | None = None) -> str:
     )
     if sold_all is not None:
         lines += [
-            "## P(sold)",
+            f"## {population.label(sold.scope(data, YEARS))}",
             "",
-            (
-                "Scored on players brought to the floor. Baseline: sale rate within base-price bands."
-                if sold.scope(data, YEARS) == "floor"
-                else "Target is P(sold | shortlisted): every player in the auction pool, which is the published shortlist (see each year's meta.json). A shortlisted player who never comes up counts as unsold. Baseline: sale rate within base-price bands."
-            ),
+            population.DESCRIPTIONS[sold.scope(data, YEARS)]
+            + " Baseline: sale rate within base-price bands.",
             "",
             *_table(sold_all, ["log_loss", "brier"]),
             "",

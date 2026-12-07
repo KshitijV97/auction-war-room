@@ -108,6 +108,7 @@ The earlier data is thin. A mini auction has roughly 70 to 80 sold players, so t
 
 - The official site serves sold, unsold and teams data for 2023, 2024 and 2025 in the same format as 2026. All three years returned data in a check on 2026-12-06; the field layout was not inspected.
 - 2025 was a mega auction (November 2024). The 2023 and 2024 mini auctions are the only minis before 2026. Years follow the repo's convention, where "2026" is the auction held in December 2025.
+- **Why the market data starts at 2023.** The repo does not record a reason. The valuation side starts its targets at 2023 on purpose, because the Impact Player rule changed who plays (stage-1 plan, KTD17). For the market side the likely reasons, unconfirmed, are: the auction before 2023 was the February 2022 mega, which has the same mega-versus-mini problem as 2025; each year needs hand-built sales, purse, squad and floor data; and starting at 2023 keeps both models on one era. The cost is a small sample, which is why the verdicts need a win in both folds.
 - The official floor list is not confirmed available for any earlier year. The official auction-list PDF returned 403 for 2026, and the unsold feed holds the whole registered pool, not the floor.
 - Each mini auction has roughly 70 to 80 sold players. This is unverified until the datasets are built.
 - No lot order exists for the earlier years. This is unverified, and is assumed from the 2026 gap recorded in `data/2026/meta.json`.

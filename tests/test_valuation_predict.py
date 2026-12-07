@@ -90,7 +90,8 @@ def test_train_years_leave_out_a_past_pools_own_season():
     assert train_years_for(2024) == (2023, 2025)
     assert train_years_for(2025) == (2023, 2024)
     assert train_years_for(2026) == (2023, 2024, 2025)
-    assert train_years_for(2027) == (2023, 2024, 2025)
+    with pytest.raises(ValueError, match="data/serving/2027.json"):
+        train_years_for(2027)  # a future auction states its seasons in its manifest
 
 
 def test_an_explicit_2027_pool_needs_no_2027_data():

@@ -8,13 +8,15 @@ Public site: <https://kshitijv97.github.io/auction-war-room/>
 
 **New here?** Read [How this was built](docs/learning-pathway.md), the textbook walkthrough of the maths and models, with the scores and the lessons.
 
+**Before M5:** [Pre-M5 remediation gate](docs/plans/2026-12-07-pre-m5-remediation-plan.md) records the input checks, serving recipe and evidence limits to settle before bid ceilings are published. The frozen 2026 backtest tested an earlier pipeline; the current sale model and FMV curve were added later.
+
 ## Status
 
 | Layer | State | Headline |
 |---|---|---|
 | Rules engine and 2026 replay | Built | All 77 sales replay; every team's final purse reproduced. The replay corrected a wrong published bid ladder. |
 | Stage 1 player valuation | Built | The model does not beat the baseline in every held-out season, so the interface serves the baseline. |
-| Market model | Built | Buyer and P(sold) on the shortlist are narrowly usable; the 2026 record predates the P(sold) model. Price is no better than a base-price lookup. |
+| Market model | Built | Buyer and P(sold \| shortlisted) are narrowly usable (pools reconciled player by player with the official lists); the 2026 record predates the P(sold) model. Price is no better than a base-price lookup. |
 | One-shot 2026 backtest | Recorded | See [`reports/backtest-2026.md`](reports/backtest-2026.md). |
 | Bid-ceiling allocation engine | Not built | Next: an integer program, then simulation. |
 
@@ -76,6 +78,7 @@ Also useful:
 | [Market model baseline](reports/market-model-baseline.md) | Leave-one-auction-out scores for price, sale and buyer |
 | [Valuation baseline](reports/valuation-baseline.md) | Per-season scores, FMV rate and the verdict |
 | [2026 backtest](reports/backtest-2026.md) | The single recorded test on 2026 |
+| [2026 retrospective](reports/2026-retrospective-current.md) | Current market-code diagnostic; separate from the frozen test |
 
 ### Learning pathway
 

@@ -1,10 +1,10 @@
 import csv
 import importlib.util
 import json
-import shutil
 from pathlib import Path
 
 import pytest
+from market_helpers import copy_year
 
 from auction.replay_input import load_auction
 from auction.rules import RuleError, load_rules, load_rules_from_dict
@@ -44,7 +44,7 @@ def test_auction_types():
 
 def _copy(tmp_path, year=2024):
     dest = tmp_path / str(year)
-    shutil.copytree(ROOT / "data" / str(year), dest)
+    copy_year(year, tmp_path)
     return dest
 
 

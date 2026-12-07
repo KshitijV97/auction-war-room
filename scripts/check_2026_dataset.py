@@ -3,13 +3,21 @@
 import sys
 from pathlib import Path
 
+from auction.market import population
 from auction.replay_input import load_auction
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> int:
-    auction = load_auction(ROOT / "data" / "2026")
+    directory = ROOT / "data" / "2026"
+    auction = load_auction(directory)
+    meta = population.read_meta(directory)
+    scope_problems = population.problems(
+        directory, [s.player_id for s in auction.sales]
+    )
+    for problem in scope_problems:
+        print("  " + problem)
     sold = [s for s in auction.sales if s.status == "SOLD"]
     starting_total = sum(t.starting_purse for t in auction.teams.values())
     squads = {
@@ -24,6 +32,9 @@ def main() -> int:
         "ten teams": len(auction.teams) == 10,
         "every squad ends at 25": all(n == 25 for n in squads.values()),
         "no row has a data problem": not any(s.problems for s in auction.sales),
+        "P(sold) pool scope is reconciled or explicitly unknown": "shortlist_scope"
+        in meta
+        and not scope_problems,
     }
     for name, ok in checks.items():
         print(("ok   " if ok else "FAIL ") + name)

@@ -8,7 +8,7 @@ from .baseline import make_model
 from .evaluate import VERDICT_SEASONS
 from .fmv import FmvCurve, auction_liquidity
 from .history import DATA, history, load_table, sold_player_ids
-from .holdout import auction_date
+from .holdout import HELD_OUT_YEAR, auction_date, check_training_years
 from .identity import (
     OVERRIDES,
     PEOPLE,
@@ -51,9 +51,18 @@ class ValueRow:
 
 
 def train_years_for(year: int) -> tuple[int, ...]:
-    """KTD20: leave out a past pool's own season, fit on all three otherwise."""
+    """KTD20: leave out a past pool's own season, fit on all three otherwise.
+
+    Covers the recorded auctions only. A future auction is served through its
+    manifest (auction.serving), which states its training seasons explicitly.
+    """
     if year in VERDICT_SEASONS:
         return tuple(other for other in VERDICT_SEASONS if other != year)
+    if year > HELD_OUT_YEAR:
+        raise ValueError(
+            f"{year} has no implicit training seasons; serve it through "
+            f"data/serving/{year}.json (pass manifest=)"
+        )
     return VERDICT_SEASONS
 
 
@@ -150,6 +159,7 @@ def value_pool(
     people_path: Path = PEOPLE,
     overrides_path: Path = OVERRIDES,
     liquidity: float | None = None,
+    manifest=None,
 ) -> list[ValueRow]:
     """Value every player in a pool, cutting history at that auction's date.
 
@@ -157,6 +167,8 @@ def value_pool(
     ``data/2027``. The committed verdict picks the model or its baseline.
     ``liquidity`` is lakh per open squad slot going into the auction; it is
     read from ``data/<year>/teams.csv`` when not given and the curve needs it.
+    ``manifest`` (auction.serving) is checked first and then supplies the
+    training seasons, the points source and the FMV curve.
     """
     verdict = (
         verdict
@@ -164,6 +176,17 @@ def value_pool(
         else json.loads(verdict_path.read_text(encoding="utf-8"))
     )
     source, curve = choose(verdict)
+    train_years = None
+    if manifest is not None:
+        from ..serving import check
+
+        if manifest.target_auction != year:
+            raise ValueError(f"manifest is for {manifest.target_auction}, not {year}")
+        check(manifest, data_dir)
+        source = manifest.components["points"].predictor
+        curve = FmvCurve.from_json(manifest.fmv_curve)
+        train_years = manifest.years("points")
+        check_training_years(train_years)
     if curve.needs_liquidity and liquidity is None:
         if not (data_dir / str(year) / "teams.csv").exists():
             raise ValueError(
@@ -175,7 +198,7 @@ def value_pool(
     rows = load_table() if rows is None else rows
     if train is None:
         train = []
-        for training_year in train_years_for(year):
+        for training_year in train_years or train_years_for(year):
             link = link_year(
                 training_year, auction_date(training_year), data_dir=data_dir
             )

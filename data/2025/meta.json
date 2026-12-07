@@ -4,6 +4,7 @@
   "floor_available": false,
   "capped_reliable": false,
   "pool_is_shortlist": true,
+  "shortlist_scope": "reconciled",
   "row_order_is_lot_order": false,
   "sources": [
     "sales (sold): iplt20.com /api/bff/auction/2025/sold (official); seq is feed order, not lot order",
@@ -15,6 +16,17 @@
     "No true lot order available.",
     "Feed capped status disagrees with the Wikipedia table for some players in both directions, so it is not a reliable auction-date value (see findings.md).",
     "A feed row with basePrice 0 (2023 Shivam Singh) takes the year's lowest base-price slab.",
-    "The pool (sold plus the unsold feed, 575 players) matches the published auction shortlist of 574 (577 with late additions) in size, so pool_is_shortlist is true and P(sold) is P(sold | shortlisted)."
-  ]
+    "The pool is reconciled player by player with the official auction list (shortlist_reconciliation.csv: 575 matched, 2 missing_from_feed). P(sold) is P(sold | shortlisted), scored on matched rows only."
+  ],
+  "shortlist_source": {
+    "url": "https://www.iplt20.com/cms/files/jot2qw8s50z1/6E2lO7kLr5D84oVOWK5ObY/528abc7f4c308e5454e22988a2081107/IPL_2025_Auction_List_Nov_19.pdf",
+    "announcement": "https://www.iplt20.com/news/article/tata-ipl-2025-player-auction-list-announced",
+    "retrieved": "2026-12-07",
+    "path": "raw/2025/iplt20_auction_list.pdf",
+    "sha256": "c769271dba5f8af8992c9bce7c772b39753bbbe111f512983bb2f8e72dc8d6d5",
+    "counts": {
+      "matched": 575,
+      "missing_from_feed": 2
+    }
+  }
 }

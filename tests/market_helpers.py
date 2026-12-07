@@ -1,6 +1,8 @@
 """Hand-built MarketYear values for the market model tests."""
 
 import random
+import shutil
+from pathlib import Path
 
 from auction.market.features import (
     Example,
@@ -39,3 +41,17 @@ def multiplier_year(y, n=40, multiplier=2.0, seed=0):
         p = player(f"{y}-{i}", base, rnd.choice(ROLES), rnd.random() < 0.3)
         rows.append((p, True, base * multiplier, f"T{i % 4}", True))
     return year(y, rows)
+
+
+DATA = Path(__file__).resolve().parents[1] / "data"
+
+
+def copy_year(year: int, data_dir: Path) -> Path:
+    """Copy a committed year into ``data_dir``, with the shortlist source its meta pins."""
+    dest = data_dir / str(year)
+    shutil.copytree(DATA / str(year), dest)
+    pdf = DATA / "raw" / str(year) / "iplt20_auction_list.pdf"
+    if pdf.exists():
+        (data_dir / "raw" / str(year)).mkdir(parents=True, exist_ok=True)
+        shutil.copy(pdf, data_dir / "raw" / str(year) / pdf.name)
+    return dest

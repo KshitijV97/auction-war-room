@@ -1,5 +1,5 @@
 import pytest
-from market_helpers import player, teams
+from market_helpers import copy_year, player, teams
 
 from auction.market.evaluate import HoldoutError
 from auction.market.predict import predict
@@ -20,10 +20,12 @@ def test_all_three_predictions_come_back_per_player():
         assert sum(p.buyer.values()) == pytest.approx(1.0)
 
 
-def test_p_sold_is_given_for_shortlisted_players_only():
+def test_p_sold_is_given_for_in_scope_players_only_and_names_its_population():
     out = predict(PLAYERS, [True, False, False], teams(10))
-    assert 0.0 < out[0].p_sold < 1.0  # committed pools are shortlists (F5)
+    assert 0.0 < out[0].p_sold < 1.0
+    assert out[0].p_sold_scope == "shortlist"  # every committed year is reconciled
     assert out[1].p_sold is None and out[2].p_sold is None
+    assert out[1].p_sold_scope is None
     assert out[1].price_lakh and out[1].buyer
 
 
@@ -46,13 +48,10 @@ def test_2026_as_a_training_year_is_refused():
 
 def test_p_sold_only_for_confirmed_floor_players_when_floor_lists_exist(tmp_path):
     import json
-    import shutil
-    from pathlib import Path
 
-    root = Path(__file__).parent.parent
     for y in (2023, 2024):
         d = tmp_path / str(y)
-        shutil.copytree(root / "data" / str(y), d)
+        copy_year(y, tmp_path)
         meta = json.loads((d / "meta.json").read_text())
         meta["floor_available"] = True
         (d / "meta.json").write_text(json.dumps(meta))
@@ -121,5 +120,5 @@ def test_served_predictors_match_the_committed_report():
     )
     named = line.split(": ", 1)[1].rstrip(".")
     assert module.chosen_price() is served_price[named]
-    p_sold_usable = "- **P(sold)**: usable by M5." in report
+    p_sold_usable = "- **P(sold | shortlisted)**: usable by M5." in report
     assert (module.chosen_sold() is SoldModel) == p_sold_usable

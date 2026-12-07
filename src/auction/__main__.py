@@ -50,7 +50,31 @@ def main(argv=None) -> int:
         "backtest",
         help="score the frozen pipeline on the 2026 auction, once (needs the model extra)",
     )
+    sd = sub.add_parser(
+        "serving-dry-run",
+        help="resolve a target auction's serving manifest and check it (needs the model extra)",
+    )
+    sd.add_argument("target", type=int)
+    sp = sub.add_parser(
+        "serving-pin",
+        help="re-pin a serving manifest's input hashes after a deliberate data change",
+    )
+    sp.add_argument("target", type=int)
     args = parser.parse_args(argv)
+
+    if args.command in ("serving-dry-run", "serving-pin"):
+        from .serving import ManifestError, dry_run, write_inputs
+
+        try:
+            if args.command == "serving-pin":
+                print(write_inputs(args.target))
+                return 0
+            text, code = dry_run(args.target)
+        except ManifestError as exc:
+            print(f"serving manifest error: {exc}", file=sys.stderr)
+            return 1
+        sys.stdout.write(text)
+        return code
 
     if args.command == "backtest":
         from .backtest.run import PreflightError, run

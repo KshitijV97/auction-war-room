@@ -2,6 +2,8 @@
 
 The 2026 auction was kept out of every fit and fold so it could be one clean test. This page shows how that is enforced and how the single run works. Code is in [`src/auction/backtest`](../../src/auction/backtest). Requirements are in the [backtest plan](../plans/2026-12-06-2327-feat-backtest-2026-plan.md).
 
+> **Why a mini auction is the right test.** "2026" is the auction held in December 2025, and it is a mini auction, not a mega. The only mega auction in the data is "2025" (November 2024). The models are fitted and judged on the 2023 and 2024 minis, so the 2026 test compares like with like. The 2025 mega is reported as a diagnostic only, because it is a different mechanism (more players, retentions and Right to Match cards).
+
 ## The guard has three states
 
 ```mermaid

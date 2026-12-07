@@ -13,6 +13,8 @@ from pathlib import Path
 from auction.replay_input import load_auction
 from auction.rules import load_rules
 
+from . import population
+
 DATA = Path(__file__).resolve().parents[3] / "data"
 ROLES = ("All-Rounder", "Batter", "Bowler", "Wicketkeeper")
 
@@ -58,24 +60,31 @@ class MarketYear:
     capped_reliable: bool
     teams: tuple[TeamRow, ...]
     examples: tuple[Example, ...]
-    shortlist: bool = False  # the pool is the auction shortlist (remediation F5)
+    pool_scope: str | None = (
+        None  # "shortlist", "feed_pool" or None (see population.py)
+    )
+    shortlist_ids: frozenset[str] | None = (
+        None  # matched ids when the shortlist is reconciled
+    )
 
     def sold(self) -> list[Example]:
         return [e for e in self.examples if e.outcome.sold]
 
     @property
     def p_sold_scope(self) -> str | None:
-        """What P(sold) conditions on: the floor list, else the shortlist, else nothing."""
+        """What P(sold) conditions on: the floor list, else the pool scope, else nothing."""
         if self.floor_available:
             return "floor"
-        if self.shortlist:
-            return "shortlist"
-        return None
+        return self.pool_scope
 
     def p_sold_rows(self) -> list[Example]:
         if self.p_sold_scope == "floor":
             return [e for e in self.examples if e.on_floor]
         if self.p_sold_scope == "shortlist":
+            return [
+                e for e in self.examples if e.player.player_id in self.shortlist_ids
+            ]
+        if self.p_sold_scope == "feed_pool":
             return list(self.examples)
         return []
 
@@ -88,7 +97,10 @@ def load_market_year(year: int, data_dir: Path = DATA) -> MarketYear:
     mega = meta.get("auction_type") == "mega"
     floor_available = bool(meta.get("floor_available", False))
     capped_reliable = bool(meta.get("capped_reliable", False))
-    shortlist = bool(meta.get("pool_is_shortlist", False))
+    pool_scope, reconciliation = population.load(
+        directory, [s.player_id for s in auction.sales]
+    )
+    shortlist_ids = reconciliation.matched_ids if reconciliation else None
 
     floor_ids: set[str] = set()
     if floor_available:
@@ -120,7 +132,14 @@ def load_market_year(year: int, data_dir: Path = DATA) -> MarketYear:
             Example(player, Outcome(sold, s.price, s.buyer if sold else None), on_floor)
         )
     return MarketYear(
-        year, mega, floor_available, capped_reliable, teams, tuple(examples), shortlist
+        year,
+        mega,
+        floor_available,
+        capped_reliable,
+        teams,
+        tuple(examples),
+        pool_scope,
+        shortlist_ids,
     )
 
 

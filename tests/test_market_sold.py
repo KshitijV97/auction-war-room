@@ -68,29 +68,45 @@ def test_diagnostic_run_scores_only_years_with_floor_lists():
     assert "log_loss" in results[0].model and "brier" in results[0].baseline
 
 
-def shortlist_year(y, n=60, seed=0):
-    """No floor list; the pool is the shortlist, so on_floor is None."""
+def pool_year(y, scope, n=60, seed=0, matched=None):
+    """No floor list; P(sold) conditions on a reconciled shortlist or the feed pool."""
     from dataclasses import replace
 
     floored = floor_year(y, floor=False, n=n, seed=seed)
     examples = tuple(replace(e, on_floor=None) for e in floored.examples)
-    return replace(floored, examples=examples, shortlist=True)
+    ids = None
+    if scope == "shortlist":
+        keep = examples[: matched if matched is not None else n]
+        ids = frozenset(e.player.player_id for e in keep)
+    return replace(floored, examples=examples, pool_scope=scope, shortlist_ids=ids)
 
 
-def test_shortlist_years_condition_on_the_whole_pool():
-    data = {y: shortlist_year(y) for y in (2023, 2024, 2025)}
+def test_feed_pool_years_condition_on_the_whole_pool():
+    data = {y: pool_year(y, "feed_pool") for y in (2023, 2024, 2025)}
     assert evaluability(data, (2023, 2024, 2025)) == "verdict"
     n, _ = score(SoldBaseline([data[2023]]), data[2024])
     assert n == len(data[2024].examples)
 
 
-def test_a_year_with_no_floor_list_and_no_shortlist_is_left_out():
-    data = {2023: shortlist_year(2023), 2024: floor_year(2024, floor=False)}
+def test_reconciled_shortlist_years_score_matched_rows_only():
+    data = {y: pool_year(y, "shortlist", matched=45) for y in (2023, 2024)}
+    n, _ = score(SoldBaseline([data[2023]]), data[2024])
+    assert n == 45
+
+
+def test_a_year_with_no_floor_list_and_no_pool_scope_is_left_out():
+    data = {2023: pool_year(2023, "feed_pool"), 2024: floor_year(2024, floor=False)}
     assert evaluability(data, (2023, 2024)) == "not_evaluable"
 
 
-def test_floor_and_shortlist_years_are_never_mixed():
-    from auction.market.sold import usable_years
+def test_scopes_are_never_mixed_and_the_most_specific_wins():
+    from auction.market.sold import scope, usable_years
 
-    data = {2023: floor_year(2023), 2024: shortlist_year(2024), 2025: floor_year(2025)}
-    assert usable_years(data, (2023, 2024, 2025)) == (2023, 2025)
+    data = {
+        2023: floor_year(2023),
+        2024: pool_year(2024, "shortlist"),
+        2025: pool_year(2025, "feed_pool"),
+    }
+    assert usable_years(data, (2023, 2024, 2025)) == (2023,)
+    assert usable_years(data, (2024, 2025)) == (2024,)
+    assert scope(data, (2025,)) == "feed_pool"
