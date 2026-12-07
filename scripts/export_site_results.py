@@ -93,7 +93,12 @@ def market(report: str) -> tuple[list[dict], list[dict]]:
     for title, key, display, metric, _lower in MARKET_SECTIONS:
         first = tables(secs[title])[0]
         models.append(
-            {"key": key, "title": display, "metric": metric, "folds": fold_rows(first, metric)}
+            {
+                "key": key,
+                "title": display,
+                "metric": metric,
+                "folds": fold_rows(first, metric),
+            }
         )
     return verdicts, models
 
@@ -106,8 +111,14 @@ def valuation() -> dict:
             {
                 "year": f["year"],
                 "players": f["players"],
-                "spearman": {"model": f["model_spearman"], "baseline": f["baseline_spearman"]},
-                "mae": {"model": f["matches_mae"], "baseline": f["baseline_matches_mae"]},
+                "spearman": {
+                    "model": f["model_spearman"],
+                    "baseline": f["baseline_spearman"],
+                },
+                "mae": {
+                    "model": f["matches_mae"],
+                    "baseline": f["baseline_matches_mae"],
+                },
             }
             for f in data["folds"]
         ],
@@ -162,7 +173,9 @@ def auctions(bands: dict[int, dict[str, list[float]]]) -> dict:
         with (folder / "sales.csv").open(encoding="utf-8", newline="") as fh:
             sold = [r for r in csv.DictReader(fh) if r["status"] == "SOLD"]
         out[str(year)] = {
-            "type": meta.get("auction_type", "mini"),  # the 2026 meta predates this field
+            "type": meta.get(
+                "auction_type", "mini"
+            ),  # the 2026 meta predates this field
             "players": [
                 {
                     "name": r["player_name"],
@@ -182,7 +195,11 @@ def auctions(bands: dict[int, dict[str, list[float]]]) -> dict:
 def commit() -> str:
     try:
         return subprocess.run(
-            ["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
         ).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
         return "unknown"
@@ -190,7 +207,9 @@ def commit() -> str:
 
 def build() -> dict:
     band_model, bands = price_bands()
-    verdicts, models = market((REPORTS / "market-model-baseline.md").read_text(encoding="utf-8"))
+    verdicts, models = market(
+        (REPORTS / "market-model-baseline.md").read_text(encoding="utf-8")
+    )
     return {
         "generated": date.today().isoformat(),
         "commit": commit(),
@@ -199,7 +218,9 @@ def build() -> dict:
         "market_verdicts": verdicts,
         "market_models": models,
         "valuation": valuation(),
-        "replay": replay((REPORTS / "2026-mini-auction-replay.md").read_text(encoding="utf-8")),
+        "replay": replay(
+            (REPORTS / "2026-mini-auction-replay.md").read_text(encoding="utf-8")
+        ),
     }
 
 

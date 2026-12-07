@@ -26,12 +26,21 @@ def test_export_matches_committed_reports():
 def test_export_lists_every_sold_player():
     auctions = export.build()["auctions"]
     assert {y: len(a["players"]) for y, a in auctions.items()} == {
-        "2023": 80, "2024": 72, "2025": 182, "2026": 77,
+        "2023": 80,
+        "2024": 72,
+        "2025": 182,
+        "2026": 77,
     }
     assert {p["role"] for a in auctions.values() for p in a["players"]} == {
-        "Batter", "Bowler", "All-Rounder", "Wicketkeeper",
+        "Batter",
+        "Bowler",
+        "All-Rounder",
+        "Wicketkeeper",
     }
-    assert {p["origin"] for a in auctions.values() for p in a["players"]} == {"indian", "overseas"}
+    assert {p["origin"] for a in auctions.values() for p in a["players"]} == {
+        "indian",
+        "overseas",
+    }
 
 
 def test_every_sold_player_has_an_ordered_price_band():
