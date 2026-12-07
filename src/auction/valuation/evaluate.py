@@ -13,9 +13,10 @@ from statistics import mean
 
 from scipy.stats import spearmanr
 
+from ..backtest.record import ScoringPermission
 from .baseline import BaselineModel
 from .history import DATA, IPL, MatchRow, load_table, sold_player_ids
-from .holdout import auction_date, check_training_years
+from .holdout import auction_date, check_fold_years
 from .identity import link_year
 from .model import PlayerInput, ValuationModel, build_season
 
@@ -89,10 +90,20 @@ def last_season_appearances(history_rows: list[MatchRow], year: int) -> dict[str
     return dict(counts)
 
 
-def _season(year: int, rows: list[MatchRow], data_dir):
+def _season(
+    year: int,
+    rows: list[MatchRow],
+    data_dir,
+    permission: ScoringPermission | None = None,
+):
     links = link_year(year, auction_date(year), data_dir=data_dir)
     season = build_season(
-        year, rows, links.matched, sold_player_ids(year, data_dir), data_dir
+        year,
+        rows,
+        links.matched,
+        sold_player_ids(year, data_dir),
+        data_dir,
+        permission,
     )
     return season, links
 
@@ -103,8 +114,9 @@ def _predict(
     years: tuple[int, ...],
     data_dir,
     kind: str,
+    permission: ScoringPermission | None = None,
 ):
-    test, links = _season(target_year, rows, data_dir)
+    test, links = _season(target_year, rows, data_dir, permission)
     train = [_season(year, rows, data_dir)[0] for year in years if year != target_year]
     model = ValuationModel(train) if kind == "model" else BaselineModel(train)
     players = [
@@ -147,7 +159,7 @@ def run_folds(
     years: tuple[int, ...] = VERDICT_SEASONS,
     data_dir=DATA,
 ) -> list[SeasonScore]:
-    check_training_years(years)
+    check_fold_years(years)
     rows = load_table() if rows is None else rows
     seasons = {}
     for year in years:

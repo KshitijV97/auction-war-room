@@ -2,7 +2,9 @@
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 
+from ..backtest.record import RECORD, is_recorded
 from .features import MarketYear
 
 HELD_OUT_YEAR = 2026
@@ -33,15 +35,24 @@ class FoldResult:
     baseline: dict[str, float]
 
 
-def check_years(years: tuple[int, ...]) -> None:
-    if HELD_OUT_YEAR in years:
+def check_training_years(years: tuple[int, ...], record_path: Path = RECORD) -> None:
+    """Fitting may use 2026 only once the backtest has recorded it."""
+    if HELD_OUT_YEAR in years and not is_recorded(record_path):
         raise HoldoutError(
             f"{HELD_OUT_YEAR} is held out for M4 and cannot be used for fitting or scoring (R3)"
         )
 
 
+def check_fold_years(years: tuple[int, ...]) -> None:
+    """An evaluation fold never tests on 2026, recorded or not."""
+    if HELD_OUT_YEAR in years:
+        raise HoldoutError(
+            f"{HELD_OUT_YEAR} was scored once by the backtest and cannot be an evaluation fold (R3)"
+        )
+
+
 def make_folds(years: tuple[int, ...]) -> list[Fold]:
-    check_years(years)
+    check_fold_years(years)
     return [
         Fold(y, tuple(t for t in years if t != y), y in DIAGNOSTIC_YEARS) for y in years
     ]
