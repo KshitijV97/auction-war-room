@@ -1,4 +1,26 @@
-# auction-war-room
+<p align="center">
+  <a href="https://kshitijv97.github.io/auction-war-room/"><img src="docs/assets/logo.svg" alt="Auction War Room logo" width="96" height="96"></a>
+</p>
+
+<h1 align="center">Auction War Room</h1>
+
+<p align="center"><strong>Open data and models for the IPL 2027 Mini Auction (16 December 2026): team purses, open slots, who sells, the likely price band and which team buys.</strong></p>
+
+<p align="center">
+  <a href="https://kshitijv97.github.io/auction-war-room/"><img alt="Project site" src="https://img.shields.io/badge/site-IPL%202027%20auction-1e3a2b"></a>
+  <a href="https://github.com/KshitijV97/auction-war-room/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/KshitijV97/auction-war-room/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Python 3.12 and 3.13" src="https://img.shields.io/badge/python-3.12%20%7C%203.13-cdb37a">
+</p>
+
+<p align="center">
+  <a href="https://kshitijv97.github.io/auction-war-room/">IPL 2027 auction overview</a> ·
+  <a href="https://kshitijv97.github.io/auction-war-room/results.html">IPL auction results 2023 to 2026</a> ·
+  <a href="https://kshitijv97.github.io/auction-war-room/learn.html">How to model the IPL auction</a>
+</p>
+
+An independent fan project; no figure here is an official IPL or BCCI statement.
+
+## What it does
 
 Models the IPL player auction: which players sell, for roughly how much, who is likely to buy, and what a player is worth. The aim is a defensible bid ceiling for each player at the **2027 Mini Auction on 16 December 2026**.
 
