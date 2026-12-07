@@ -57,7 +57,8 @@ function summary(list) {
   const total = list.reduce((s, p) => s + p.price, 0);
   const atBase = list.filter((p) => p.price === p.base).length;
   const top = list.reduce((a, b) => (b.price > a.price ? b : a), list[0]);
-  return { n: list.length, total, avg: total / list.length, atBase: atBase / list.length, top };
+  const inBand = list.filter((p) => bandStatus(p)[0] === "in").length;
+  return { n: list.length, total, avg: total / list.length, atBase: atBase / list.length, top, inBand: inBand / list.length };
 }
 
 function renderStats(list) {
@@ -70,6 +71,7 @@ function renderStats(list) {
     stat("Total spent", cr(s.total)),
     stat("Average price", cr(s.avg)),
     stat("Sold at base price", pct(s.atBase)),
+    stat("Inside the model band", pct(s.inBand), "target is 80%"),
     stat("Biggest buy", cr(s.top.price), `${s.top.name}, ${s.top.team}`),
   );
 }
@@ -83,7 +85,36 @@ function multiple(p) {
   return `${(p.price / p.base).toFixed(1)}× base`;
 }
 
-function playerRow(p, max, showTeam, showYear) {
+function bandStatus(p) {
+  const [lo, , hi] = p.band;
+  if (p.price > hi) return ["above", "above band"];
+  if (p.price < lo) return ["below", "below band"];
+  return ["in", "in band"];
+}
+
+// A local-scale track: shaded model band (10th to 90th percentile), median tick, actual price dot.
+function bandTrack(p) {
+  const [lo, mid, hi] = p.band;
+  const from = Math.min(lo, p.price), to = Math.max(hi, p.price);
+  const pad = (to - from || 0.1) * 0.08;
+  const x = (v) => ((v - from + pad) / (to - from + 2 * pad)) * 100;
+  const [kind, word] = bandStatus(p);
+  const track = el("div", { class: "track", role: "img",
+    "aria-label": `Model band ${cr(lo)} to ${cr(hi)}, median ${cr(mid)}. Actual ${cr(p.price)}, ${word}.` });
+  const band = el("span", { class: "track-band" });
+  band.style.left = `${x(lo)}%`;
+  band.style.width = `${Math.max(1, x(hi) - x(lo))}%`;
+  const tick = el("span", { class: "track-mid" });
+  tick.style.left = `${x(mid)}%`;
+  const dot = el("span", { class: `track-dot track-dot--${kind}` });
+  dot.style.left = `${x(p.price)}%`;
+  track.append(band, tick, dot);
+  const wrap = el("div", { class: "trackwrap" });
+  wrap.append(track, el("span", { class: "track-range" }, `Band ${cr(lo)} to ${cr(hi)}`));
+  return wrap;
+}
+
+function playerRow(p, max, showTeam, showYear, compact) {
   const li = el("li", { class: "prow" });
   const name = el("div", { class: "prow-name" });
   name.append(el("strong", {}, p.name), roleChip(p));
@@ -91,28 +122,28 @@ function playerRow(p, max, showTeam, showYear) {
   if (showTeam) meta.push(p.team);
   if (showYear) meta.push(p.year);
   if (meta.length) name.append(el("span", { class: "prow-meta" }, meta.join(" · ")));
-  const bar = el("div", { class: "bar", role: "presentation" });
-  const fill = el("span", { class: "bar-fill" });
-  fill.style.width = `${Math.max(2, (p.price / max) * 100)}%`;
-  bar.append(fill);
   const price = el("div", { class: "prow-price" });
-  price.append(el("strong", {}, cr(p.price)), el("span", {}, multiple(p)));
-  li.append(name, bar, price);
+  const [kind, word] = bandStatus(p);
+  price.append(el("strong", {}, cr(p.price)), el("span", {}, multiple(p)),
+    el("span", { class: `status status--${kind}` }, word));
+  li.append(name);
+  if (!compact) li.append(bandTrack(p));
+  li.append(price);
   return li;
 }
 
-function playerList(list, { showTeam, showYear, limit = 15 }) {
+function playerList(list, { showTeam, showYear, limit = 15, compact = false }) {
   const sorted = [...list].sort((a, b) => b.price - a.price);
   const max = sorted[0].price;
   const ol = el("ol", { class: "plist" });
-  sorted.slice(0, limit).forEach((p) => ol.append(playerRow(p, max, showTeam, showYear)));
+  sorted.slice(0, limit).forEach((p) => ol.append(playerRow(p, max, showTeam, showYear, compact)));
   const wrap = el("div");
   wrap.append(ol);
   if (sorted.length > limit) {
     const det = el("details", { class: "more" });
     det.append(el("summary", {}, `Show all ${sorted.length}`));
     const rest = el("ol", { class: "plist", start: String(limit + 1) });
-    sorted.slice(limit).forEach((p) => rest.append(playerRow(p, max, showTeam, showYear)));
+    sorted.slice(limit).forEach((p) => rest.append(playerRow(p, max, showTeam, showYear, compact)));
     det.append(rest);
     wrap.append(det);
   }
@@ -143,11 +174,19 @@ function renderTeams(root, list, year) {
       spend,
       el("p", { class: "team-sub" },
         `${ps.length} players · ${os} overseas · ${roles.bat} batters/keepers, ${roles.bowl} bowlers, ${roles.all} all-rounders`),
-      playerList(ps, { showTeam: false, showYear: year === "all", limit: 4 }),
+      playerList(ps, { showTeam: false, showYear: year === "all", limit: 4, compact: true }),
     );
     grid.append(card);
   });
   root.append(grid);
+}
+
+function bandNote() {
+  const note = el("div", { class: "bandnote" });
+  note.append(
+    el("p", {}, `Model band: the range the model expects a player to sell for, from the 10th to the 90th percentile, using ${DATA.band_model}. It is built only from the other auctions, never the one being shown. The shaded strip is the band, the tick is the median, and the dot is the real price.`),
+  );
+  return note;
 }
 
 function renderView() {
@@ -167,13 +206,14 @@ function renderView() {
   const h = el("h2", {}, title);
   root.append(h);
   if (kind) root.append(el("p", { class: "lead-in" },
-    `${state.year} was a ${kind} auction. Retained players are not listed.`));
+    `${state.year} was a ${kind} auction. Retained players are not listed.${state.view === "teams" ? " Each price is tagged against the model band." : ""}`));
 
   if (!list.length) {
     root.append(el("p", {}, "No players in this view."));
   } else if (state.view === "teams") {
     renderTeams(root, list, state.year);
   } else {
+    root.append(bandNote());
     root.append(playerList(list, { showTeam: true, showYear: state.year === "all" }));
   }
 }

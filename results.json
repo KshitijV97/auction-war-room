@@ -1,6 +1,7 @@
 {
   "generated": "2026-12-07",
-  "commit": "73dfc76",
+  "commit": "46e946e",
+  "band_model": "the base-price-band lookup",
   "auctions": {
     "2023": {
       "type": "mini",
@@ -11,7 +12,12 @@
           "price": 18.5,
           "base": 2.0,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.37,
+            16.39
+          ]
         },
         {
           "name": "Cameron Green",
@@ -19,7 +25,12 @@
           "price": 17.5,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.37,
+            16.39
+          ]
         },
         {
           "name": "Ben Stokes",
@@ -27,7 +38,12 @@
           "price": 16.25,
           "base": 2.0,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.37,
+            16.39
+          ]
         },
         {
           "name": "Nicholas Pooran",
@@ -35,7 +51,12 @@
           "price": 16.0,
           "base": 2.0,
           "role": "Wicketkeeper",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.37,
+            16.39
+          ]
         },
         {
           "name": "Harry Brook",
@@ -43,7 +64,12 @@
           "price": 13.25,
           "base": 1.5,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.5,
+            2.4,
+            11.81
+          ]
         },
         {
           "name": "Mayank Agarwal",
@@ -51,7 +77,12 @@
           "price": 8.25,
           "base": 1.0,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            1.0,
+            1.6,
+            7.88
+          ]
         },
         {
           "name": "Shivam Mavi",
@@ -59,7 +90,12 @@
           "price": 6.0,
           "base": 0.4,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.4,
+            0.4,
+            3.74
+          ]
         },
         {
           "name": "Jason Holder",
@@ -67,7 +103,12 @@
           "price": 5.75,
           "base": 2.0,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.37,
+            16.39
+          ]
         },
         {
           "name": "Mukesh Kumar",
@@ -75,7 +116,12 @@
           "price": 5.5,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Heinrich Klaasen",
@@ -83,7 +129,12 @@
           "price": 5.25,
           "base": 1.0,
           "role": "Wicketkeeper",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.0,
+            1.6,
+            7.88
+          ]
         },
         {
           "name": "Rilee Rossouw",
@@ -91,7 +142,12 @@
           "price": 4.6,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.37,
+            16.39
+          ]
         },
         {
           "name": "Joshua Little",
@@ -99,7 +155,12 @@
           "price": 4.4,
           "base": 0.5,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.5,
+            0.5,
+            4.68
+          ]
         },
         {
           "name": "Will Jacks",
@@ -107,7 +168,12 @@
           "price": 3.2,
           "base": 1.5,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.5,
+            2.4,
+            11.81
+          ]
         },
         {
           "name": "Vivrant Sharma",
@@ -115,7 +181,12 @@
           "price": 2.6,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Manish Pandey",
@@ -123,7 +194,12 @@
           "price": 2.4,
           "base": 1.0,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            1.0,
+            1.6,
+            7.88
+          ]
         },
         {
           "name": "Kane Williamson",
@@ -131,7 +207,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.37,
+            16.39
+          ]
         },
         {
           "name": "Adil Rashid",
@@ -139,7 +220,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.37,
+            16.39
+          ]
         },
         {
           "name": "Phil Salt",
@@ -147,7 +233,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.37,
+            16.39
+          ]
         },
         {
           "name": "Reece Topley",
@@ -155,7 +246,12 @@
           "price": 1.9,
           "base": 0.75,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.75,
+            0.75,
+            7.02
+          ]
         },
         {
           "name": "Mayank Dagar",
@@ -163,7 +259,12 @@
           "price": 1.8,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Jhye Richardson",
@@ -171,7 +272,12 @@
           "price": 1.5,
           "base": 1.5,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.5,
+            2.4,
+            11.81
+          ]
         },
         {
           "name": "Shakib Al Hasan",
@@ -179,7 +285,12 @@
           "price": 1.5,
           "base": 1.5,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.5,
+            2.4,
+            11.81
+          ]
         },
         {
           "name": "Adam Zampa",
@@ -187,7 +298,12 @@
           "price": 1.5,
           "base": 1.5,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.5,
+            2.4,
+            11.81
+          ]
         },
         {
           "name": "K.S. Bharat",
@@ -195,7 +311,12 @@
           "price": 1.2,
           "base": 0.2,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Kyle Jamieson",
@@ -203,7 +324,12 @@
           "price": 1.0,
           "base": 1.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.0,
+            1.6,
+            7.88
+          ]
         },
         {
           "name": "David Wiese",
@@ -211,7 +337,12 @@
           "price": 1.0,
           "base": 1.0,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.0,
+            1.6,
+            7.88
+          ]
         },
         {
           "name": "Akeal Hosein",
@@ -219,7 +350,12 @@
           "price": 1.0,
           "base": 1.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.0,
+            1.6,
+            7.88
+          ]
         },
         {
           "name": "Joe Root",
@@ -227,7 +363,12 @@
           "price": 1.0,
           "base": 1.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.0,
+            1.6,
+            7.88
+          ]
         },
         {
           "name": "N. Jagadeesan",
@@ -235,7 +376,12 @@
           "price": 0.9,
           "base": 0.2,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Daniel Sams",
@@ -243,7 +389,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.75,
+            0.75,
+            7.02
+          ]
         },
         {
           "name": "Rajan Kumar",
@@ -251,7 +402,12 @@
           "price": 0.7,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Vaibhav Arora",
@@ -259,7 +415,12 @@
           "price": 0.6,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Avinash Singh",
@@ -267,7 +428,12 @@
           "price": 0.6,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Nishant Sindhu",
@@ -275,7 +441,12 @@
           "price": 0.6,
           "base": 0.2,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Amit Mishra",
@@ -283,7 +454,12 @@
           "price": 0.5,
           "base": 0.5,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.5,
+            0.5,
+            4.68
+          ]
         },
         {
           "name": "Ishant Sharma",
@@ -291,7 +467,12 @@
           "price": 0.5,
           "base": 0.5,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.5,
+            0.5,
+            4.68
+          ]
         },
         {
           "name": "Mohit Sharma",
@@ -299,7 +480,12 @@
           "price": 0.5,
           "base": 0.5,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.5,
+            0.5,
+            4.68
+          ]
         },
         {
           "name": "Odean Smith",
@@ -307,7 +493,12 @@
           "price": 0.5,
           "base": 0.5,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.5,
+            0.5,
+            4.68
+          ]
         },
         {
           "name": "Mandeep Singh",
@@ -315,7 +506,12 @@
           "price": 0.5,
           "base": 0.5,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.5,
+            0.5,
+            4.68
+          ]
         },
         {
           "name": "Litton Das",
@@ -323,7 +519,12 @@
           "price": 0.5,
           "base": 0.5,
           "role": "Wicketkeeper",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.5,
+            0.5,
+            4.68
+          ]
         },
         {
           "name": "Ajinkya Rahane",
@@ -331,7 +532,12 @@
           "price": 0.5,
           "base": 0.5,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.5,
+            0.5,
+            4.68
+          ]
         },
         {
           "name": "Romario Shepherd",
@@ -339,7 +545,12 @@
           "price": 0.5,
           "base": 0.5,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.5,
+            0.5,
+            4.68
+          ]
         },
         {
           "name": "Naveen Ul Haq",
@@ -347,7 +558,12 @@
           "price": 0.5,
           "base": 0.5,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.5,
+            0.5,
+            4.68
+          ]
         },
         {
           "name": "Jaydev Unadkat",
@@ -355,7 +571,12 @@
           "price": 0.5,
           "base": 0.5,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.5,
+            0.5,
+            4.68
+          ]
         },
         {
           "name": "Piyush Chawla",
@@ -363,7 +584,12 @@
           "price": 0.5,
           "base": 0.5,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.5,
+            0.5,
+            4.68
+          ]
         },
         {
           "name": "Sikandar Raza",
@@ -371,7 +597,12 @@
           "price": 0.5,
           "base": 0.5,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.5,
+            0.5,
+            4.68
+          ]
         },
         {
           "name": "Donovan Ferreira",
@@ -379,7 +610,12 @@
           "price": 0.5,
           "base": 0.2,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Mayank Markande",
@@ -387,7 +623,12 @@
           "price": 0.5,
           "base": 0.5,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.5,
+            0.5,
+            4.68
+          ]
         },
         {
           "name": "Yash Thakur",
@@ -395,7 +636,12 @@
           "price": 0.45,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Harpreet Bhatia",
@@ -403,7 +649,12 @@
           "price": 0.4,
           "base": 0.2,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "K.M. Asif",
@@ -411,7 +662,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.5
+          ]
         },
         {
           "name": "Upendra Singh Yadav",
@@ -419,7 +675,12 @@
           "price": 0.25,
           "base": 0.2,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Ajay Mandal",
@@ -427,7 +688,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Nehal Wadhera",
@@ -435,7 +701,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Abdul P A",
@@ -443,7 +714,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Akash Vashisht",
@@ -451,7 +727,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Bhagath Varma",
@@ -459,7 +740,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Kunal Rathore",
@@ -467,7 +753,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Prerak Mankad",
@@ -475,7 +766,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Murugan Ashwin",
@@ -483,7 +779,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Sonu Yadav",
@@ -491,7 +792,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Himanshu Sharma",
@@ -499,7 +805,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Yudhvir Charak",
@@ -507,7 +818,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Manoj Bhandage",
@@ -515,7 +831,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Swapnil Singh",
@@ -523,7 +844,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Suyash Sharma",
@@ -531,7 +857,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Kulwant Khejroliya",
@@ -539,7 +870,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Sanvir Singh",
@@ -547,7 +883,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Shivam Singh",
@@ -555,7 +896,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Urvil Patel",
@@ -563,7 +909,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Anmolpreet Singh",
@@ -571,7 +922,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Shaik Rasheed",
@@ -579,7 +935,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Samarth Vyas",
@@ -587,7 +948,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Vishnu Vinod",
@@ -595,7 +961,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Duan Jansen",
@@ -603,7 +974,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Nitish Kumar Reddy",
@@ -611,7 +987,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Shams Mulani",
@@ -619,7 +1000,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Vidwath Kaverappa",
@@ -627,7 +1013,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Mohit Rathee",
@@ -635,7 +1026,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         },
         {
           "name": "Raghav Goyal",
@@ -643,7 +1039,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            2.33
+          ]
         }
       ]
     },
@@ -656,7 +1057,12 @@
           "price": 24.75,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            8.0,
+            17.24
+          ]
         },
         {
           "name": "Pat Cummins",
@@ -664,7 +1070,12 @@
           "price": 20.5,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            8.0,
+            17.24
+          ]
         },
         {
           "name": "Daryl Mitchell",
@@ -672,7 +1083,12 @@
           "price": 14.0,
           "base": 1.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.0,
+            1.6,
+            7.36
+          ]
         },
         {
           "name": "Harshal Patel",
@@ -680,7 +1096,12 @@
           "price": 11.75,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            8.0,
+            17.24
+          ]
         },
         {
           "name": "Alzarri Joseph",
@@ -688,7 +1109,12 @@
           "price": 11.5,
           "base": 1.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.0,
+            1.6,
+            7.36
+          ]
         },
         {
           "name": "Spencer Johnson",
@@ -696,7 +1122,12 @@
           "price": 10.0,
           "base": 0.5,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.5,
+            0.5,
+            2.21
+          ]
         },
         {
           "name": "Sameer Rizvi",
@@ -704,7 +1135,12 @@
           "price": 8.4,
           "base": 0.2,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Rilee Rossouw",
@@ -712,7 +1148,12 @@
           "price": 8.0,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            8.0,
+            17.24
+          ]
         },
         {
           "name": "Shahrukh Khan",
@@ -720,7 +1161,12 @@
           "price": 7.4,
           "base": 0.4,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.4,
+            0.4,
+            1.77
+          ]
         },
         {
           "name": "Rovman Powell",
@@ -728,7 +1174,12 @@
           "price": 7.4,
           "base": 1.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.0,
+            1.6,
+            7.36
+          ]
         },
         {
           "name": "Kumar Kushagra",
@@ -736,7 +1187,12 @@
           "price": 7.2,
           "base": 0.2,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Travis Head",
@@ -744,7 +1200,12 @@
           "price": 6.8,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            8.0,
+            17.24
+          ]
         },
         {
           "name": "Shivam Mavi",
@@ -752,7 +1213,12 @@
           "price": 6.4,
           "base": 0.5,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.5,
+            0.5,
+            2.21
+          ]
         },
         {
           "name": "Shubham Dubey",
@@ -760,7 +1226,12 @@
           "price": 5.8,
           "base": 0.2,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Umesh Yadav",
@@ -768,7 +1239,12 @@
           "price": 5.8,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            8.0,
+            17.24
+          ]
         },
         {
           "name": "Yash Dayal",
@@ -776,7 +1252,12 @@
           "price": 5.0,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Gerald Coetzee",
@@ -784,7 +1265,12 @@
           "price": 5.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            8.0,
+            17.24
+          ]
         },
         {
           "name": "Jhye Richardson",
@@ -792,7 +1278,12 @@
           "price": 5.0,
           "base": 1.5,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.5,
+            2.4,
+            11.04
+          ]
         },
         {
           "name": "Nuwan Thushara",
@@ -800,7 +1291,12 @@
           "price": 4.8,
           "base": 0.5,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.5,
+            0.5,
+            2.21
+          ]
         },
         {
           "name": "Dilshan Madushanka",
@@ -808,7 +1304,12 @@
           "price": 4.6,
           "base": 0.5,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.5,
+            0.5,
+            2.21
+          ]
         },
         {
           "name": "Chris Woakes",
@@ -816,7 +1317,12 @@
           "price": 4.2,
           "base": 2.0,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            8.0,
+            17.24
+          ]
         },
         {
           "name": "Shardul Thakur",
@@ -824,7 +1330,12 @@
           "price": 4.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            8.0,
+            17.24
+          ]
         },
         {
           "name": "Harry Brook",
@@ -832,7 +1343,12 @@
           "price": 4.0,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            8.0,
+            17.24
+          ]
         },
         {
           "name": "Robin Minz",
@@ -840,7 +1356,12 @@
           "price": 3.6,
           "base": 0.2,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "M. Siddharth",
@@ -848,7 +1369,12 @@
           "price": 2.4,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Sushant Mishra",
@@ -856,7 +1382,12 @@
           "price": 2.2,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "David Willey",
@@ -864,7 +1395,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            8.0,
+            17.24
+          ]
         },
         {
           "name": "Mujeeb Rahman",
@@ -872,7 +1408,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            8.0,
+            17.24
+          ]
         },
         {
           "name": "Lockie Ferguson",
@@ -880,7 +1421,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            8.0,
+            17.24
+          ]
         },
         {
           "name": "Mustafizur Rahman",
@@ -888,7 +1434,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            8.0,
+            17.24
+          ]
         },
         {
           "name": "Rachin Ravindra",
@@ -896,7 +1447,12 @@
           "price": 1.8,
           "base": 0.5,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.5,
+            0.5,
+            2.21
+          ]
         },
         {
           "name": "Jaydev Unadkat",
@@ -904,7 +1460,12 @@
           "price": 1.6,
           "base": 0.5,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.5,
+            0.5,
+            2.21
+          ]
         },
         {
           "name": "Sherfane Rutherford",
@@ -912,7 +1473,12 @@
           "price": 1.5,
           "base": 1.5,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.5,
+            2.4,
+            11.04
+          ]
         },
         {
           "name": "Tom Curran",
@@ -920,7 +1486,12 @@
           "price": 1.5,
           "base": 1.5,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.5,
+            2.4,
+            11.04
+          ]
         },
         {
           "name": "Wanindu Hasaranga",
@@ -928,7 +1499,12 @@
           "price": 1.5,
           "base": 1.5,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.5,
+            2.4,
+            11.04
+          ]
         },
         {
           "name": "Mohammad Nabi",
@@ -936,7 +1512,12 @@
           "price": 1.5,
           "base": 1.5,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.5,
+            2.4,
+            11.04
+          ]
         },
         {
           "name": "Ashton Turner",
@@ -944,7 +1525,12 @@
           "price": 1.0,
           "base": 1.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.0,
+            1.6,
+            7.36
+          ]
         },
         {
           "name": "Sumit Kumar",
@@ -952,7 +1538,12 @@
           "price": 1.0,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Gus Atkinson",
@@ -960,7 +1551,12 @@
           "price": 1.0,
           "base": 1.0,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.0,
+            1.6,
+            7.36
+          ]
         },
         {
           "name": "Shai Hope",
@@ -968,7 +1564,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "Wicketkeeper",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.75,
+            0.75,
+            3.31
+          ]
         },
         {
           "name": "Kartik Tyagi",
@@ -976,7 +1577,12 @@
           "price": 0.6,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Chetan Sakariya",
@@ -984,7 +1590,12 @@
           "price": 0.5,
           "base": 0.5,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.5,
+            0.5,
+            2.21
+          ]
         },
         {
           "name": "Nandre Burger",
@@ -992,7 +1603,12 @@
           "price": 0.5,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Manish Pandey",
@@ -1000,7 +1616,12 @@
           "price": 0.5,
           "base": 0.5,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.5,
+            0.5,
+            2.21
+          ]
         },
         {
           "name": "K.S. Bharat",
@@ -1008,7 +1629,12 @@
           "price": 0.5,
           "base": 0.5,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.5,
+            0.5,
+            2.21
+          ]
         },
         {
           "name": "Tristan Stubbs",
@@ -1016,7 +1642,12 @@
           "price": 0.5,
           "base": 0.5,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.5,
+            0.5,
+            2.21
+          ]
         },
         {
           "name": "Azmatullah Omarzai",
@@ -1024,7 +1655,12 @@
           "price": 0.5,
           "base": 0.5,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.5,
+            0.5,
+            2.21
+          ]
         },
         {
           "name": "Tom Kohler-Cadmore",
@@ -1032,7 +1668,12 @@
           "price": 0.4,
           "base": 0.4,
           "role": "Wicketkeeper",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.4,
+            0.4,
+            1.77
+          ]
         },
         {
           "name": "Jhathavedh Subramanyan",
@@ -1040,7 +1681,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Ricky Bhui",
@@ -1048,7 +1694,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Swastik Chhikara",
@@ -1056,7 +1707,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Rasikh Dar",
@@ -1064,7 +1720,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Manav Suthar",
@@ -1072,7 +1733,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Angkrish Raghuvanshi",
@@ -1080,7 +1746,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Ramandeep Singh",
@@ -1088,7 +1759,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Sakib Hussain",
@@ -1096,7 +1772,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Arshin Kulkarni",
@@ -1104,7 +1785,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Mohd. Arshad Khan",
@@ -1112,7 +1798,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Shreyas Gopal",
@@ -1120,7 +1811,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Shivalik Sharma",
@@ -1128,7 +1824,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Anshul Kamboj",
@@ -1136,7 +1837,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Naman Dhir",
@@ -1144,7 +1850,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Tanay Thyagarajann",
@@ -1152,7 +1863,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Vishwanath Pratap Singh",
@@ -1160,7 +1876,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Ashutosh Sharma",
@@ -1168,7 +1889,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Shashank Singh",
@@ -1176,7 +1902,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Prince Choudhary",
@@ -1184,7 +1915,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Abid Mushtaq",
@@ -1192,7 +1928,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Saurav Chuahan",
@@ -1200,7 +1941,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Swapnil Singh",
@@ -1208,7 +1954,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Akash Singh",
@@ -1216,7 +1967,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         },
         {
           "name": "Avanish Rao Aravelly",
@@ -1224,7 +1980,12 @@
           "price": 0.2,
           "base": 0.2,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.2,
+            0.2,
+            1.65
+          ]
         }
       ]
     },
@@ -1237,7 +1998,12 @@
           "price": 27.0,
           "base": 2.0,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Shreyas Iyer",
@@ -1245,7 +2011,12 @@
           "price": 26.75,
           "base": 2.0,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Venkatesh Iyer",
@@ -1253,7 +2024,12 @@
           "price": 23.75,
           "base": 2.0,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Arshdeep Singh",
@@ -1261,7 +2037,12 @@
           "price": 18.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Yuzvendra Chahal",
@@ -1269,7 +2050,12 @@
           "price": 18.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Jos  Buttler",
@@ -1277,7 +2063,12 @@
           "price": 15.75,
           "base": 2.0,
           "role": "Wicketkeeper",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "KL Rahul",
@@ -1285,7 +2076,12 @@
           "price": 14.0,
           "base": 2.0,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Josh Hazlewood",
@@ -1293,7 +2089,12 @@
           "price": 12.5,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Trent Boult",
@@ -1301,7 +2102,12 @@
           "price": 12.5,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Jofra Archer",
@@ -1309,7 +2115,12 @@
           "price": 12.5,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Mohammad Siraj",
@@ -1317,7 +2128,12 @@
           "price": 12.25,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Mitchell Starc",
@@ -1325,7 +2141,12 @@
           "price": 11.75,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Phil Salt",
@@ -1333,7 +2154,12 @@
           "price": 11.5,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Ishan Kishan",
@@ -1341,7 +2167,12 @@
           "price": 11.25,
           "base": 2.0,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Jitesh Sharma",
@@ -1349,7 +2180,12 @@
           "price": 11.0,
           "base": 1.0,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            1.0,
+            1.0,
+            8.77
+          ]
         },
         {
           "name": "Marcus Stoinis",
@@ -1357,7 +2193,12 @@
           "price": 11.0,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Bhuvneshwar Kumar",
@@ -1365,7 +2206,12 @@
           "price": 10.75,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "T. Natarajan",
@@ -1373,7 +2219,12 @@
           "price": 10.75,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Kagiso Rabada",
@@ -1381,7 +2232,12 @@
           "price": 10.75,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Noor Ahmad",
@@ -1389,7 +2245,12 @@
           "price": 10.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Mohammad Shami",
@@ -1397,7 +2258,12 @@
           "price": 10.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Ravichandaran Ashwin",
@@ -1405,7 +2271,12 @@
           "price": 9.75,
           "base": 2.0,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Avesh Khan",
@@ -1413,7 +2284,12 @@
           "price": 9.75,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Prasidh Krishna",
@@ -1421,7 +2297,12 @@
           "price": 9.5,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Deepak Chahar",
@@ -1429,7 +2310,12 @@
           "price": 9.25,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Jake Fraser-Mcgurk",
@@ -1437,7 +2323,12 @@
           "price": 9.0,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Liam Livingstone",
@@ -1445,7 +2336,12 @@
           "price": 8.75,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Akash Deep",
@@ -1453,7 +2349,12 @@
           "price": 8.0,
           "base": 1.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            1.0,
+            1.0,
+            8.77
+          ]
         },
         {
           "name": "Mukesh Kumar",
@@ -1461,7 +2362,12 @@
           "price": 8.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Harshal Patel",
@@ -1469,7 +2375,12 @@
           "price": 8.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "David Miller",
@@ -1477,7 +2388,12 @@
           "price": 7.5,
           "base": 1.5,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.5,
+            1.5,
+            13.16
+          ]
         },
         {
           "name": "Marco Jansen",
@@ -1485,7 +2401,12 @@
           "price": 7.0,
           "base": 1.25,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.25,
+            1.25,
+            10.97
+          ]
         },
         {
           "name": "Tushar Deshpande",
@@ -1493,7 +2414,12 @@
           "price": 6.5,
           "base": 1.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            1.0,
+            1.0,
+            8.77
+          ]
         },
         {
           "name": "Anrich Nortje",
@@ -1501,7 +2427,12 @@
           "price": 6.5,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Harry Brook",
@@ -1509,7 +2440,12 @@
           "price": 6.25,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Devon Conway",
@@ -1517,7 +2453,12 @@
           "price": 6.25,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Rasikh Dar",
@@ -1525,7 +2466,12 @@
           "price": 6.0,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Krunal Pandya",
@@ -1533,7 +2479,12 @@
           "price": 5.75,
           "base": 2.0,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Will Jacks",
@@ -1541,7 +2492,12 @@
           "price": 5.25,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Naman Dhir",
@@ -1549,7 +2505,12 @@
           "price": 5.25,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Wanindu Hasaranga",
@@ -1557,7 +2518,12 @@
           "price": 5.25,
           "base": 2.0,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Syed Khaleel Ahmed",
@@ -1565,7 +2531,12 @@
           "price": 4.8,
           "base": 2.0,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Allah  Ghazanfar",
@@ -1573,7 +2544,12 @@
           "price": 4.8,
           "base": 0.75,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.75,
+            0.75,
+            9.6
+          ]
         },
         {
           "name": "Maheesh Theekshana",
@@ -1581,7 +2557,12 @@
           "price": 4.4,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Nehal Wadhera",
@@ -1589,7 +2570,12 @@
           "price": 4.2,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Abdul Samad",
@@ -1597,7 +2583,12 @@
           "price": 4.2,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Nitish Rana",
@@ -1605,7 +2596,12 @@
           "price": 4.2,
           "base": 1.5,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            1.5,
+            1.5,
+            13.16
+          ]
         },
         {
           "name": "Glenn Maxwell",
@@ -1613,7 +2609,12 @@
           "price": 4.2,
           "base": 2.0,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Rachin Ravindra",
@@ -1621,7 +2622,12 @@
           "price": 4.0,
           "base": 1.5,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.5,
+            1.5,
+            13.16
+          ]
         },
         {
           "name": "Priyansh Arya",
@@ -1629,7 +2635,12 @@
           "price": 3.8,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Ashutosh Sharma",
@@ -1637,7 +2648,12 @@
           "price": 3.8,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Quinton De Kock",
@@ -1645,7 +2661,12 @@
           "price": 3.6,
           "base": 2.0,
           "role": "Wicketkeeper",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Rahul Tripathi",
@@ -1653,7 +2674,12 @@
           "price": 3.4,
           "base": 0.75,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.75,
+            0.75,
+            9.6
+          ]
         },
         {
           "name": "Anshul Kamboj",
@@ -1661,7 +2687,12 @@
           "price": 3.4,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Mitchell Marsh",
@@ -1669,7 +2700,12 @@
           "price": 3.4,
           "base": 2.0,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Abhinav Manohar",
@@ -1677,7 +2713,12 @@
           "price": 3.2,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Rahul Chahar",
@@ -1685,7 +2726,12 @@
           "price": 3.2,
           "base": 1.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            1.0,
+            1.0,
+            8.77
+          ]
         },
         {
           "name": "Washington Sundar",
@@ -1693,7 +2739,12 @@
           "price": 3.2,
           "base": 2.0,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Tim David",
@@ -1701,7 +2752,12 @@
           "price": 3.0,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Angkrish Raghuvanshi",
@@ -1709,7 +2765,12 @@
           "price": 3.0,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Spencer Johnson",
@@ -1717,7 +2778,12 @@
           "price": 2.8,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Josh Inglis",
@@ -1725,7 +2791,12 @@
           "price": 2.6,
           "base": 2.0,
           "role": "Wicketkeeper",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Sherfane Rutherford",
@@ -1733,7 +2804,12 @@
           "price": 2.6,
           "base": 1.5,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.5,
+            1.5,
+            13.16
+          ]
         },
         {
           "name": "Jacob Bethell",
@@ -1741,7 +2817,12 @@
           "price": 2.6,
           "base": 1.25,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.25,
+            1.25,
+            10.97
+          ]
         },
         {
           "name": "Suyash Sharma",
@@ -1749,7 +2830,12 @@
           "price": 2.6,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Adam Zampa",
@@ -1757,7 +2843,12 @@
           "price": 2.4,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Sam Curran",
@@ -1765,7 +2856,12 @@
           "price": 2.4,
           "base": 2.0,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Azmatullah Omarzai",
@@ -1773,7 +2869,12 @@
           "price": 2.4,
           "base": 1.5,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.5,
+            1.5,
+            13.16
+          ]
         },
         {
           "name": "Shahbaz Ahamad",
@@ -1781,7 +2882,12 @@
           "price": 2.4,
           "base": 1.0,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            1.0,
+            1.0,
+            8.77
+          ]
         },
         {
           "name": "Gerald Coetzee",
@@ -1789,7 +2895,12 @@
           "price": 2.4,
           "base": 1.25,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.25,
+            1.25,
+            10.97
+          ]
         },
         {
           "name": "Mohit Sharma",
@@ -1797,7 +2908,12 @@
           "price": 2.2,
           "base": 0.5,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.5,
+            0.5,
+            6.4
+          ]
         },
         {
           "name": "Gurjapneet Singh",
@@ -1805,7 +2921,12 @@
           "price": 2.2,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Faf Du Plessis",
@@ -1813,7 +2934,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Glenn Phillips",
@@ -1821,7 +2947,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Fazalhaq Farooqi",
@@ -1829,7 +2960,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Mitchell Santner",
@@ -1837,7 +2973,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "R. Sai Kishore",
@@ -1845,7 +2986,12 @@
           "price": 2.0,
           "base": 0.75,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.75,
+            0.75,
+            9.6
+          ]
         },
         {
           "name": "Lockie Ferguson",
@@ -1853,7 +2999,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Devdutt Padikkal",
@@ -1861,7 +3012,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Moeen Ali",
@@ -1869,7 +3025,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Aiden Markram",
@@ -1877,7 +3038,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Nathan Ellis",
@@ -1885,7 +3051,12 @@
           "price": 2.0,
           "base": 1.25,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.25,
+            1.25,
+            10.97
+          ]
         },
         {
           "name": "Rahmanullah Gurbaz",
@@ -1893,7 +3064,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Wicketkeeper",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            5.0,
+            18.3
+          ]
         },
         {
           "name": "Vaibhav Arora",
@@ -1901,7 +3077,12 @@
           "price": 1.8,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Vyshak Vijaykumar",
@@ -1909,7 +3090,12 @@
           "price": 1.8,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Mahipal Lomror",
@@ -1917,7 +3103,12 @@
           "price": 1.7,
           "base": 0.5,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.5,
+            0.5,
+            6.4
+          ]
         },
         {
           "name": "Deepak Hooda",
@@ -1925,7 +3116,12 @@
           "price": 1.7,
           "base": 0.75,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.75,
+            0.75,
+            9.6
+          ]
         },
         {
           "name": "Nuwan Thushara",
@@ -1933,7 +3129,12 @@
           "price": 1.6,
           "base": 0.75,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.75,
+            0.75,
+            9.6
+          ]
         },
         {
           "name": "Yash Thakur",
@@ -1941,7 +3142,12 @@
           "price": 1.6,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Harpreet  Brar",
@@ -1949,7 +3155,12 @@
           "price": 1.5,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Simarjeet Singh",
@@ -1957,7 +3168,12 @@
           "price": 1.5,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Jamie Overton",
@@ -1965,7 +3181,12 @@
           "price": 1.5,
           "base": 1.5,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.5,
+            1.5,
+            13.16
+          ]
         },
         {
           "name": "Rovman Powell",
@@ -1973,7 +3194,12 @@
           "price": 1.5,
           "base": 1.5,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.5,
+            1.5,
+            13.16
+          ]
         },
         {
           "name": "Ajinkya Rahane",
@@ -1981,7 +3207,12 @@
           "price": 1.5,
           "base": 1.5,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            1.5,
+            1.5,
+            13.16
+          ]
         },
         {
           "name": "Kwena Maphaka",
@@ -1989,7 +3220,12 @@
           "price": 1.5,
           "base": 0.75,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.75,
+            0.75,
+            9.6
+          ]
         },
         {
           "name": "Romario Shepherd",
@@ -1997,7 +3233,12 @@
           "price": 1.5,
           "base": 1.5,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.5,
+            1.5,
+            13.16
+          ]
         },
         {
           "name": "Mohd. Arshad Khan",
@@ -2005,7 +3246,12 @@
           "price": 1.3,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Gurnoor Singh Brar",
@@ -2013,7 +3259,12 @@
           "price": 1.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Aaron Hardie",
@@ -2021,7 +3272,12 @@
           "price": 1.25,
           "base": 1.25,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.25,
+            1.25,
+            10.97
+          ]
         },
         {
           "name": "Akash Madhwal",
@@ -2029,7 +3285,12 @@
           "price": 1.2,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Eshan Malinga",
@@ -2037,7 +3298,12 @@
           "price": 1.2,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Vijay Shankar",
@@ -2045,7 +3311,12 @@
           "price": 1.2,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Vaibhav Suryavanshi",
@@ -2053,7 +3324,12 @@
           "price": 1.1,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Brydon Carse",
@@ -2061,7 +3337,12 @@
           "price": 1.0,
           "base": 1.0,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.0,
+            1.0,
+            8.77
+          ]
         },
         {
           "name": "Ryan Rickelton",
@@ -2069,7 +3350,12 @@
           "price": 1.0,
           "base": 1.0,
           "role": "Wicketkeeper",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.0,
+            1.0,
+            8.77
+          ]
         },
         {
           "name": "Lungisani Ngidi",
@@ -2077,7 +3363,12 @@
           "price": 1.0,
           "base": 1.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.0,
+            1.0,
+            8.77
+          ]
         },
         {
           "name": "Jaydev Unadkat",
@@ -2085,7 +3376,12 @@
           "price": 1.0,
           "base": 1.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            1.0,
+            1.0,
+            8.77
+          ]
         },
         {
           "name": "Vishnu Vinod",
@@ -2093,7 +3389,12 @@
           "price": 0.95,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Sameer Rizvi",
@@ -2101,7 +3402,12 @@
           "price": 0.95,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Shubham Dubey",
@@ -2109,7 +3415,12 @@
           "price": 0.8,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Xavier Bartlett",
@@ -2117,7 +3428,12 @@
           "price": 0.8,
           "base": 0.75,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.75,
+            0.75,
+            9.6
+          ]
         },
         {
           "name": "Kuldeep  Sen",
@@ -2125,7 +3441,12 @@
           "price": 0.8,
           "base": 0.75,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.75,
+            0.75,
+            9.6
+          ]
         },
         {
           "name": "Shamar Joseph",
@@ -2133,7 +3454,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.75,
+            0.75,
+            9.6
+          ]
         },
         {
           "name": "Matthew Breetzke",
@@ -2141,7 +3467,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.75,
+            0.75,
+            9.6
+          ]
         },
         {
           "name": "Donovan Ferreira",
@@ -2149,7 +3480,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.75,
+            0.75,
+            9.6
+          ]
         },
         {
           "name": "Umran  Malik",
@@ -2157,7 +3493,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.75,
+            0.75,
+            9.6
+          ]
         },
         {
           "name": "Dushmantha Chameera",
@@ -2165,7 +3506,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.75,
+            0.75,
+            9.6
+          ]
         },
         {
           "name": "Lizaad Williams",
@@ -2173,7 +3519,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.75,
+            0.75,
+            9.6
+          ]
         },
         {
           "name": "Ishant Sharma",
@@ -2181,7 +3532,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.75,
+            0.75,
+            9.6
+          ]
         },
         {
           "name": "Jayant Yadav",
@@ -2189,7 +3545,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.75,
+            0.75,
+            9.6
+          ]
         },
         {
           "name": "Reece Topley",
@@ -2197,7 +3558,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.75,
+            0.75,
+            9.6
+          ]
         },
         {
           "name": "Kamindu Mendis",
@@ -2205,7 +3571,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.75,
+            0.75,
+            9.6
+          ]
         },
         {
           "name": "M. Siddharth",
@@ -2213,7 +3584,12 @@
           "price": 0.75,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Manish Pandey",
@@ -2221,7 +3597,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.75,
+            0.75,
+            9.6
+          ]
         },
         {
           "name": "Karim Janat",
@@ -2229,7 +3610,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.75,
+            0.75,
+            9.6
+          ]
         },
         {
           "name": "Robin Minz",
@@ -2237,7 +3623,12 @@
           "price": 0.65,
           "base": 0.3,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Kumar Kushagra",
@@ -2245,7 +3636,12 @@
           "price": 0.65,
           "base": 0.3,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Vansh Bedi",
@@ -2253,7 +3649,12 @@
           "price": 0.55,
           "base": 0.3,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Vipraj Nigam",
@@ -2261,7 +3662,12 @@
           "price": 0.5,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Karn Sharma",
@@ -2269,7 +3675,12 @@
           "price": 0.5,
           "base": 0.5,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.5,
+            0.5,
+            6.4
+          ]
         },
         {
           "name": "Karun Nair",
@@ -2277,7 +3688,12 @@
           "price": 0.5,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Swapnil Singh",
@@ -2285,7 +3701,12 @@
           "price": 0.5,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Madhav Tiwari",
@@ -2293,7 +3714,12 @@
           "price": 0.4,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Zeeshan Ansari",
@@ -2301,7 +3727,12 @@
           "price": 0.4,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Anukul Roy",
@@ -2309,7 +3740,12 @@
           "price": 0.4,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Yudhvir Charak",
@@ -2317,7 +3753,12 @@
           "price": 0.35,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Himmat Singh",
@@ -2325,7 +3766,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Prince Yadav",
@@ -2333,7 +3779,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Yuvraj Chaudhary",
@@ -2341,7 +3792,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Rajvardhan Hangargekar",
@@ -2349,7 +3805,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Arshin Kulkarni",
@@ -2357,7 +3818,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Vignesh Puthur",
@@ -2365,7 +3831,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Bevan John Jacobs",
@@ -2373,7 +3844,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Venkata Satyanarayana Penmetsa",
@@ -2381,7 +3857,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Raj Angad Bawa",
@@ -2389,7 +3870,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Shrijith Krishnan",
@@ -2397,7 +3883,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Ashwani Kumar",
@@ -2405,7 +3896,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Arjun  Tendulkar",
@@ -2413,7 +3909,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Mayank Markande",
@@ -2421,7 +3922,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Luvnith Sisodia",
@@ -2429,7 +3935,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Akash Singh",
@@ -2437,7 +3948,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Pravin Dubey",
@@ -2445,7 +3961,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Pyla Avinash",
@@ -2453,7 +3974,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Musheer Khan",
@@ -2461,7 +3987,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Harnoor Pannu",
@@ -2469,7 +4000,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Ashok Sharma",
@@ -2477,7 +4013,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Kunal Rathore",
@@ -2485,7 +4026,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Kumar Kartikeya Singh",
@@ -2493,7 +4039,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Nishant Sindhu",
@@ -2501,7 +4052,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Anuj Rawat",
@@ -2509,7 +4065,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Manav Suthar",
@@ -2517,7 +4078,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Kulwant Khejroliya",
@@ -2525,7 +4091,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Suryansh  Shedge",
@@ -2533,7 +4104,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Mohit Rathee",
@@ -2541,7 +4117,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Abhinandan Singh",
@@ -2549,7 +4130,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Swastik Chhikara",
@@ -2557,7 +4143,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Manoj Bhandage",
@@ -2565,7 +4156,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Aniket Verma",
@@ -2573,7 +4169,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Atharva Taide",
@@ -2581,7 +4182,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Sachin Baby",
@@ -2589,7 +4195,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Andre Siddarth",
@@ -2597,7 +4208,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Shreyas Gopal",
@@ -2605,7 +4221,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Ramakrishna Ghosh",
@@ -2613,7 +4234,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Kamlesh Nagarkoti",
@@ -2621,7 +4247,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Mukesh Choudhary",
@@ -2629,7 +4260,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Shaik Rasheed",
@@ -2637,7 +4273,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Darshan Nalkande",
@@ -2645,7 +4286,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Ajay Mandal",
@@ -2653,7 +4299,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Manvanth Kumar L",
@@ -2661,7 +4312,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Tripurana Vijay",
@@ -2669,7 +4325,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Digvesh Singh",
@@ -2677,7 +4338,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         },
         {
           "name": "Aryan Juyal",
@@ -2685,7 +4351,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.45
+          ]
         }
       ]
     },
@@ -2698,7 +4369,12 @@
           "price": 25.2,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Sarfaraz Khan",
@@ -2706,7 +4382,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.75,
+            0.75,
+            6.81
+          ]
         },
         {
           "name": "David Miller",
@@ -2714,7 +4395,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Prithvi Shaw",
@@ -2722,7 +4408,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.75,
+            0.75,
+            6.81
+          ]
         },
         {
           "name": "Wanindu Hasaranga",
@@ -2730,7 +4421,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Venkatesh Iyer",
@@ -2738,7 +4434,12 @@
           "price": 7.0,
           "base": 2.0,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Liam Livingstone",
@@ -2746,7 +4447,12 @@
           "price": 13.0,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Rachin Ravindra",
@@ -2754,7 +4460,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Finn Allen",
@@ -2762,7 +4473,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Quinton De Kock",
@@ -2770,7 +4486,12 @@
           "price": 1.0,
           "base": 1.0,
           "role": "Wicketkeeper",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.0,
+            1.6,
+            8.15
+          ]
         },
         {
           "name": "Ben Duckett",
@@ -2778,7 +4499,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Akash Deep",
@@ -2786,7 +4512,12 @@
           "price": 1.0,
           "base": 1.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            1.0,
+            1.6,
+            8.15
+          ]
         },
         {
           "name": "Jacob Duffy",
@@ -2794,7 +4525,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Matt Henry",
@@ -2802,7 +4538,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Shivam Mavi",
@@ -2810,7 +4551,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.75,
+            0.75,
+            6.81
+          ]
         },
         {
           "name": "Anrich Nortje",
@@ -2818,7 +4564,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Matheesha Pathirana",
@@ -2826,7 +4577,12 @@
           "price": 18.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Ravi Bishnoi",
@@ -2834,7 +4590,12 @@
           "price": 7.2,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Rahul Chahar",
@@ -2842,7 +4603,12 @@
           "price": 5.2,
           "base": 1.0,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            1.0,
+            1.6,
+            8.15
+          ]
         },
         {
           "name": "Akeal Hosein",
@@ -2850,7 +4616,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Auqib Dar",
@@ -2858,7 +4629,12 @@
           "price": 8.4,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Shivang Kumar",
@@ -2866,7 +4642,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Prashant Veer",
@@ -2874,7 +4655,12 @@
           "price": 14.2,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Mukul Choudhary",
@@ -2882,7 +4668,12 @@
           "price": 2.6,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Kartik Sharma",
@@ -2890,7 +4681,12 @@
           "price": 14.2,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Tejasvi Singh",
@@ -2898,7 +4694,12 @@
           "price": 3.0,
           "base": 0.3,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Sushant Mishra",
@@ -2906,7 +4707,12 @@
           "price": 0.9,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Ashok Sharma",
@@ -2914,7 +4720,12 @@
           "price": 0.9,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Naman Tiwari",
@@ -2922,7 +4733,12 @@
           "price": 1.0,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Kartik Tyagi",
@@ -2930,7 +4746,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Yash Raj Punja",
@@ -2938,7 +4759,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Vignesh Puthur",
@@ -2946,7 +4772,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Prashant Solanki",
@@ -2954,7 +4785,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Pathum Nissanka",
@@ -2962,7 +4798,12 @@
           "price": 4.0,
           "base": 0.75,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.75,
+            0.75,
+            6.81
+          ]
         },
         {
           "name": "Rahul Tripathi",
@@ -2970,7 +4811,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.75,
+            0.75,
+            6.81
+          ]
         },
         {
           "name": "Ben Dwarshuis",
@@ -2978,7 +4824,12 @@
           "price": 4.4,
           "base": 1.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.0,
+            1.6,
+            8.15
+          ]
         },
         {
           "name": "Zak Foulkes",
@@ -2986,7 +4837,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.75,
+            0.75,
+            6.81
+          ]
         },
         {
           "name": "Jason Holder",
@@ -2994,7 +4850,12 @@
           "price": 7.0,
           "base": 2.0,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Matthew Short",
@@ -3002,7 +4863,12 @@
           "price": 1.5,
           "base": 1.5,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.5,
+            2.4,
+            12.22
+          ]
         },
         {
           "name": "Tom Banton",
@@ -3010,7 +4876,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Jordan Cox",
@@ -3018,7 +4889,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.75,
+            0.75,
+            6.81
+          ]
         },
         {
           "name": "Josh Inglis",
@@ -3026,7 +4902,12 @@
           "price": 8.6,
           "base": 2.0,
           "role": "Wicketkeeper",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Tim Seifert",
@@ -3034,7 +4915,12 @@
           "price": 1.5,
           "base": 1.5,
           "role": "Wicketkeeper",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            1.5,
+            2.4,
+            12.22
+          ]
         },
         {
           "name": "Kyle Jamieson",
@@ -3042,7 +4928,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Adam Milne",
@@ -3050,7 +4941,12 @@
           "price": 2.4,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Lungisani Ngidi",
@@ -3058,7 +4954,12 @@
           "price": 2.0,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Mustafizur Rahman",
@@ -3066,7 +4967,12 @@
           "price": 9.2,
           "base": 2.0,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Kuldeep Sen",
@@ -3074,7 +4980,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.75,
+            0.75,
+            6.81
+          ]
         },
         {
           "name": "Danish Malewar",
@@ -3082,7 +4993,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Aman Rao Perala",
@@ -3090,7 +5006,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Akshat Raghuwanshi",
@@ -3098,7 +5019,12 @@
           "price": 2.2,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Satvik Deswal",
@@ -3106,7 +5032,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Aman Khan",
@@ -3114,7 +5045,12 @@
           "price": 0.4,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Vicky Ostwal",
@@ -3122,7 +5058,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Mayank Rawat",
@@ -3130,7 +5071,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Mangesh Yadav",
@@ -3138,7 +5084,12 @@
           "price": 5.2,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Salil Arora",
@@ -3146,7 +5097,12 @@
           "price": 1.5,
           "base": 0.3,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Ravi Singh",
@@ -3154,7 +5110,12 @@
           "price": 0.95,
           "base": 0.3,
           "role": "Wicketkeeper",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Sakib Hussain",
@@ -3162,7 +5123,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Mohammad Izhar",
@@ -3170,7 +5136,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Onkar Tarmale",
@@ -3178,7 +5149,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Prithviraj Yarra",
@@ -3186,7 +5162,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Pravin Dubey",
@@ -3194,7 +5175,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Cooper Connolly",
@@ -3202,7 +5188,12 @@
           "price": 3.0,
           "base": 2.0,
           "role": "Batter",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            2.0,
+            6.25,
+            17.7
+          ]
         },
         {
           "name": "Luke Wood",
@@ -3210,7 +5201,12 @@
           "price": 0.75,
           "base": 0.75,
           "role": "Bowler",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.75,
+            0.75,
+            6.81
+          ]
         },
         {
           "name": "Sahil Parakh",
@@ -3218,7 +5214,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Amit Kumar",
@@ -3226,7 +5227,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Vishal Nishad",
@@ -3234,7 +5240,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Atharva Ankolekar",
@@ -3242,7 +5253,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Praful Hinge",
@@ -3250,7 +5266,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Krains Fuletra",
@@ -3258,7 +5279,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Vihaan Malhotra",
@@ -3266,7 +5292,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Sarthak Ranjan",
@@ -3274,7 +5305,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Batter",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Brijesh Sharma",
@@ -3282,7 +5318,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Kanishk Chouhan",
@@ -3290,7 +5331,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "Bowler",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Daksh Kamra",
@@ -3298,7 +5344,12 @@
           "price": 0.3,
           "base": 0.3,
           "role": "All-Rounder",
-          "origin": "indian"
+          "origin": "indian",
+          "band": [
+            0.3,
+            0.3,
+            3.23
+          ]
         },
         {
           "name": "Jack Edwards",
@@ -3306,7 +5357,12 @@
           "price": 3.0,
           "base": 0.5,
           "role": "All-Rounder",
-          "origin": "overseas"
+          "origin": "overseas",
+          "band": [
+            0.5,
+            0.5,
+            4.54
+          ]
         }
       ]
     }
@@ -3467,36 +5523,36 @@
         "year": 2023,
         "players": 228,
         "spearman": {
-          "model": 0.502,
-          "baseline": 0.454
+          "model": 0.509,
+          "baseline": 0.455
         },
         "mae": {
-          "model": 3.595,
+          "model": 3.585,
           "baseline": 4.158
         }
       },
       {
         "year": 2024,
-        "players": 220,
+        "players": 223,
         "spearman": {
-          "model": 0.492,
-          "baseline": 0.505
+          "model": 0.498,
+          "baseline": 0.507
         },
         "mae": {
-          "model": 3.57,
-          "baseline": 4.145
+          "model": 3.586,
+          "baseline": 4.126
         }
       },
       {
         "year": 2025,
-        "players": 226,
+        "players": 227,
         "spearman": {
-          "model": 0.652,
-          "baseline": 0.61
+          "model": 0.655,
+          "baseline": 0.613
         },
         "mae": {
-          "model": 3.59,
-          "baseline": 3.602
+          "model": 3.573,
+          "baseline": 3.586
         }
       }
     ]
