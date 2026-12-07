@@ -86,10 +86,10 @@ def test_price_follows_the_verdict(monkeypatch, tmp_path):
     module.chosen_price.cache_clear()
     try:
         assert module.chosen_price() is price.PriceBaseline
-        assert calls == ["pinball", "pinball"]
+        assert calls == ["pinball"]  # one candidate since the hurdle model went (F3)
         monkeypatch.setattr(module, "beats_baseline", lambda r, m: True)
         module.chosen_price.cache_clear()
-        assert module.chosen_price() is price.HurdlePrice
+        assert module.chosen_price() is price.PriceModel
     finally:
         module.chosen_price.cache_clear()
 
@@ -99,3 +99,27 @@ def test_missing_verdict_years_fall_back_to_the_baseline(tmp_path):
     from auction.market import price
 
     assert module.chosen_price(tmp_path) is price.PriceBaseline
+
+
+def test_served_predictors_match_the_committed_report():
+    """F3: what predict() serves must be what the committed report says M5 uses."""
+    from pathlib import Path
+
+    from auction.market import predict as module
+    from auction.market import price
+    from auction.market.sold import SoldModel
+
+    report = (
+        Path(__file__).parent.parent / "reports" / "market-model-baseline.md"
+    ).read_text(encoding="utf-8")
+    served_price = {
+        "the base-price-band baseline": price.PriceBaseline,
+        "the linear quantile model": price.PriceModel,
+    }
+    line = next(
+        row for row in report.splitlines() if "**Price quantiles used by M5**" in row
+    )
+    named = line.split(": ", 1)[1].rstrip(".")
+    assert module.chosen_price() is served_price[named]
+    p_sold_usable = "- **P(sold)**: usable by M5." in report
+    assert (module.chosen_sold() is SoldModel) == p_sold_usable

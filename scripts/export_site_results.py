@@ -22,7 +22,6 @@ VERDICT = ROOT / "data" / "valuation" / "verdict.json"
 # (report section title, key, display title, metric, lower is better)
 MARKET_SECTIONS = (
     ("Price quantiles", "price", "Price band", "pinball", True),
-    ("Price quantiles, hurdle model", "price_hurdle", "Price band, hurdle variant", "pinball", True),
     ("Buyer", "buyer", "Winning team", "log_loss", True),
 )
 
@@ -127,7 +126,6 @@ def replay(report: str) -> dict:
 BAND_NAMES = {
     "PriceBaseline": "the base-price-band lookup",
     "PriceModel": "the quantile regression",
-    "HurdlePrice": "the two-part hurdle model",
 }
 
 

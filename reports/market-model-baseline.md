@@ -13,7 +13,6 @@ Each fold holds out one auction and trains on the others. 2026 is held out for M
 ## Verdicts
 
 - **Price quantiles**: not usable beyond its baseline. The model does not beat the baseline on pinball in both the 2023 and 2024 folds.
-- **Price quantiles, hurdle model**: not usable beyond its baseline. The model does not beat the baseline on pinball in both the 2023 and 2024 folds.
 - **Price quantiles used by M5**: the base-price-band baseline.
 - **Buyer**: usable by M5. The model beats its baseline on log_loss in both the 2023 and 2024 folds.
 - **P(sold)**: usable by M5. The model beats its baseline on log_loss in both the 2023 and 2024 folds.
@@ -34,23 +33,6 @@ Without 2025 (2023 and 2024 folds only):
 |---|---|---|---|---|
 | 2023 | 2024 | 80 | 0.216 / 0.193 | 0.925 / 0.963 |
 | 2024 | 2023 | 72 | 0.278 / 0.278 | 0.792 / 0.764 |
-
-## Price quantiles, hurdle model
-
-Same target, folds and baseline as above. The model has two parts: a logistic fit of the chance a player sells at exactly base price, from base-price band, overseas, mega and role; then the above-base ratios within the player's band. Quantile t is base price when that chance is at least t, otherwise the (t - p) / (1 - p) quantile of the above-base ratios.
-
-| Test year | Trained on | Rows | pinball (model / baseline) | coverage_80 (model / baseline) |
-|---|---|---|---|---|
-| 2023 | 2024, 2025 | 80 | 0.172 / 0.169 | 0.875 / 0.912 |
-| 2024 | 2023, 2025 | 72 | 0.272 / 0.272 | 0.736 / 0.764 |
-| 2025 (diagnostic) | 2023, 2024 | 182 | 0.195 / 0.192 | 0.951 / 0.945 |
-
-Without 2025 (2023 and 2024 folds only):
-
-| Test year | Trained on | Rows | pinball (model / baseline) | coverage_80 (model / baseline) |
-|---|---|---|---|---|
-| 2023 | 2024 | 80 | 0.206 / 0.193 | 0.938 / 0.963 |
-| 2024 | 2023 | 72 | 0.264 / 0.278 | 0.750 / 0.764 |
 
 ## Buyer
 
