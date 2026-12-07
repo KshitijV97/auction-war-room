@@ -72,6 +72,7 @@
         <div class="stage-head"><span class="stage-num" aria-hidden="true">4</span><h2 id="s4">Supervised learning and honest evaluation</h2></div>
         <p>Regression and classification, train and test splits, cross-validation, overfitting, and data leakage. Leakage deserves extra care: a model that sees any information from after the auction date will look brilliant in testing and fail in the real room.</p>
         <p class="why">Used in: every model in the project, and in the backtest against the 2026 auction.</p>
+        <p class="why">In practice: with only 70 to 180 sales per auction, the project holds out one whole auction at a time and compares every model with a plain baseline. Both habits changed an answer: the price model looked reasonable on its own and turned out no better than a lookup by base price. Report how many rows each score rests on.</p>
         <ul class="sources">
           <li><a href="https://www.statlearning.com/">An Introduction to Statistical Learning (with Python)</a> by James, Witten, Hastie, Tibshirani and Taylor <span class="kind">Free book and videos. The clearest single text for this stage.</span></li>
           <li><a href="https://www.coursera.org/specializations/machine-learning-introduction">Machine Learning Specialization</a> with Andrew Ng <span class="kind">Online course, free to audit.</span></li>
@@ -123,7 +124,7 @@
         </ul>
       </section>
 
-      <p class="footer">This pathway grows with the project: as each stage of the model is built, its section gains notes on what mattered in practice. Last updated 6 December 2026.</p>
+      <p class="footer">This pathway grows with the project: as each stage of the model is built, its section gains notes on what mattered in practice. Last updated 7 December 2026.</p>
     </div>
   </main>
 </body>

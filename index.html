@@ -55,7 +55,7 @@
         <li>
           <strong>Value each player.</strong> Gradient-boosted models trained on ball-by-ball data predict each player's impact next season, with an honest range rather than a single number.
         </li>
-        <li>
+        <li class="done">
           <strong>Model the market.</strong> Separate models estimate whether a player sells, which price band the bidding reaches, and which team is most likely to win, using each team's purse and squad gaps.
         </li>
         <li>
@@ -76,15 +76,29 @@
       </table>
 
       <h2>Where it stands</h2>
-      <p>The rules engine and replay are built and tested. Replaying all 77 sales from the 2026 Mini Auction reproduces every team's published final purse to the lakh, and every squad ends at 25 players.</p>
+      <p>Two pieces are built and tested: the rules engine with its replay, and a first market model. Replaying all 77 sales from the 2026 Mini Auction reproduces every team's published final purse to the lakh, and every squad ends at 25 players.</p>
       <div class="finding">
         <p><strong>The replay caught a wrong rule on its first run.</strong> The published bid ladder said steps rise to ₹25 L above ₹5 Cr. Under that ladder, nine real 2026 prices were impossible, including Cameron Green's ₹25.20 Cr.</p>
         <p>All 77 prices fit a ladder that stays at ₹20 L from ₹2 Cr upward, so the rules were corrected to match. This is the kind of quiet error that would otherwise have skewed every bid ceiling built on top.</p>
       </div>
       <p>No official rulebook was reachable, so every rule value records where it came from. The real auction data also has limits: it never pushes a team close to the money it must keep back, so that rule is still untested against reality.</p>
-      <p>Next up is the player valuation model.</p>
 
-      <p class="footer">Built in the open. Figures come from iplt20.com and published media coverage; no figure here is an official IPL statement. Last updated 6 December 2026.</p>
+      <h3>The first market model</h3>
+      <p>The market model was trained and scored on the 2023, 2024 and 2025 auctions, always holding one auction out and training on the others. The 2026 auction stays locked away for the backtest, and the code refuses to touch it. Each model is scored against a plain baseline, so a fancy model has to earn its place.</p>
+      <table class="rules-table">
+        <thead><tr><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>Which team buys?</td><td>Usable, narrowly. It beats picking uniformly among teams that could legally buy, and ranks the real buyer in its top three about 36% of the time in 2023 against 24% for the baseline.</td></tr>
+          <tr><td>What price band?</td><td>Not better than a simple lookup by base price. It does worse in 2023 and ties in 2024.</td></tr>
+          <tr><td>Will the player sell?</td><td>Cannot be tested yet. No public source lists which players were actually brought to the floor, only who sold and the whole registered pool.</td></tr>
+        </tbody>
+      </table>
+      <div class="finding">
+        <p><strong>The data, not the model, is the limit.</strong> Each auction holds only 70 to 180 sales, so a few players move a score by several points. The official feed's capped and uncapped label also disagrees with Wikipedia for some players in both directions, so it was left out rather than trusted.</p>
+      </div>
+      <p>Next up is the backtest on the 2026 auction, then the player valuation model.</p>
+
+      <p class="footer">Built in the open. Figures come from iplt20.com and published media coverage; no figure here is an official IPL statement. Last updated 7 December 2026.</p>
     </div>
   </main>
   <script src="board.js"></script>
