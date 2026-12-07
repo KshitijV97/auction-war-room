@@ -99,7 +99,7 @@
       </div>
 
       <h3>The first market model</h3>
-      <p>The market model was trained and scored on the 2023, 2024 and 2025 auctions, always holding one auction out and training on the others. The 2026 auction was locked away for the backtest, and the code refused to touch it until then. Each model is scored against a plain baseline, so a fancy model has to earn its place.</p>
+      <p>The market model was trained and scored on the 2023, 2024 and 2025 auctions, always holding one auction out and training on the others. The 2026 outcomes were excluded from fitting before the frozen run, though people had seen the auction while building the rules replay. Each model is scored against a plain baseline, so a more complex model has to earn its place.</p>
       <table class="rules-table rules-table--outcomes">
         <thead><tr><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
         <tbody>
@@ -137,7 +137,7 @@
         </tbody>
       </table>
       <div class="finding">
-        <p><strong>The price loss had one cause.</strong> About 60% of sold players go at exactly their base price. The price model draws a straight line through base price, so for many cheaper players it predicts a price above base when most of them sell at base. A two-part model was then built to fix this. It first estimates the chance a player sells at base, then the price above base. It was scored once on the 2023 and 2024 auctions, under a pass condition set beforehand, and came close but didn't pass. It was later removed from the code. The market's price output uses the base-price lookup, and the code switches to a model only if it beats that lookup in both test seasons.</p>
+        <p><strong>One likely reason for the price loss.</strong> In 2026, 50 of 77 sold players went at exactly their base price. A linear price model struggles with that spike. A two-part model estimated the chance of selling at base and the distribution above base; it came close in earlier folds but did not pass the pre-set rule. It was removed. The served price output is the base-price lookup until a candidate beats it in both verdict seasons.</p>
       </div>
       <p>The samples are small, so differences of a few hundredths can be noise. People also read the 2026 auction data while building the replay, so the test was clean of model fitting but not of human eyes.</p>
       <div class="finding">
