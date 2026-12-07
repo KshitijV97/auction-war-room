@@ -24,8 +24,70 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How this was built: the mathematics of an IPL auction model</title>
-  <meta name="description" content="The mathematics, statistics, probability and machine learning behind Auction War Room, written as a textbook for readers with no machine-learning or Python background.">
+  <title>How to Model the IPL Auction: Maths and Machine Learning Guide | IPL Auction War Room</title>
+  <meta name="description" content="A free, beginner-friendly textbook on modelling the IPL player auction: rules, probability, valuation, market models and backtesting, with worked examples.">
+  <meta name="keywords" content="IPL auction model, IPL auction machine learning, cricket analytics, IPL player valuation">
+  <meta name="author" content="Kshitij Vengurlekar">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://kshitijv97.github.io/ipl-auction-war-room/learn.html">
+  <meta name="theme-color" content="#1e3a2b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IPL Auction War Room">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="How to model the IPL auction: a free maths and ML guide">
+  <meta property="og:description" content="A free, beginner-friendly textbook on modelling the IPL player auction: rules, probability, valuation, market models and backtesting, with worked examples.">
+  <meta property="og:url" content="https://kshitijv97.github.io/ipl-auction-war-room/learn.html">
+  <meta property="og:image" content="https://kshitijv97.github.io/ipl-auction-war-room/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Auction War Room: IPL 2027 Mini Auction, by the numbers. 16 December 2026, ₹130 Cr purse, 10 teams.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to model the IPL auction: a free maths and ML guide">
+  <meta name="twitter:description" content="A free, beginner-friendly textbook on modelling the IPL player auction: rules, probability, valuation, market models and backtesting, with worked examples.">
+  <meta name="twitter:image" content="https://kshitijv97.github.io/ipl-auction-war-room/assets/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://kshitijv97.github.io/ipl-auction-war-room/#website",
+      "name": "IPL Auction War Room",
+      "alternateName": "Auction War Room IPL",
+      "url": "https://kshitijv97.github.io/ipl-auction-war-room/",
+      "description": "Open data and models for the IPL player auction.",
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://kshitijv97.github.io/ipl-auction-war-room/learn.html#webpage",
+      "url": "https://kshitijv97.github.io/ipl-auction-war-room/learn.html",
+      "name": "How to Model the IPL Auction: Maths and Machine Learning Guide | Auction War Room",
+      "description": "A free, beginner-friendly textbook on modelling the IPL player auction: rules, probability, valuation, market models and backtesting, with worked examples.",
+      "isPartOf": {
+        "@id": "https://kshitijv97.github.io/ipl-auction-war-room/#website"
+      },
+      "dateModified": "2026-12-07",
+      "inLanguage": "en-IN",
+      "primaryImageOfPage": "https://kshitijv97.github.io/ipl-auction-war-room/assets/og-image.png"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "How this was built: the mathematics of an IPL auction model",
+      "url": "https://kshitijv97.github.io/ipl-auction-war-room/learn.html",
+      "author": {
+        "@type": "Person",
+        "name": "Kshitij Vengurlekar"
+      },
+      "dateModified": "2026-12-07",
+      "image": "https://kshitijv97.github.io/ipl-auction-war-room/assets/og-image.png"
+    }
+  ]
+}
+  </script>
   <link rel="stylesheet" href="style.css">
   <script>
     window.MathJax = {
@@ -42,12 +104,13 @@ TEMPLATE = """<!DOCTYPE html>
   <a class="skip" href="#content">Skip to content</a>
   <header class="masthead">
     <div class="masthead-inner">
-      <a class="wordmark" href="./">Auction War Room</a>
+      <a class="wordmark" href="./" aria-label="IPL Auction War Room, home"><span>IPL Auction <em>War Room</em></span></a>
       <nav aria-label="Site">
-        <a href="./">The project</a>
-        <a href="results.html">Results</a>
+        <a href="./">Auction results</a>
+        <a href="ipl-2027-auction.html">IPL 2027 auction</a>
+        <a href="project.html">About the project</a>
         <a href="learn.html" aria-current="page">How it was built</a>
-        <a href="https://github.com/KshitijV97/auction-war-room">Code</a>
+        <a href="https://github.com/KshitijV97/ipl-auction-war-room">Code</a>
       </nav>
     </div>
   </header>
@@ -64,6 +127,8 @@ TEMPLATE = """<!DOCTYPE html>
 __BODY__
     </div>
   </main>
+  <script data-goatcounter="https://kshitijv97.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 """

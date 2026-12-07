@@ -1,21 +1,18 @@
-<p align="center">
-  <a href="https://kshitijv97.github.io/auction-war-room/"><img src="docs/assets/logo.svg" alt="Auction War Room logo" width="96" height="96"></a>
-</p>
-
-<h1 align="center">Auction War Room</h1>
+<h1 align="center">IPL Auction War Room</h1>
 
 <p align="center"><strong>Open data and models for the IPL 2027 Mini Auction (16 December 2026): team purses, open slots, who sells, the likely price band and which team buys.</strong></p>
 
 <p align="center">
-  <a href="https://kshitijv97.github.io/auction-war-room/"><img alt="Project site" src="https://img.shields.io/badge/site-IPL%202027%20auction-1e3a2b"></a>
-  <a href="https://github.com/KshitijV97/auction-war-room/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/KshitijV97/auction-war-room/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://kshitijv97.github.io/ipl-auction-war-room/"><img alt="Project site" src="https://img.shields.io/badge/site-IPL%202027%20auction-1e3a2b"></a>
+  <a href="https://github.com/KshitijV97/ipl-auction-war-room/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/KshitijV97/ipl-auction-war-room/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python 3.12 and 3.13" src="https://img.shields.io/badge/python-3.12%20%7C%203.13-cdb37a">
 </p>
 
 <p align="center">
-  <a href="https://kshitijv97.github.io/auction-war-room/">IPL 2027 auction overview</a> ·
-  <a href="https://kshitijv97.github.io/auction-war-room/results.html">IPL auction results 2023 to 2026</a> ·
-  <a href="https://kshitijv97.github.io/auction-war-room/learn.html">How to model the IPL auction</a>
+  <a href="https://kshitijv97.github.io/ipl-auction-war-room/">IPL auction results 2023 to 2026</a> ·
+  <a href="https://kshitijv97.github.io/ipl-auction-war-room/ipl-2027-auction.html">IPL 2027 auction purses and slots</a> ·
+  <a href="https://kshitijv97.github.io/ipl-auction-war-room/project.html">About the project</a> ·
+  <a href="https://kshitijv97.github.io/ipl-auction-war-room/learn.html">How to model the IPL auction</a>
 </p>
 
 An independent fan project; no figure here is an official IPL or BCCI statement.
@@ -26,7 +23,7 @@ Models the IPL player auction: which players sell, for roughly how much, who is 
 
 Most public price models train on player statistics and stop. This project treats the auction as a sequential game under hard rules (purse, squad size, overseas cap, bid ladder), tests every model against a plain baseline, and keeps the 2026 auction locked away until one recorded backtest.
 
-Public site: <https://kshitijv97.github.io/auction-war-room/>
+Public site: <https://kshitijv97.github.io/ipl-auction-war-room/>
 
 **New here?** Read [How this was built](docs/learning-pathway.md), the textbook walkthrough of the maths and models, with the scores and the lessons.
 
@@ -104,7 +101,7 @@ Also useful:
 
 ### Learning pathway
 
-**Start here if you want the maths, not just the results.** [How this was built](docs/learning-pathway.md) is the project's textbook: the rules, the statistics, the probability, the models, the 2026 scores, and the lessons, written for a reader with no machine-learning or Python background. It is also the main page of the [learning pathway on the site](https://kshitijv97.github.io/auction-war-room/learn.html).
+**Start here if you want the maths, not just the results.** [How this was built](docs/learning-pathway.md) is the project's textbook: the rules, the statistics, the probability, the models, the 2026 scores, and the lessons, written for a reader with no machine-learning or Python background. It is also the main page of the [learning pathway on the site](https://kshitijv97.github.io/ipl-auction-war-room/learn.html).
 
 The older course-and-book reading list is kept as the textbook's [Appendix D](docs/learning-pathway.md#appendix-d-reading-list), so you can go from an explanation of a model to a free source for learning it.
 
