@@ -256,6 +256,63 @@ evidence, but the complete current pipeline and the future bid ceiling
 have no independent 2026 test. The pre-M5 remediation gate in
 <code>docs/plans/2026-12-07-pre-m5-remediation-plan.md</code> lists the
 checks still required.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Component</th>
+<th>Frozen 2026 test (<code>m4-freeze</code>, scored once)</th>
+<th>Current verdict (2023 and 2024 folds)</th>
+<th>Served for 2027</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price band</td>
+<td>Model 0.242 pinball against baseline 0.213: the model lost</td>
+<td>The model does not beat the baseline in both folds</td>
+<td>Baseline band (percentiles within the base-price band), the
+comparator in the 2026 test, not its headline</td>
+</tr>
+<tr>
+<td>Winning team</td>
+<td>Model 2.237 log loss against uniform 2.303: the model won</td>
+<td>The model beats uniform in both folds (2.285 against 2.303)</td>
+<td>Buyer model, as a pre-auction prior</td>
+</tr>
+<tr>
+<td>P(sold | shortlisted)</td>
+<td>Not scored: the model did not exist yet</td>
+<td>The model beats the band sale rate in both folds (0.468 against
+0.487, 0.475 against 0.490)</td>
+<td>Sale model</td>
+</tr>
+<tr>
+<td>Season points</td>
+<td>Baseline 0.545 Spearman (headline) against model 0.583</td>
+<td>The model does not beat the baseline in every season</td>
+<td>Baseline</td>
+</tr>
+<tr>
+<td>FMV</td>
+<td>Flat-rate baseline only</td>
+<td>The power-liquidity curve beats the flat rate in both folds (1.055
+against 1.181, 1.387 against 1.390)</td>
+<td>Power-liquidity curve, added after the test</td>
+</tr>
+<tr>
+<td>Bid ceilings (M5)</td>
+<td>Not built</td>
+<td>Not built</td>
+<td>Not built; no test</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2 id="contents">Contents</h2>
 <ul>
@@ -4198,6 +4255,7 @@ Appendix D.</p>
 committed reports and records as of 7 December 2026. The 2026 backtest
 is frozen and will not be re-run; later fixes are judged on the 2023 to
 2025 folds and are reported separately.</em></p>
+
 
       <p class="footer">Built by Kshitij Vengurlekar · <a href="https://kshitijv.vercel.app/" rel="noopener">Portfolio</a> · <a href="https://www.linkedin.com/in/kshitijv97/" rel="noopener">LinkedIn</a></p>
     </div>

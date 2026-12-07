@@ -1,10 +1,15 @@
 {
   "generated": "2026-12-07",
-  "commit": "4bc434d",
+  "commit": "f20ec2c",
   "band_model": "the base-price-band lookup",
+  "band_method": "Baseline band: the 10th, 50th and 90th percentiles of past prices within the player's base-price band. Each auction's bands are fitted without that auction (see band_trained_on). The frozen 2026 test pre-dates this choice of band; see the evidence table on the project page.",
   "auctions": {
     "2023": {
       "type": "mini",
+      "band_trained_on": [
+        2024,
+        2025
+      ],
       "players": [
         {
           "name": "Sam Curran",
@@ -1050,6 +1055,10 @@
     },
     "2024": {
       "type": "mini",
+      "band_trained_on": [
+        2023,
+        2025
+      ],
       "players": [
         {
           "name": "Mitchell Starc",
@@ -1991,6 +2000,10 @@
     },
     "2025": {
       "type": "mega",
+      "band_trained_on": [
+        2023,
+        2024
+      ],
       "players": [
         {
           "name": "Rishabh Pant",
@@ -4362,6 +4375,11 @@
     },
     "2026": {
       "type": "mini",
+      "band_trained_on": [
+        2023,
+        2024,
+        2025
+      ],
       "players": [
         {
           "name": "Cameron Green",
