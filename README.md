@@ -1,1 +1,116 @@
 # auction-war-room
+
+Models the IPL player auction: which players sell, for roughly how much, who is likely to buy, and what a player is worth. The aim is a defensible bid ceiling for each player at the **2027 Mini Auction on 16 December 2026**.
+
+Most public price models train on player statistics and stop. This project treats the auction as a sequential game under hard rules (purse, squad size, overseas cap, bid ladder), tests every model against a plain baseline, and keeps the 2026 auction locked away until one recorded backtest.
+
+Public site: <https://kshitijv97.github.io/auction-war-room/>
+
+## Status
+
+| Layer | State | Headline |
+|---|---|---|
+| Rules engine and 2026 replay | Built | All 77 sales replay; every team's final purse reproduced. The replay corrected a wrong published bid ladder. |
+| Stage 1 player valuation | Built | The model does not beat the baseline in every held-out season, so the interface serves the baseline. |
+| Market model | Built | Buyer prediction is narrowly usable. Price is no better than a base-price lookup. P(sold) cannot be tested yet. |
+| One-shot 2026 backtest | Recorded | See [`reports/backtest-2026.md`](reports/backtest-2026.md). |
+| Bid-ceiling allocation engine | Not built | Next: an integer program, then simulation. |
+
+## Documentation index
+
+Start with the diagrams for a visual tour, then follow the requirements for the detail behind each layer.
+
+### Diagrams
+
+[`docs/diagrams`](docs/diagrams/README.md) holds the full set, written in Mermaid and rendered by GitHub.
+
+| Diagram | What it shows |
+|---|---|
+| [1. System overview](docs/diagrams/01-system-overview.md) | Inputs, layers, outputs and milestone progress |
+| [2. Package architecture](docs/diagrams/02-package-architecture.md) | Module dependencies in `src/auction` |
+| [3. Data pipeline](docs/diagrams/03-data-pipeline.md) | Raw sources to committed datasets, plus the replay schema |
+| [4. Rules engine and replay](docs/diagrams/04-rules-engine-and-replay.md) | Rule checks and the replay loop |
+| [5. Player valuation](docs/diagrams/05-valuation-pipeline.md) | Ball-by-ball history to season points and FMV |
+| [6. Market model](docs/diagrams/06-market-model.md) | Price, sale and buyer models and their evaluation |
+| [7. Backtest and hold-out guard](docs/diagrams/07-backtest-and-holdout-guard.md) | How 2026 stays clean and is scored once |
+| [8. CI and testing](docs/diagrams/08-ci-and-testing.md) | What runs on every pull request |
+
+### Functional requirements
+
+What the system must do and why.
+
+- [System specification](ipl_auction_system_specification.md): the auction mechanism, participants, hard constraints, prior approaches, literature, predictable targets and the two-stage pipeline.
+- Product requirements per layer, from each plan's Requirements section:
+
+| Layer | Requirements | Acceptance examples |
+|---|---|---|
+| Rules engine and replay | [Requirements](docs/plans/2026-12-05-1712-feat-auction-legality-engine-plan.md#requirements) | [Examples](docs/plans/2026-12-05-1712-feat-auction-legality-engine-plan.md#acceptance-examples) |
+| Market model | [Requirements](docs/plans/2026-12-06-1837-feat-market-model-baseline-plan.md#requirements) | [Examples](docs/plans/2026-12-06-1837-feat-market-model-baseline-plan.md#acceptance-examples) |
+| Player valuation | [Requirements](docs/plans/2026-12-06-2047-feat-stage1-valuation-plan.md#requirements) | [Examples](docs/plans/2026-12-06-2047-feat-stage1-valuation-plan.md#acceptance-examples) |
+| 2026 backtest | [Requirements](docs/plans/2026-12-06-2327-feat-backtest-2026-plan.md#requirements) | [Examples](docs/plans/2026-12-06-2327-feat-backtest-2026-plan.md#acceptance-examples) |
+
+### Technical requirements
+
+How it is built and the decisions behind it.
+
+| Layer | Technical decisions | Design and units | Verification |
+|---|---|---|---|
+| Rules engine and replay | [Key technical decisions](docs/plans/2026-12-05-1712-feat-auction-legality-engine-plan.md#key-technical-decisions) | [Design](docs/plans/2026-12-05-1712-feat-auction-legality-engine-plan.md#high-level-technical-design), [units](docs/plans/2026-12-05-1712-feat-auction-legality-engine-plan.md#implementation-units) | [Contract](docs/plans/2026-12-05-1712-feat-auction-legality-engine-plan.md#verification-contract) |
+| Market model | [Key technical decisions](docs/plans/2026-12-06-1837-feat-market-model-baseline-plan.md#key-technical-decisions) | [Units](docs/plans/2026-12-06-1837-feat-market-model-baseline-plan.md#implementation-units) | [Contract](docs/plans/2026-12-06-1837-feat-market-model-baseline-plan.md#verification-contract) |
+| Player valuation | [Key technical decisions](docs/plans/2026-12-06-2047-feat-stage1-valuation-plan.md#key-technical-decisions) | [Design](docs/plans/2026-12-06-2047-feat-stage1-valuation-plan.md#high-level-technical-design), [units](docs/plans/2026-12-06-2047-feat-stage1-valuation-plan.md#implementation-units) | [Contract](docs/plans/2026-12-06-2047-feat-stage1-valuation-plan.md#verification-contract) |
+| 2026 backtest | [Key technical decisions](docs/plans/2026-12-06-2327-feat-backtest-2026-plan.md#key-technical-decisions) | [Design](docs/plans/2026-12-06-2327-feat-backtest-2026-plan.md#high-level-technical-design), [units](docs/plans/2026-12-06-2327-feat-backtest-2026-plan.md#implementation-units) | [Contract](docs/plans/2026-12-06-2327-feat-backtest-2026-plan.md#verification-contract) |
+
+Also useful:
+
+- [Concepts](CONCEPTS.md): glossary of project terms (verdict, FMV rate, no-history prior, backtest record).
+- [Lessons learned](docs/solutions/logic-errors/): [no-history flag](docs/solutions/logic-errors/baseline-no-history-flag.md) and [unique name matching](docs/solutions/logic-errors/pool-unique-name-matching.md).
+- [Rule files](rules/): purse, squad bounds, overseas cap and bid ladder per year, each with a source.
+
+### Results and reports
+
+| Report | Contents |
+|---|---|
+| [2026 replay](reports/2026-mini-auction-replay.md) | Every rule check on the real 2026 auction |
+| [Market model baseline](reports/market-model-baseline.md) | Leave-one-auction-out scores for price, sale and buyer |
+| [Valuation baseline](reports/valuation-baseline.md) | Per-season scores, FMV rate and the verdict |
+| [2026 backtest](reports/backtest-2026.md) | The single recorded test on 2026 |
+
+### Learning pathway
+
+New to the math or machine learning here? The [learning pathway](https://kshitijv97.github.io/auction-war-room/learn.html) takes a software engineer through Python for data, statistics, honest evaluation, boosting and quantiles, discrete choice, optimization, auction theory and cricket data, with free sources for each stage and notes on where this project uses it.
+
+## Try it
+
+Requires Python 3.12 or newer and [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv run pytest -q
+```
+
+```bash
+uv run python -m auction replay data/2026
+```
+
+The market, valuation and backtest commands need the `model` extra:
+
+```bash
+uv run --extra model python -m auction market-report
+uv run --extra model python -m auction valuation-report
+```
+
+`backtest` refuses to run once `data/backtest/2026.json` exists, so it will not run again.
+
+## Repository map
+
+| Path | Contents |
+|---|---|
+| `src/auction/` | The package: rules, replay, `market/`, `valuation/`, `backtest/` |
+| `data/<year>/` | Replay inputs per auction; `data/valuation/` holds match history and the verdict; `data/backtest/` holds the 2026 record |
+| `data/raw/` | Raw downloads, kept so builds are reproducible |
+| `rules/` | Sourced rule values per year |
+| `scripts/` | Dataset builds and cross-checks |
+| `reports/` | Committed, CI-checked reports |
+| `docs/` | Diagrams, plans and lessons learned |
+| `tests/` | Unit tests and small fixtures |
+
+Figures come from iplt20.com and published media coverage. Nothing here is an official IPL statement.
