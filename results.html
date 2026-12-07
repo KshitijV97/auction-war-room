@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Results so far: Auction War Room</title>
-  <meta name="description" content="Intermediate results from the Auction War Room project: which models beat their baselines, which don't, and how close the margins are.">
+  <title>Results: Auction War Room</title>
+  <meta name="description" content="Explore every IPL auction buy from 2023 to 2026 by team, batters, bowlers, all-rounders, Indian and overseas players, plus how the models scored.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,32 +21,42 @@
     </div>
   </header>
 
-  <main id="content">
-    <div class="column">
-      <h1 class="page-title">Results so far</h1>
-      <p>Every model here is scored against a plain baseline on auctions it was not trained on. A model only counts as usable if it wins in both held-out folds. The numbers below come straight from the project's reports, so a loss shows up as plainly as a win.</p>
-      <p class="meta" data-meta aria-live="polite"></p>
-      <noscript><p class="finding">These charts are drawn in the browser from <a href="results.json">results.json</a>. Turn on JavaScript to see them, or read the raw file.</p></noscript>
+  <section class="board board--short" aria-labelledby="results-title">
+    <div class="board-inner">
+      <h1 id="results-title">Who bought whom, and for how much.</h1>
+      <p class="lede">Every player sold at the 2023 to 2026 IPL auctions. Pick a view, then a year. Prices are what the player actually fetched, in ₹ crore.</p>
+      <div class="picker" role="group" aria-label="Choose a view" data-views></div>
+      <div class="picker picker--years" role="group" aria-label="Choose a year" data-years></div>
+    </div>
+  </section>
 
-      <h2>Verdicts</h2>
+  <main id="content">
+    <div class="wide">
+      <noscript><p class="finding">These views are built in the browser from <a href="results.json">results.json</a>. Turn on JavaScript to use them.</p></noscript>
+      <p class="meta" data-meta aria-live="polite"></p>
+      <div data-stats class="statstrip"></div>
+      <div data-view aria-live="polite"></div>
+
+      <h2 id="models">How well do the models call these prices?</h2>
+      <p class="lead-in">Each model is scored against a plain baseline on an auction it did not train on. It only counts as usable if it wins in both held-out folds.</p>
       <div class="verdicts" data-verdicts></div>
 
-      <h2>Market models</h2>
-      <p>Each row is one held-out auction: the model trains on the other auctions and is scored on this one. Hollow rings are the baseline, filled dots the model. The 2025 mega auction is a different kind of event, so it is shown faded and never counts toward a verdict.</p>
+      <h3>Market models</h3>
+      <p>One row per held-out auction. The 2025 mega auction is a different kind of event, so it is faded and never counts toward a verdict.</p>
       <div data-market></div>
 
-      <h2>Player valuation</h2>
+      <h3>Player valuation</h3>
       <p>The valuation model predicts season points from ball-by-ball T20 history. Verdict: <strong data-valuation-verdict></strong>.</p>
       <div data-valuation></div>
 
-      <h2>Rules replay</h2>
+      <h3>Rules replay of the 2026 auction</h3>
       <dl class="stats" data-replay></dl>
 
       <div class="finding">
-        <p><strong>How much to trust the gaps.</strong> One auction has only 70 to 180 sold players, so a score can move several points on a handful of players. Treat small differences as noise. A verdict says the model beat its baseline in both folds, not by how much. These are backtests on 2023 to 2025; the one-time 2026 test is written up on <a href="./#the-2026-backtest">the project page</a>.</p>
+        <p><strong>How much to trust the gaps.</strong> One auction has only 70 to 180 sold players, so a score can move several points on a handful of players. A verdict says the model beat its baseline in both folds, not by how much. The one-time 2026 test is written up on <a href="./#the-2026-backtest">the project page</a>.</p>
       </div>
 
-      <p class="footer">Generated from the repository's reports by <code>scripts/export_site_results.py</code>. Source data: iplt20.com, published media coverage and Cricsheet.</p>
+      <p class="footer footer--wide">Generated from the repository's data and reports by <code>scripts/export_site_results.py</code>. Prices come from iplt20.com. Retained players are not part of the auction and are not listed.</p>
     </div>
   </main>
   <script src="results.js"></script>

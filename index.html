@@ -25,6 +25,7 @@
     <div class="board-inner">
       <h1 id="board-title">Ten teams. One purse each. Every bid is final.</h1>
       <p class="lede">Auction War Room models the IPL player auction: who gets sold, for how much, and how high a franchise should go before it walks away. The 2027 Mini Auction on 16 December 2026 is the live test.</p>
+      <a class="cta" href="results.html">Explore the results: every buy by team, batters, bowlers and more</a>
       <div class="board-controls" role="group" aria-label="Choose scoreboard">
         <button type="button" data-board="2027" aria-pressed="true">2027, before the auction</button>
         <button type="button" data-board="2026" aria-pressed="false">2026, after the auction</button>
@@ -87,7 +88,10 @@
       </div>
       <p>No official rulebook was reachable, so every rule value records where it came from. The real auction data also has limits: it never pushes a team close to the money it must keep back, so that rule is still untested against reality.</p>
 
-      <p><a href="results.html">See the charts behind these numbers on the Results page.</a></p>
+      <div class="results-teaser">
+        <p>Browse every 2023 to 2026 auction buy by team, batters, bowlers, all-rounders, Indian and overseas players, with charts of how each model scored.</p>
+        <a href="results.html">Open the Results page</a>
+      </div>
 
       <h3>The first market model</h3>
       <p>The market model was trained and scored on the 2023, 2024 and 2025 auctions, always holding one auction out and training on the others. The 2026 auction was locked away for the backtest, and the code refused to touch it until then. Each model is scored against a plain baseline, so a fancy model has to earn its place.</p>

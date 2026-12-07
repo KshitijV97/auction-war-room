@@ -1,6 +1,3316 @@
 {
   "generated": "2026-12-07",
-  "commit": "e0e55c9",
+  "commit": "73dfc76",
+  "auctions": {
+    "2023": {
+      "type": "mini",
+      "players": [
+        {
+          "name": "Sam Curran",
+          "team": "PBKS",
+          "price": 18.5,
+          "base": 2.0,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Cameron Green",
+          "team": "MI",
+          "price": 17.5,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Ben Stokes",
+          "team": "CSK",
+          "price": 16.25,
+          "base": 2.0,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Nicholas Pooran",
+          "team": "LSG",
+          "price": 16.0,
+          "base": 2.0,
+          "role": "Wicketkeeper",
+          "origin": "overseas"
+        },
+        {
+          "name": "Harry Brook",
+          "team": "SRH",
+          "price": 13.25,
+          "base": 1.5,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Mayank Agarwal",
+          "team": "SRH",
+          "price": 8.25,
+          "base": 1.0,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Shivam Mavi",
+          "team": "GT",
+          "price": 6.0,
+          "base": 0.4,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Jason Holder",
+          "team": "RR",
+          "price": 5.75,
+          "base": 2.0,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Mukesh Kumar",
+          "team": "DC",
+          "price": 5.5,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Heinrich Klaasen",
+          "team": "SRH",
+          "price": 5.25,
+          "base": 1.0,
+          "role": "Wicketkeeper",
+          "origin": "overseas"
+        },
+        {
+          "name": "Rilee Rossouw",
+          "team": "DC",
+          "price": 4.6,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Joshua Little",
+          "team": "GT",
+          "price": 4.4,
+          "base": 0.5,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Will Jacks",
+          "team": "RCB",
+          "price": 3.2,
+          "base": 1.5,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Vivrant Sharma",
+          "team": "SRH",
+          "price": 2.6,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Manish Pandey",
+          "team": "DC",
+          "price": 2.4,
+          "base": 1.0,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Kane Williamson",
+          "team": "GT",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Adil Rashid",
+          "team": "SRH",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Phil Salt",
+          "team": "DC",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Reece Topley",
+          "team": "RCB",
+          "price": 1.9,
+          "base": 0.75,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Mayank Dagar",
+          "team": "SRH",
+          "price": 1.8,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Jhye Richardson",
+          "team": "MI",
+          "price": 1.5,
+          "base": 1.5,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Shakib Al Hasan",
+          "team": "KKR",
+          "price": 1.5,
+          "base": 1.5,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Adam Zampa",
+          "team": "RR",
+          "price": 1.5,
+          "base": 1.5,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "K.S. Bharat",
+          "team": "GT",
+          "price": 1.2,
+          "base": 0.2,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Kyle Jamieson",
+          "team": "CSK",
+          "price": 1.0,
+          "base": 1.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "David Wiese",
+          "team": "KKR",
+          "price": 1.0,
+          "base": 1.0,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Akeal Hosein",
+          "team": "SRH",
+          "price": 1.0,
+          "base": 1.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Joe Root",
+          "team": "RR",
+          "price": 1.0,
+          "base": 1.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "N. Jagadeesan",
+          "team": "KKR",
+          "price": 0.9,
+          "base": 0.2,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Daniel Sams",
+          "team": "LSG",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Rajan Kumar",
+          "team": "RCB",
+          "price": 0.7,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Vaibhav Arora",
+          "team": "KKR",
+          "price": 0.6,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Avinash Singh",
+          "team": "RCB",
+          "price": 0.6,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Nishant Sindhu",
+          "team": "CSK",
+          "price": 0.6,
+          "base": 0.2,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Amit Mishra",
+          "team": "LSG",
+          "price": 0.5,
+          "base": 0.5,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Ishant Sharma",
+          "team": "DC",
+          "price": 0.5,
+          "base": 0.5,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Mohit Sharma",
+          "team": "GT",
+          "price": 0.5,
+          "base": 0.5,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Odean Smith",
+          "team": "GT",
+          "price": 0.5,
+          "base": 0.5,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Mandeep Singh",
+          "team": "KKR",
+          "price": 0.5,
+          "base": 0.5,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Litton Das",
+          "team": "KKR",
+          "price": 0.5,
+          "base": 0.5,
+          "role": "Wicketkeeper",
+          "origin": "overseas"
+        },
+        {
+          "name": "Ajinkya Rahane",
+          "team": "CSK",
+          "price": 0.5,
+          "base": 0.5,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Romario Shepherd",
+          "team": "LSG",
+          "price": 0.5,
+          "base": 0.5,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Naveen Ul Haq",
+          "team": "LSG",
+          "price": 0.5,
+          "base": 0.5,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Jaydev Unadkat",
+          "team": "LSG",
+          "price": 0.5,
+          "base": 0.5,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Piyush Chawla",
+          "team": "MI",
+          "price": 0.5,
+          "base": 0.5,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Sikandar Raza",
+          "team": "PBKS",
+          "price": 0.5,
+          "base": 0.5,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Donovan Ferreira",
+          "team": "RR",
+          "price": 0.5,
+          "base": 0.2,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Mayank Markande",
+          "team": "SRH",
+          "price": 0.5,
+          "base": 0.5,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Yash Thakur",
+          "team": "LSG",
+          "price": 0.45,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Harpreet Bhatia",
+          "team": "PBKS",
+          "price": 0.4,
+          "base": 0.2,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "K.M. Asif",
+          "team": "RR",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Upendra Singh Yadav",
+          "team": "SRH",
+          "price": 0.25,
+          "base": 0.2,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Ajay Mandal",
+          "team": "CSK",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Nehal Wadhera",
+          "team": "MI",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Abdul P A",
+          "team": "RR",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Akash Vashisht",
+          "team": "RR",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Bhagath Varma",
+          "team": "CSK",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Kunal Rathore",
+          "team": "RR",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Prerak Mankad",
+          "team": "LSG",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Murugan Ashwin",
+          "team": "RR",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Sonu Yadav",
+          "team": "RCB",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Himanshu Sharma",
+          "team": "RCB",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Yudhvir Charak",
+          "team": "LSG",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Manoj Bhandage",
+          "team": "RCB",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Swapnil Singh",
+          "team": "LSG",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Suyash Sharma",
+          "team": "KKR",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Kulwant Khejroliya",
+          "team": "KKR",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Sanvir Singh",
+          "team": "SRH",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Shivam Singh",
+          "team": "PBKS",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Urvil Patel",
+          "team": "GT",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Anmolpreet Singh",
+          "team": "SRH",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Shaik Rasheed",
+          "team": "CSK",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Samarth Vyas",
+          "team": "SRH",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Vishnu Vinod",
+          "team": "MI",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Duan Jansen",
+          "team": "MI",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Nitish Kumar Reddy",
+          "team": "SRH",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Shams Mulani",
+          "team": "MI",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Vidwath Kaverappa",
+          "team": "PBKS",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Mohit Rathee",
+          "team": "PBKS",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Raghav Goyal",
+          "team": "MI",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        }
+      ]
+    },
+    "2024": {
+      "type": "mini",
+      "players": [
+        {
+          "name": "Mitchell Starc",
+          "team": "KKR",
+          "price": 24.75,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Pat Cummins",
+          "team": "SRH",
+          "price": 20.5,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Daryl Mitchell",
+          "team": "CSK",
+          "price": 14.0,
+          "base": 1.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Harshal Patel",
+          "team": "PBKS",
+          "price": 11.75,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Alzarri Joseph",
+          "team": "RCB",
+          "price": 11.5,
+          "base": 1.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Spencer Johnson",
+          "team": "GT",
+          "price": 10.0,
+          "base": 0.5,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Sameer Rizvi",
+          "team": "CSK",
+          "price": 8.4,
+          "base": 0.2,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Rilee Rossouw",
+          "team": "PBKS",
+          "price": 8.0,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Shahrukh Khan",
+          "team": "GT",
+          "price": 7.4,
+          "base": 0.4,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Rovman Powell",
+          "team": "RR",
+          "price": 7.4,
+          "base": 1.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Kumar Kushagra",
+          "team": "DC",
+          "price": 7.2,
+          "base": 0.2,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Travis Head",
+          "team": "SRH",
+          "price": 6.8,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Shivam Mavi",
+          "team": "LSG",
+          "price": 6.4,
+          "base": 0.5,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Shubham Dubey",
+          "team": "RR",
+          "price": 5.8,
+          "base": 0.2,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Umesh Yadav",
+          "team": "GT",
+          "price": 5.8,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Yash Dayal",
+          "team": "RCB",
+          "price": 5.0,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Gerald Coetzee",
+          "team": "MI",
+          "price": 5.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Jhye Richardson",
+          "team": "DC",
+          "price": 5.0,
+          "base": 1.5,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Nuwan Thushara",
+          "team": "MI",
+          "price": 4.8,
+          "base": 0.5,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Dilshan Madushanka",
+          "team": "MI",
+          "price": 4.6,
+          "base": 0.5,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Chris Woakes",
+          "team": "PBKS",
+          "price": 4.2,
+          "base": 2.0,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Shardul Thakur",
+          "team": "CSK",
+          "price": 4.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Harry Brook",
+          "team": "DC",
+          "price": 4.0,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Robin Minz",
+          "team": "GT",
+          "price": 3.6,
+          "base": 0.2,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "M. Siddharth",
+          "team": "LSG",
+          "price": 2.4,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Sushant Mishra",
+          "team": "GT",
+          "price": 2.2,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "David Willey",
+          "team": "LSG",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Mujeeb Rahman",
+          "team": "KKR",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Lockie Ferguson",
+          "team": "RCB",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Mustafizur Rahman",
+          "team": "CSK",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Rachin Ravindra",
+          "team": "CSK",
+          "price": 1.8,
+          "base": 0.5,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Jaydev Unadkat",
+          "team": "SRH",
+          "price": 1.6,
+          "base": 0.5,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Sherfane Rutherford",
+          "team": "KKR",
+          "price": 1.5,
+          "base": 1.5,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Tom Curran",
+          "team": "RCB",
+          "price": 1.5,
+          "base": 1.5,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Wanindu Hasaranga",
+          "team": "SRH",
+          "price": 1.5,
+          "base": 1.5,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Mohammad Nabi",
+          "team": "MI",
+          "price": 1.5,
+          "base": 1.5,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Ashton Turner",
+          "team": "LSG",
+          "price": 1.0,
+          "base": 1.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Sumit Kumar",
+          "team": "DC",
+          "price": 1.0,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Gus Atkinson",
+          "team": "KKR",
+          "price": 1.0,
+          "base": 1.0,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Shai Hope",
+          "team": "DC",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "Wicketkeeper",
+          "origin": "overseas"
+        },
+        {
+          "name": "Kartik Tyagi",
+          "team": "GT",
+          "price": 0.6,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Chetan Sakariya",
+          "team": "KKR",
+          "price": 0.5,
+          "base": 0.5,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Nandre Burger",
+          "team": "RR",
+          "price": 0.5,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Manish Pandey",
+          "team": "KKR",
+          "price": 0.5,
+          "base": 0.5,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "K.S. Bharat",
+          "team": "KKR",
+          "price": 0.5,
+          "base": 0.5,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Tristan Stubbs",
+          "team": "DC",
+          "price": 0.5,
+          "base": 0.5,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Azmatullah Omarzai",
+          "team": "GT",
+          "price": 0.5,
+          "base": 0.5,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Tom Kohler-Cadmore",
+          "team": "RR",
+          "price": 0.4,
+          "base": 0.4,
+          "role": "Wicketkeeper",
+          "origin": "overseas"
+        },
+        {
+          "name": "Jhathavedh Subramanyan",
+          "team": "SRH",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Ricky Bhui",
+          "team": "DC",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Swastik Chhikara",
+          "team": "DC",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Rasikh Dar",
+          "team": "DC",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Manav Suthar",
+          "team": "GT",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Angkrish Raghuvanshi",
+          "team": "KKR",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Ramandeep Singh",
+          "team": "KKR",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Sakib Hussain",
+          "team": "KKR",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Arshin Kulkarni",
+          "team": "LSG",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Mohd. Arshad Khan",
+          "team": "LSG",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Shreyas Gopal",
+          "team": "MI",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Shivalik Sharma",
+          "team": "MI",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Anshul Kamboj",
+          "team": "MI",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Naman Dhir",
+          "team": "MI",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Tanay Thyagarajann",
+          "team": "PBKS",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Vishwanath Pratap Singh",
+          "team": "PBKS",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Ashutosh Sharma",
+          "team": "PBKS",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Shashank Singh",
+          "team": "PBKS",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Prince Choudhary",
+          "team": "PBKS",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Abid Mushtaq",
+          "team": "RR",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Saurav Chuahan",
+          "team": "RCB",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Swapnil Singh",
+          "team": "RCB",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Akash Singh",
+          "team": "SRH",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Avanish Rao Aravelly",
+          "team": "CSK",
+          "price": 0.2,
+          "base": 0.2,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        }
+      ]
+    },
+    "2025": {
+      "type": "mega",
+      "players": [
+        {
+          "name": "Rishabh Pant",
+          "team": "LSG",
+          "price": 27.0,
+          "base": 2.0,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Shreyas Iyer",
+          "team": "PBKS",
+          "price": 26.75,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Venkatesh Iyer",
+          "team": "KKR",
+          "price": 23.75,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Arshdeep Singh",
+          "team": "PBKS",
+          "price": 18.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Yuzvendra Chahal",
+          "team": "PBKS",
+          "price": 18.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Jos  Buttler",
+          "team": "GT",
+          "price": 15.75,
+          "base": 2.0,
+          "role": "Wicketkeeper",
+          "origin": "overseas"
+        },
+        {
+          "name": "KL Rahul",
+          "team": "DC",
+          "price": 14.0,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Josh Hazlewood",
+          "team": "RCB",
+          "price": 12.5,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Trent Boult",
+          "team": "MI",
+          "price": 12.5,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Jofra Archer",
+          "team": "RR",
+          "price": 12.5,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Mohammad Siraj",
+          "team": "GT",
+          "price": 12.25,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Mitchell Starc",
+          "team": "DC",
+          "price": 11.75,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Phil Salt",
+          "team": "RCB",
+          "price": 11.5,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Ishan Kishan",
+          "team": "SRH",
+          "price": 11.25,
+          "base": 2.0,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Jitesh Sharma",
+          "team": "RCB",
+          "price": 11.0,
+          "base": 1.0,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Marcus Stoinis",
+          "team": "PBKS",
+          "price": 11.0,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Bhuvneshwar Kumar",
+          "team": "RCB",
+          "price": 10.75,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "T. Natarajan",
+          "team": "DC",
+          "price": 10.75,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Kagiso Rabada",
+          "team": "GT",
+          "price": 10.75,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Noor Ahmad",
+          "team": "CSK",
+          "price": 10.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Mohammad Shami",
+          "team": "SRH",
+          "price": 10.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Ravichandaran Ashwin",
+          "team": "CSK",
+          "price": 9.75,
+          "base": 2.0,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Avesh Khan",
+          "team": "LSG",
+          "price": 9.75,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Prasidh Krishna",
+          "team": "GT",
+          "price": 9.5,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Deepak Chahar",
+          "team": "MI",
+          "price": 9.25,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Jake Fraser-Mcgurk",
+          "team": "DC",
+          "price": 9.0,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Liam Livingstone",
+          "team": "RCB",
+          "price": 8.75,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Akash Deep",
+          "team": "LSG",
+          "price": 8.0,
+          "base": 1.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Mukesh Kumar",
+          "team": "DC",
+          "price": 8.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Harshal Patel",
+          "team": "SRH",
+          "price": 8.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "David Miller",
+          "team": "LSG",
+          "price": 7.5,
+          "base": 1.5,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Marco Jansen",
+          "team": "PBKS",
+          "price": 7.0,
+          "base": 1.25,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Tushar Deshpande",
+          "team": "RR",
+          "price": 6.5,
+          "base": 1.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Anrich Nortje",
+          "team": "KKR",
+          "price": 6.5,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Harry Brook",
+          "team": "DC",
+          "price": 6.25,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Devon Conway",
+          "team": "CSK",
+          "price": 6.25,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Rasikh Dar",
+          "team": "RCB",
+          "price": 6.0,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Krunal Pandya",
+          "team": "RCB",
+          "price": 5.75,
+          "base": 2.0,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Will Jacks",
+          "team": "MI",
+          "price": 5.25,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Naman Dhir",
+          "team": "MI",
+          "price": 5.25,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Wanindu Hasaranga",
+          "team": "RR",
+          "price": 5.25,
+          "base": 2.0,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Syed Khaleel Ahmed",
+          "team": "CSK",
+          "price": 4.8,
+          "base": 2.0,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Allah  Ghazanfar",
+          "team": "MI",
+          "price": 4.8,
+          "base": 0.75,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Maheesh Theekshana",
+          "team": "RR",
+          "price": 4.4,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Nehal Wadhera",
+          "team": "PBKS",
+          "price": 4.2,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Abdul Samad",
+          "team": "LSG",
+          "price": 4.2,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Nitish Rana",
+          "team": "RR",
+          "price": 4.2,
+          "base": 1.5,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Glenn Maxwell",
+          "team": "PBKS",
+          "price": 4.2,
+          "base": 2.0,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Rachin Ravindra",
+          "team": "CSK",
+          "price": 4.0,
+          "base": 1.5,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Priyansh Arya",
+          "team": "PBKS",
+          "price": 3.8,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Ashutosh Sharma",
+          "team": "DC",
+          "price": 3.8,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Quinton De Kock",
+          "team": "KKR",
+          "price": 3.6,
+          "base": 2.0,
+          "role": "Wicketkeeper",
+          "origin": "overseas"
+        },
+        {
+          "name": "Rahul Tripathi",
+          "team": "CSK",
+          "price": 3.4,
+          "base": 0.75,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Anshul Kamboj",
+          "team": "CSK",
+          "price": 3.4,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Mitchell Marsh",
+          "team": "LSG",
+          "price": 3.4,
+          "base": 2.0,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Abhinav Manohar",
+          "team": "SRH",
+          "price": 3.2,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Rahul Chahar",
+          "team": "SRH",
+          "price": 3.2,
+          "base": 1.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Washington Sundar",
+          "team": "GT",
+          "price": 3.2,
+          "base": 2.0,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Tim David",
+          "team": "RCB",
+          "price": 3.0,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Angkrish Raghuvanshi",
+          "team": "KKR",
+          "price": 3.0,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Spencer Johnson",
+          "team": "KKR",
+          "price": 2.8,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Josh Inglis",
+          "team": "PBKS",
+          "price": 2.6,
+          "base": 2.0,
+          "role": "Wicketkeeper",
+          "origin": "overseas"
+        },
+        {
+          "name": "Sherfane Rutherford",
+          "team": "GT",
+          "price": 2.6,
+          "base": 1.5,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Jacob Bethell",
+          "team": "RCB",
+          "price": 2.6,
+          "base": 1.25,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Suyash Sharma",
+          "team": "RCB",
+          "price": 2.6,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Adam Zampa",
+          "team": "SRH",
+          "price": 2.4,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Sam Curran",
+          "team": "CSK",
+          "price": 2.4,
+          "base": 2.0,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Azmatullah Omarzai",
+          "team": "PBKS",
+          "price": 2.4,
+          "base": 1.5,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Shahbaz Ahamad",
+          "team": "LSG",
+          "price": 2.4,
+          "base": 1.0,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Gerald Coetzee",
+          "team": "GT",
+          "price": 2.4,
+          "base": 1.25,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Mohit Sharma",
+          "team": "DC",
+          "price": 2.2,
+          "base": 0.5,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Gurjapneet Singh",
+          "team": "CSK",
+          "price": 2.2,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Faf Du Plessis",
+          "team": "DC",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Glenn Phillips",
+          "team": "GT",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Fazalhaq Farooqi",
+          "team": "RR",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Mitchell Santner",
+          "team": "MI",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "R. Sai Kishore",
+          "team": "GT",
+          "price": 2.0,
+          "base": 0.75,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Lockie Ferguson",
+          "team": "PBKS",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Devdutt Padikkal",
+          "team": "RCB",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Moeen Ali",
+          "team": "KKR",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Aiden Markram",
+          "team": "LSG",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Nathan Ellis",
+          "team": "CSK",
+          "price": 2.0,
+          "base": 1.25,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Rahmanullah Gurbaz",
+          "team": "KKR",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Wicketkeeper",
+          "origin": "overseas"
+        },
+        {
+          "name": "Vaibhav Arora",
+          "team": "KKR",
+          "price": 1.8,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Vyshak Vijaykumar",
+          "team": "PBKS",
+          "price": 1.8,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Mahipal Lomror",
+          "team": "GT",
+          "price": 1.7,
+          "base": 0.5,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Deepak Hooda",
+          "team": "CSK",
+          "price": 1.7,
+          "base": 0.75,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Nuwan Thushara",
+          "team": "RCB",
+          "price": 1.6,
+          "base": 0.75,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Yash Thakur",
+          "team": "PBKS",
+          "price": 1.6,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Harpreet  Brar",
+          "team": "PBKS",
+          "price": 1.5,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Simarjeet Singh",
+          "team": "SRH",
+          "price": 1.5,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Jamie Overton",
+          "team": "CSK",
+          "price": 1.5,
+          "base": 1.5,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Rovman Powell",
+          "team": "KKR",
+          "price": 1.5,
+          "base": 1.5,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Ajinkya Rahane",
+          "team": "KKR",
+          "price": 1.5,
+          "base": 1.5,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Kwena Maphaka",
+          "team": "RR",
+          "price": 1.5,
+          "base": 0.75,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Romario Shepherd",
+          "team": "RCB",
+          "price": 1.5,
+          "base": 1.5,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Mohd. Arshad Khan",
+          "team": "GT",
+          "price": 1.3,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Gurnoor Singh Brar",
+          "team": "GT",
+          "price": 1.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Aaron Hardie",
+          "team": "PBKS",
+          "price": 1.25,
+          "base": 1.25,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Akash Madhwal",
+          "team": "RR",
+          "price": 1.2,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Eshan Malinga",
+          "team": "SRH",
+          "price": 1.2,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Vijay Shankar",
+          "team": "CSK",
+          "price": 1.2,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Vaibhav Suryavanshi",
+          "team": "RR",
+          "price": 1.1,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Brydon Carse",
+          "team": "SRH",
+          "price": 1.0,
+          "base": 1.0,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Ryan Rickelton",
+          "team": "MI",
+          "price": 1.0,
+          "base": 1.0,
+          "role": "Wicketkeeper",
+          "origin": "overseas"
+        },
+        {
+          "name": "Lungisani Ngidi",
+          "team": "RCB",
+          "price": 1.0,
+          "base": 1.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Jaydev Unadkat",
+          "team": "SRH",
+          "price": 1.0,
+          "base": 1.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Vishnu Vinod",
+          "team": "PBKS",
+          "price": 0.95,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Sameer Rizvi",
+          "team": "DC",
+          "price": 0.95,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Shubham Dubey",
+          "team": "RR",
+          "price": 0.8,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Xavier Bartlett",
+          "team": "PBKS",
+          "price": 0.8,
+          "base": 0.75,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Kuldeep  Sen",
+          "team": "PBKS",
+          "price": 0.8,
+          "base": 0.75,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Shamar Joseph",
+          "team": "LSG",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Matthew Breetzke",
+          "team": "LSG",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Donovan Ferreira",
+          "team": "DC",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Umran  Malik",
+          "team": "KKR",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Dushmantha Chameera",
+          "team": "DC",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Lizaad Williams",
+          "team": "MI",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Ishant Sharma",
+          "team": "GT",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Jayant Yadav",
+          "team": "GT",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Reece Topley",
+          "team": "MI",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Kamindu Mendis",
+          "team": "SRH",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "M. Siddharth",
+          "team": "LSG",
+          "price": 0.75,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Manish Pandey",
+          "team": "KKR",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Karim Janat",
+          "team": "GT",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Robin Minz",
+          "team": "MI",
+          "price": 0.65,
+          "base": 0.3,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Kumar Kushagra",
+          "team": "GT",
+          "price": 0.65,
+          "base": 0.3,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Vansh Bedi",
+          "team": "CSK",
+          "price": 0.55,
+          "base": 0.3,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Vipraj Nigam",
+          "team": "DC",
+          "price": 0.5,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Karn Sharma",
+          "team": "MI",
+          "price": 0.5,
+          "base": 0.5,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Karun Nair",
+          "team": "DC",
+          "price": 0.5,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Swapnil Singh",
+          "team": "RCB",
+          "price": 0.5,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Madhav Tiwari",
+          "team": "DC",
+          "price": 0.4,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Zeeshan Ansari",
+          "team": "SRH",
+          "price": 0.4,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Anukul Roy",
+          "team": "KKR",
+          "price": 0.4,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Yudhvir Charak",
+          "team": "RR",
+          "price": 0.35,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Himmat Singh",
+          "team": "LSG",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Prince Yadav",
+          "team": "LSG",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Yuvraj Chaudhary",
+          "team": "LSG",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Rajvardhan Hangargekar",
+          "team": "LSG",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Arshin Kulkarni",
+          "team": "LSG",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Vignesh Puthur",
+          "team": "MI",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Bevan John Jacobs",
+          "team": "MI",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Venkata Satyanarayana Penmetsa",
+          "team": "MI",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Raj Angad Bawa",
+          "team": "MI",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Shrijith Krishnan",
+          "team": "MI",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Ashwani Kumar",
+          "team": "MI",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Arjun  Tendulkar",
+          "team": "MI",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Mayank Markande",
+          "team": "KKR",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Luvnith Sisodia",
+          "team": "KKR",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Akash Singh",
+          "team": "LSG",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Pravin Dubey",
+          "team": "PBKS",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Pyla Avinash",
+          "team": "PBKS",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Musheer Khan",
+          "team": "PBKS",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Harnoor Pannu",
+          "team": "PBKS",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Ashok Sharma",
+          "team": "RR",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Kunal Rathore",
+          "team": "RR",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Kumar Kartikeya Singh",
+          "team": "RR",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Nishant Sindhu",
+          "team": "GT",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Anuj Rawat",
+          "team": "GT",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Manav Suthar",
+          "team": "GT",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Kulwant Khejroliya",
+          "team": "GT",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Suryansh  Shedge",
+          "team": "PBKS",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Mohit Rathee",
+          "team": "RCB",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Abhinandan Singh",
+          "team": "RCB",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Swastik Chhikara",
+          "team": "RCB",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Manoj Bhandage",
+          "team": "RCB",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Aniket Verma",
+          "team": "SRH",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Atharva Taide",
+          "team": "SRH",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Sachin Baby",
+          "team": "SRH",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Andre Siddarth",
+          "team": "CSK",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Shreyas Gopal",
+          "team": "CSK",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Ramakrishna Ghosh",
+          "team": "CSK",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Kamlesh Nagarkoti",
+          "team": "CSK",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Mukesh Choudhary",
+          "team": "CSK",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Shaik Rasheed",
+          "team": "CSK",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Darshan Nalkande",
+          "team": "DC",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Ajay Mandal",
+          "team": "DC",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Manvanth Kumar L",
+          "team": "DC",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Tripurana Vijay",
+          "team": "DC",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Digvesh Singh",
+          "team": "LSG",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Aryan Juyal",
+          "team": "LSG",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        }
+      ]
+    },
+    "2026": {
+      "type": "mini",
+      "players": [
+        {
+          "name": "Cameron Green",
+          "team": "KKR",
+          "price": 25.2,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Sarfaraz Khan",
+          "team": "CSK",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "David Miller",
+          "team": "DC",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Prithvi Shaw",
+          "team": "DC",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Wanindu Hasaranga",
+          "team": "LSG",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Venkatesh Iyer",
+          "team": "RCB",
+          "price": 7.0,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Liam Livingstone",
+          "team": "SRH",
+          "price": 13.0,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Rachin Ravindra",
+          "team": "KKR",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Finn Allen",
+          "team": "KKR",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Quinton De Kock",
+          "team": "MI",
+          "price": 1.0,
+          "base": 1.0,
+          "role": "Wicketkeeper",
+          "origin": "overseas"
+        },
+        {
+          "name": "Ben Duckett",
+          "team": "DC",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Akash Deep",
+          "team": "KKR",
+          "price": 1.0,
+          "base": 1.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Jacob Duffy",
+          "team": "RCB",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Matt Henry",
+          "team": "CSK",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Shivam Mavi",
+          "team": "SRH",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Anrich Nortje",
+          "team": "LSG",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Matheesha Pathirana",
+          "team": "KKR",
+          "price": 18.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Ravi Bishnoi",
+          "team": "RR",
+          "price": 7.2,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Rahul Chahar",
+          "team": "CSK",
+          "price": 5.2,
+          "base": 1.0,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Akeal Hosein",
+          "team": "CSK",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Auqib Dar",
+          "team": "DC",
+          "price": 8.4,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Shivang Kumar",
+          "team": "SRH",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Prashant Veer",
+          "team": "CSK",
+          "price": 14.2,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Mukul Choudhary",
+          "team": "LSG",
+          "price": 2.6,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Kartik Sharma",
+          "team": "CSK",
+          "price": 14.2,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Tejasvi Singh",
+          "team": "KKR",
+          "price": 3.0,
+          "base": 0.3,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Sushant Mishra",
+          "team": "RR",
+          "price": 0.9,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Ashok Sharma",
+          "team": "GT",
+          "price": 0.9,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Naman Tiwari",
+          "team": "LSG",
+          "price": 1.0,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Kartik Tyagi",
+          "team": "KKR",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Yash Raj Punja",
+          "team": "RR",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Vignesh Puthur",
+          "team": "RR",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Prashant Solanki",
+          "team": "KKR",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Pathum Nissanka",
+          "team": "DC",
+          "price": 4.0,
+          "base": 0.75,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Rahul Tripathi",
+          "team": "KKR",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Ben Dwarshuis",
+          "team": "PBKS",
+          "price": 4.4,
+          "base": 1.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Zak Foulkes",
+          "team": "CSK",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Jason Holder",
+          "team": "GT",
+          "price": 7.0,
+          "base": 2.0,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Matthew Short",
+          "team": "CSK",
+          "price": 1.5,
+          "base": 1.5,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        },
+        {
+          "name": "Tom Banton",
+          "team": "GT",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Jordan Cox",
+          "team": "RCB",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Josh Inglis",
+          "team": "LSG",
+          "price": 8.6,
+          "base": 2.0,
+          "role": "Wicketkeeper",
+          "origin": "overseas"
+        },
+        {
+          "name": "Tim Seifert",
+          "team": "KKR",
+          "price": 1.5,
+          "base": 1.5,
+          "role": "Wicketkeeper",
+          "origin": "overseas"
+        },
+        {
+          "name": "Kyle Jamieson",
+          "team": "DC",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Adam Milne",
+          "team": "RR",
+          "price": 2.4,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Lungisani Ngidi",
+          "team": "DC",
+          "price": 2.0,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Mustafizur Rahman",
+          "team": "KKR",
+          "price": 9.2,
+          "base": 2.0,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Kuldeep Sen",
+          "team": "RR",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Danish Malewar",
+          "team": "MI",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Aman Rao Perala",
+          "team": "RR",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Akshat Raghuwanshi",
+          "team": "LSG",
+          "price": 2.2,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Satvik Deswal",
+          "team": "RCB",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Aman Khan",
+          "team": "CSK",
+          "price": 0.4,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Vicky Ostwal",
+          "team": "RCB",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Mayank Rawat",
+          "team": "MI",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Mangesh Yadav",
+          "team": "RCB",
+          "price": 5.2,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Salil Arora",
+          "team": "SRH",
+          "price": 1.5,
+          "base": 0.3,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Ravi Singh",
+          "team": "RR",
+          "price": 0.95,
+          "base": 0.3,
+          "role": "Wicketkeeper",
+          "origin": "indian"
+        },
+        {
+          "name": "Sakib Hussain",
+          "team": "SRH",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Mohammad Izhar",
+          "team": "MI",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Onkar Tarmale",
+          "team": "SRH",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Prithviraj Yarra",
+          "team": "GT",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Pravin Dubey",
+          "team": "PBKS",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Cooper Connolly",
+          "team": "PBKS",
+          "price": 3.0,
+          "base": 2.0,
+          "role": "Batter",
+          "origin": "overseas"
+        },
+        {
+          "name": "Luke Wood",
+          "team": "GT",
+          "price": 0.75,
+          "base": 0.75,
+          "role": "Bowler",
+          "origin": "overseas"
+        },
+        {
+          "name": "Sahil Parakh",
+          "team": "DC",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Amit Kumar",
+          "team": "SRH",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Vishal Nishad",
+          "team": "PBKS",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Atharva Ankolekar",
+          "team": "MI",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Praful Hinge",
+          "team": "SRH",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Krains Fuletra",
+          "team": "SRH",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Vihaan Malhotra",
+          "team": "RCB",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Sarthak Ranjan",
+          "team": "KKR",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Batter",
+          "origin": "indian"
+        },
+        {
+          "name": "Brijesh Sharma",
+          "team": "RR",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Kanishk Chouhan",
+          "team": "RCB",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "Bowler",
+          "origin": "indian"
+        },
+        {
+          "name": "Daksh Kamra",
+          "team": "KKR",
+          "price": 0.3,
+          "base": 0.3,
+          "role": "All-Rounder",
+          "origin": "indian"
+        },
+        {
+          "name": "Jack Edwards",
+          "team": "SRH",
+          "price": 3.0,
+          "base": 0.5,
+          "role": "All-Rounder",
+          "origin": "overseas"
+        }
+      ]
+    }
+  },
   "market_verdicts": [
     {
       "name": "Price quantiles",
