@@ -46,6 +46,8 @@ The recorded 2026 test belongs to the `m4-freeze` pipeline: price **model** 0.24
 
 **Exit check.** A content check or review finds no claim that the current full pipeline had an independent 2026 test. Site `results.json` states the served band method and its training years. The 2026 backtest files retain their hashes.
 
+**Status (7 Dec 2026): done.** The README ("What has been tested"), the learning page (under "Read the dates as model versions") and the site's project page carry one evidence table: for each component, the frozen `m4-freeze` result, the 2023 and 2024 fold verdict, and what is served for 2027, with M5 marked untested. Each says that no part of the current pipeline has an independent 2026 test. `results.json` now carries `band_method` (the served band's method, named "baseline band" when it is `PriceBaseline`) and, per auction, `band_trained_on`; the export test checks both. A review of the README, learning page and site found no claim that the current pipeline passed the 2026 test; the site's results page already calls its band the baseline band. `data/backtest/2026.json` and `reports/backtest-2026.md` are unchanged.
+
 ## P1: uncertainty and decision readiness
 
 ### 5. Audit missing history before using FMV as a ceiling input
